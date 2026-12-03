@@ -89,7 +89,8 @@ function telaCartao(st) {
     </div>`,
     mount(root) {
       root.querySelector("[data-sair]").onclick = () => { sessao = null; rerender(); };
-      root.querySelector("[data-virar]")?.addEventListener("click", () => { sessao.virado = true; rerender(); });
+      root.querySelector("[data-virar]")?.addEventListener("click", () => { sessao.virado = true; sessao.anim = true; rerender(); });
+      if (sessao.anim) { root.querySelector(".flash .card")?.classList.add("vira"); sessao.anim = false; }
       root.querySelectorAll("[data-g]").forEach(btn => btn.onclick = () => {
         const g = +btn.dataset.g;
         alterar(s => {
@@ -100,6 +101,7 @@ function telaCartao(st) {
         sessao.fila.shift();
         if (g === 0) sessao.fila.push(c); else sessao.feitos++;
         sessao.virado = false;
+        sessao.anim = true;
         rerender();
         window.scrollTo(0, 0);
       });

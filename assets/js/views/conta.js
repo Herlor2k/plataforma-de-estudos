@@ -22,6 +22,11 @@ export function conta() {
 
     ${CONFIG.suporteWhatsapp ? `<div class="card"><span class="eyebrow">Suporte</span><p style="margin-top:6px">Alguma dúvida sobre a plataforma?</p><a class="btn sm" style="margin-top:10px" href="https://wa.me/${esc(CONFIG.suporteWhatsapp)}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>` : ""}
 
+    <div class="card between">
+      <div><span class="eyebrow">Aparência</span><p style="margin-top:4px">Tema ${document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro"} ativado.</p></div>
+      <button class="btn ghost sm" data-tema-btn>${document.documentElement.dataset.tema === "escuro" ? "Usar tema claro" : "Usar tema escuro"}</button>
+    </div>
+
     <div class="card stack">
       <button class="btn dark" data-sair>Sair</button>
       <button class="btn danger" data-apagar>Apagar todo o meu progresso</button>

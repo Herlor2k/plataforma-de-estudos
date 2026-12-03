@@ -12,10 +12,10 @@ export function conteudo() {
   const html = BLOCOS.map(b => {
     const mods = MODULOS.filter(m => b.mods.includes(m.n));
     return `
-    <div class="bloco-title"><h2>${b.nome}</h2><span class="pill">${b.questoes} questões na prova</span></div>
+    <div class="bloco-title" style="--c:${b.cor}"><h2>${b.nome}</h2><span class="pill">${b.questoes} questões na prova</span></div>
     <div class="mods">${mods.map(m => {
       const f = progressoModulo(st, m), t = m.mapas.length;
-      return `<a class="mod${f === t ? " done" : ""}" href="#/modulo/${m.n}">
+      return `<a class="mod${f === t ? " done" : ""}" style="--c:${b.cor}" href="#/modulo/${m.n}">
         <span class="num">${f === t ? "✓" : pad(m.n)}</span>
         <span class="nm">${esc(m.titulo)}</span>
         <span class="meta"><span>${f}/${t} ${t > 1 ? "mapas" : "mapa"}</span><span class="bar"><i style="width:${pct(f, t)}%"></i></span></span>

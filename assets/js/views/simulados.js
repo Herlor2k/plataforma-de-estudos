@@ -2,7 +2,9 @@ import { dados, alterar } from "../store.js";
 import { BLOCOS, PROVA, VERSOES, blocoDoModulo } from "../../../data/estrutura.js";
 import { MODULOS } from "../../../data/modulos.js";
 import { QUESTOES, TEXTOS } from "../../../data/questoes.js";
-import { esc, pad, pct, questao, modulo, mapa, toast, rerender, dataHoraBR, LETRAS, ICON } from "../ui.js";
+import { esc, pad, pct, questao, modulo, mapa, toast, rerender, dataHoraBR, dataBR, LETRAS, ICON } from "../ui.js";
+import { usuario } from "../store.js";
+import { selo, radar, confete, imagemResultado } from "../visual.js";
 
 const MIN_POR_QUESTAO = PROVA.minutos / PROVA.questoes; // 3,6 min
 
@@ -47,6 +49,7 @@ function finalizar(id) {
     sim.fim = Math.min(Date.now(), sim.inicio + sim.limite);
     sim.acertos = sim.qs.filter(q => sim.resp[q] && sim.resp[q] === questao(q)?.correta).length;
   });
+  sessionStorage.setItem("rg:confete", id);
   location.hash = "#/resultado/" + id;
 }
 
@@ -270,6 +273,14 @@ export function resultado(id) {
   const anteriores = sim.tipo === "oficial" ? tentativas(st, sim.versao).filter(t => t.fim < sim.fim) : [];
   const anterior = anteriores[anteriores.length - 1];
 
+  const pTotal = pct(sim.acertos, qs.length);
+  const med = medalha(pTotal);
+  const eixos = BLOCOS.map(b => {
+    const qb = qs.filter(q => b.mods.includes(q.mod));
+    return qb.length ? { nome: b.curto, pct: pct(qb.filter(certo).length, qb.length), cor: b.cor } : null;
+  }).filter(Boolean);
+  const nome = usuario().split("@")[0].split(/[._-]/)[0];
+
   const perfBlocos = BLOCOS.map(b => {
     const qb = qs.filter(q => b.mods.includes(q.mod));
     if (!qb.length) return "";
@@ -304,17 +315,22 @@ export function resultado(id) {
   return {
     html: `
     <a class="crumb" href="#/simulados">${ICON.voltar} Simulados</a>
-    <section class="result-hero">
-      <p class="eyebrow" style="color:var(--lime)">${esc(rotuloSim(sim))}</p>
-      <div class="n">${sim.acertos}<small>/${qs.length}</small></div>
-      <p><b style="color:#fff">${pct(sim.acertos, qs.length)}% de acertos</b> · ${minutos} min · ${dataHoraBR(sim.fim)}</p>
-      ${anterior ? `<p style="margin-top:6px">${sim.acertos > anterior.acertos ? `▲ ${sim.acertos - anterior.acertos} acertos a mais que na tentativa anterior` : sim.acertos < anterior.acertos ? `▼ ${anterior.acertos - sim.acertos} acertos a menos que na tentativa anterior` : "Mesma nota da tentativa anterior"} (${anterior.acertos}/${anterior.qs.length})</p>` : ""}
+    <section class="certificado">
+      <div class="cert-topo">${selo(46)}<span>Revisa Guarda | Campinas<br>Certificado de desempenho</span></div>
+      <h2>${esc(rotuloSim(sim))}</h2>
+      <p class="cert-nome">${esc(nome.charAt(0).toUpperCase() + nome.slice(1))} · Guarda Municipal de Campinas</p>
+      <div class="cert-nota">${sim.acertos}<small>/${qs.length}</small></div>
+      <p class="cert-pct">${pTotal}% de acertos · ${minutos} min</p>
+      <div class="medalha ${med.cls}"><i>${med.icone}</i>${med.nome}</div>
+      ${anterior ? `<p class="cert-rodape">${sim.acertos > anterior.acertos ? `▲ ${sim.acertos - anterior.acertos} acertos a mais que na tentativa anterior` : sim.acertos < anterior.acertos ? `▼ ${anterior.acertos - sim.acertos} acertos a menos que na tentativa anterior` : "Mesma nota da tentativa anterior"} (${anterior.acertos}/${anterior.qs.length})</p>` : ""}
+      <p class="cert-rodape">Concluído em ${dataHoraBR(sim.fim)}</p>
+      <div class="cert-acoes"><button class="btn" data-compartilhar>${ICON.compartilhar} Compartilhar resultado</button></div>
     </section>
 
     ${acoes}
 
     <div class="grid g2" style="margin-top:12px">
-      <div class="card perf"><span class="eyebrow">Desempenho por matéria</span>${perfBlocos}</div>
+      <div class="card perf"><span class="eyebrow">Desempenho por matéria</span>${eixos.length > 2 ? radar(eixos) : ""}${perfBlocos}</div>
       <div class="card stack"><span class="eyebrow">Por módulo</span>${perfMods}
         ${erradas.length ? `<button class="btn dark block" data-revisar ${naRevisao === erradas.length ? "disabled" : ""}>${naRevisao === erradas.length ? "✓ Erradas já estão na revisão" : `Enviar ${erradas.length} erradas/em branco para a revisão`}</button>` : `<div class="notice green">Gabaritou! Nenhuma questão errada.</div>`}
       </div>
@@ -340,6 +356,11 @@ export function resultado(id) {
       </article>`;
     }).join("") : `<div class="card empty">Nenhuma questão neste filtro.</div>`}`,
     mount(root) {
+      if (sessionStorage.getItem("rg:confete") === id) { sessionStorage.removeItem("rg:confete"); setTimeout(() => confete({ quantidade: pTotal >= 60 ? 170 : 90 }), 250); }
+      root.querySelector("[data-compartilhar]")?.addEventListener("click", () => compartilhar({
+        titulo: rotuloSim(sim).split(" · ")[0], acertos: sim.acertos, total: qs.length, pct: pTotal, medalha: med.nome,
+        blocos: eixos, data: dataBR(sim.fim)
+      }));
       root.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; rerender(); });
       root.querySelector("[data-refazer]")?.addEventListener("click", () => iniciarVersao(sim.versao));
       root.querySelector("[data-novo]")?.addEventListener("click", e => iniciarVersao(+e.currentTarget.dataset.novo));
@@ -350,4 +371,39 @@ export function resultado(id) {
       });
     }
   };
+}
+
+// ---------- medalha e compartilhamento ----------
+function medalha(p) {
+  if (p >= 80) return { cls: "ouro", nome: "Medalha de ouro", icone: "★" };
+  if (p >= 65) return { cls: "prata", nome: "Medalha de prata", icone: "★" };
+  if (p >= 50) return { cls: "bronze", nome: "Medalha de bronze", icone: "★" };
+  return { cls: "evolucao", nome: "Em evolução", icone: "↑" };
+}
+
+async function compartilhar(d) {
+  const sh = document.createElement("div");
+  sh.className = "sheet";
+  sh.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar resultado"><div class="share-box"><h2>Compartilhar resultado</h2><p class="muted">Gerando a imagem…</p></div></div>`;
+  const fechar = () => { sh.remove(); URL.revokeObjectURL(url); };
+  sh.onclick = e => { if (e.target === sh) fechar(); };
+  document.body.appendChild(sh);
+  let blob, url = "";
+  try { blob = await imagemResultado(d); url = URL.createObjectURL(blob); }
+  catch { sh.querySelector(".share-box p").textContent = "Não foi possível gerar a imagem neste navegador."; return; }
+  const arquivo = new File([blob], `revisa-guarda-${d.titulo.toLowerCase().replace(/\s+/g, "-")}.png`, { type: "image/png" });
+  const podeShare = navigator.canShare?.({ files: [arquivo] });
+  sh.querySelector(".share-box").innerHTML = `
+    <h2>Compartilhar resultado</h2>
+    <img src="${url}" alt="Imagem do resultado: ${d.acertos} de ${d.total} no ${esc(d.titulo)}">
+    <div class="cert-acoes">
+      ${podeShare ? `<button class="btn" data-sh>Compartilhar</button>` : ""}
+      <a class="btn ${podeShare ? "ghost" : ""}" href="${url}" download="${arquivo.name}">Baixar imagem</a>
+      <button class="btn ghost" data-x>Fechar</button>
+    </div>
+    <p class="muted small">Imagem no formato de story (1080 × 1920).</p>`;
+  sh.querySelector("[data-x]").onclick = fechar;
+  sh.querySelector("[data-sh]")?.addEventListener("click", async () => {
+    try { await navigator.share({ files: [arquivo], text: `Fiz ${d.acertos}/${d.total} no ${d.titulo} da Revisa Guarda | Campinas!` }); } catch {}
+  });
 }

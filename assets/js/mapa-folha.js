@@ -1,6 +1,7 @@
 // Desenha um mapa mental (folha) em HTML/SVG, no estilo da coleção Revisa Guarda.
 // Vetorial: nítido em qualquer tela, texto selecionável, reorganiza no celular e imprime em A4.
 import { esc } from "./ui.js";
+import { skyline } from "./visual.js";
 
 // **negrito** → <b>
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -37,27 +38,7 @@ const ICONE_FALA = svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 
 
 // Ilustração padrão do cabeçalho (traço verde de Campinas). Para usar uma ilustração própria,
 // coloque o arquivo em mapas/ilustracoes/cabecalho.webp: ele substitui esta automaticamente.
-const SKYLINE = `<svg class="f-sky" viewBox="0 0 440 210" fill="none" stroke="#13722F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M6 196h428" stroke-width="2.5"/>
-  <g fill="#F1FAF2">
-    <rect x="150" y="62" width="34" height="134"/><rect x="186" y="40" width="30" height="156"/><rect x="104" y="96" width="40" height="100"/>
-  </g>
-  <path d="M156 74h22M156 88h22M156 102h22M156 116h22M156 130h22M156 144h22M192 54h18M192 68h18M192 82h18M192 96h18M192 110h18M192 124h18M110 110h28M110 124h28M110 138h28" stroke-width="1.4"/>
-  <g fill="#F7FCF8">
-    <path d="M236 196V118h150v78"/><path d="M228 118h166l-10-14H238z"/>
-    <path d="M292 104V58h38v46"/><path d="M286 58h50l-25-22z"/><path d="M302 36v-12h18v12"/><path d="M311 24v-10"/>
-  </g>
-  <circle cx="311" cy="76" r="9"/><path d="M311 70v6l4 3"/>
-  <path d="M250 196v-40a8 8 0 0 1 16 0v40M276 196v-40a8 8 0 0 1 16 0v40M330 196v-40a8 8 0 0 1 16 0v40M356 196v-40a8 8 0 0 1 16 0v40M300 196v-46a11 11 0 0 1 22 0v46" stroke-width="1.6"/>
-  <path d="M244 134h134M244 142h134" stroke-width="1.2"/>
-  <g stroke-width="1.8">
-    <path d="M60 196c2-40 4-70 2-100"/><path d="M62 98c-14-6-30-4-40 6M62 98c-8-14-22-20-36-16M62 98c4-16 16-26 32-26M62 98c14-6 30-2 38 10M62 98c10 4 18 14 20 26"/>
-    <path d="M412 196c-2-34-4-60-2-86"/><path d="M410 112c-12-6-26-4-34 6M410 112c-6-12-18-18-30-14M410 112c4-14 14-22 28-22M410 112c12-4 22 0 28 8"/>
-  </g>
-  <g fill="#E3F4E6" stroke-width="1.6">
-    <circle cx="20" cy="176" r="16"/><circle cx="40" cy="168" r="18"/><circle cx="92" cy="178" r="14"/><circle cx="222" cy="178" r="14"/><circle cx="394" cy="176" r="15"/><circle cx="430" cy="182" r="12"/>
-  </g>
-</svg>`;
+const SKYLINE = skyline();
 
 const pad3 = n => String(n).padStart(3, "0");
 

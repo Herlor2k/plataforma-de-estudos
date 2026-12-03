@@ -12,6 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/mapa.css">
+<link rel="stylesheet" href="assets/visual.css">
+<script>
+  // aplica o tema salvo antes de desenhar a página (evita piscar)
+  (function () {
+    var t = localStorage.getItem("rg:tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
 </head>
 <body>
 <div id="app"><div class="boot">Carregando…</div></div>
