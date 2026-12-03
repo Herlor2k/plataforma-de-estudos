@@ -947,5 +947,114 @@ export const CONTEUDO = {
     ramos: ["Prevaricação", "Advocacia", "Abandono", "Sigilo"],
     roteiro: ["Identifique o dever funcional violado.", "Localize o artigo (319 a 325).", "Confira se o agente é funcionário público pelo art. 327."],
     resposta: { curta: "Sim.", explicacao: "O art. 327 abrange o exercício **transitório**, ainda que **sem remuneração**." }
+  },
+
+  // ======================= MÓDULO 12 · LEI MARIA DA PENHA =======================
+  "M12-P01": {
+    subtitulo: "Lei 11.340/2006, arts. 1º a 7º: quando a lei se aplica e as formas de violência",
+    icone: "escudo",
+    cards: [
+      { titulo: "Finalidade e direitos", texto: "Cria mecanismos para **coibir a violência doméstica e familiar contra a mulher** (art. 1º). Toda mulher goza dos direitos fundamentais, independentemente de classe, raça, orientação sexual, renda, idade ou religião (art. 2º).", exemplo: "A lei protege **toda** mulher, sem distinção." },
+      { titulo: "Unidade doméstica", texto: "Espaço de **convívio permanente** de pessoas, com ou sem vínculo familiar, inclusive as **esporadicamente agregadas** (art. 5º, I).", exemplo: "Agressão dentro de casa por quem mora junto → **unidade doméstica**." },
+      { titulo: "Família", texto: "Comunidade de pessoas que são ou se consideram **aparentadas**, por laços naturais, por afinidade ou por vontade expressa (art. 5º, II).", exemplo: "Agressão do cunhado → âmbito da **família**." },
+      { titulo: "Relação íntima de afeto", texto: "O agressor convive ou **conviveu** com a ofendida, **independentemente de coabitação**. As relações independem de orientação sexual (art. 5º, III e parágrafo único).", exemplo: "Ex-namorado agride após o término → **Lei Maria da Penha**." },
+      { titulo: "Formas de violência", texto: "Art. 7º: **física, psicológica, sexual, patrimonial e moral**.", exemplo: "Destruir os documentos dela → **patrimonial** · Caluniá-la → **moral**." }
+    ],
+    nucleo: "Âmbito da lei",
+    ramos: ["Finalidade", "Doméstica", "Família", "Afeto"],
+    roteiro: ["Identifique o vínculo entre agressor e vítima.", "Classifique o âmbito: doméstico, familiar ou relação íntima de afeto.", "Identifique a forma de violência (art. 7º)."],
+    resposta: { curta: "Não.", explicacao: "Art. 5º, III: a lei se aplica **independentemente de coabitação**, inclusive em relação já encerrada." }
+  },
+  "M12-P02": {
+    subtitulo: "Lei 11.340/2006, arts. 8º a 12-C: rede de atendimento e papel da polícia",
+    icone: "escudo",
+    cards: [
+      { titulo: "Ações integradas", texto: "Política articulada de União, Estados, DF, Municípios e entidades: integração de **Judiciário, MP, Defensoria**, segurança, assistência, saúde, educação, trabalho e habitação (art. 8º).", exemplo: "Delegacia, CRAS e hospital atuando **em rede**." },
+      { titulo: "Assistência à mulher", texto: "Articulada entre **assistência social, SUS e segurança pública**; inclui a manutenção do **vínculo trabalhista** por até **6 meses**, se for preciso afastar-se do trabalho (art. 9º).", exemplo: "Afastou-se do emprego por risco → vínculo **mantido**." },
+      { titulo: "Atendimento policial", texto: "Especializado e ininterrupto, preferencialmente por **servidoras mulheres**, evitando **revitimização** e contato com o agressor (art. 10-A).", exemplo: "Ouvir a vítima sem a presença do agressor." },
+      { titulo: "Providências da autoridade", texto: "Proteção policial, encaminhamento ao hospital e ao IML, **transporte para abrigo** se houver risco, acompanhamento para retirar pertences; pedido de medidas enviado ao juiz em **48 h** (arts. 11 e 12).", exemplo: "Risco de vida → **transporte** até local seguro." },
+      { titulo: "Afastamento imediato", texto: "Risco atual ou iminente: o agressor é **afastado do lar** pelo juiz, pelo delegado (município sem comarca) ou pelo **policial** (sem comarca e sem delegado); juiz comunicado em **24 h** (art. 12-C).", exemplo: "Cidade sem comarca nem delegado → o **policial** afasta." }
+    ],
+    nucleo: "Atendimento",
+    ramos: ["Integração", "Assistência", "Polícia", "Providências"],
+    roteiro: ["Identifique o órgão: assistência, saúde, polícia ou Judiciário.", "Delimite a providência obrigatória.", "Confira os prazos (48 h, 24 h, 6 meses)."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 8º** prevê política integrada entre Judiciário, MP, Defensoria, segurança, saúde, educação e assistência." }
+  },
+  "M12-P03": {
+    subtitulo: "Lei 11.340/2006, arts. 13 a 24-A: medidas protetivas e seu descumprimento",
+    icone: "escudo",
+    cards: [
+      { titulo: "Procedimentos", texto: "A **renúncia** à representação só vale **perante o juiz**, em audiência, antes do recebimento da denúncia (art. 16). São vedadas penas de **cesta básica** ou só de multa (art. 17).", exemplo: "Retirar a queixa na delegacia → **não** basta." },
+      { titulo: "Concessão e vigência", texto: "O juiz decide em **48 h**. Medidas concedidas a pedido da **ofendida ou do MP**, de imediato, sem audiência; valem **enquanto houver risco**, mesmo sem inquérito ou processo (arts. 18 e 19).", exemplo: "Vítima pede medida sem registrar BO → **pode** obter." },
+      { titulo: "Garantias da ofendida", texto: "A ofendida é **notificada** dos atos processuais, especialmente da entrada e saída do agressor da prisão, e **não pode entregar** intimação a ele (art. 21).", exemplo: "Agressor solto → a vítima deve ser **avisada**." },
+      { titulo: "Medidas contra o agressor", texto: "Suspensão da posse ou do porte de **armas**, **afastamento do lar**, proibição de aproximação e contato, restrição de visitas, alimentos; restituição de bens da vítima (arts. 22 e 24).", exemplo: "Guarda municipal agressor → pode ter o **porte suspenso**." },
+      { titulo: "Descumprimento", texto: "Descumprir medida protetiva é **crime** (art. 24-A). Na prisão em flagrante, **só o juiz** pode conceder fiança.", exemplo: "Aproximou-se da vítima contra a ordem → **flagrante** do art. 24-A." }
+    ],
+    nucleo: "Medidas protetivas",
+    ramos: ["Procedimento", "Concessão", "Garantias", "Medidas"],
+    roteiro: ["Identifique a fase: pedido, concessão, vigência ou descumprimento.", "Localize a medida e quem pode pedi-la.", "Confira prazos e vedações (48 h, cesta básica, fiança)."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 24-A** tipifica o descumprimento; na prisão em flagrante, só o **juiz** pode conceder fiança." }
+  },
+
+  // ======================= MÓDULO 13 · DIREITOS HUMANOS E IGUALDADE RACIAL =======================
+  "M13-P01": {
+    subtitulo: "Declaração Universal dos Direitos Humanos, arts. 1º a 11",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Igualdade e não discriminação", texto: "Todos nascem **livres e iguais** em dignidade e direitos (art. 1º), sem distinção de raça, cor, sexo, língua, religião, opinião, origem ou condição (art. 2º).", exemplo: "Tratamento diferente por cor da pele → viola o **art. 2º**." },
+      { titulo: "Vida, liberdade e segurança", texto: "Toda pessoa tem direito à **vida, à liberdade e à segurança pessoal** (art. 3º).", exemplo: "Base de toda atuação de segurança pública." },
+      { titulo: "Sem escravidão e tortura", texto: "Ninguém será mantido em **escravidão ou servidão** (art. 4º) nem submetido a **tortura** ou a tratamento cruel, desumano ou degradante (art. 5º).", exemplo: "Humilhar o preso durante a abordagem → viola o **art. 5º**." },
+      { titulo: "Pessoa perante a lei", texto: "Reconhecimento como **pessoa perante a lei** (6), **igualdade perante a lei** (7) e recurso efetivo aos tribunais contra violação de direitos (8).", exemplo: "Qualquer pessoa pode buscar a Justiça." },
+      { titulo: "Garantias judiciais", texto: "Ninguém será **arbitrariamente preso** (9); julgamento público por tribunal **independente e imparcial** (10); **presunção de inocência** e anterioridade da lei penal (11).", exemplo: "Suspeito ainda não julgado → **presumido inocente**." }
+    ],
+    nucleo: "Dignidade e justiça",
+    ramos: ["Igualdade", "Vida", "Sem tortura", "Pessoa"],
+    roteiro: ["Identifique o artigo (1º a 11).", "Delimite o direito: igualdade, liberdade, integridade ou garantia judicial.", "Aplique ao caso: abordagem, prisão ou julgamento."],
+    resposta: { curta: "A presunção de inocência.", explicacao: "Art. 11: todo acusado é **presumido inocente** até que a culpa seja provada conforme a lei, em julgamento público com garantias de defesa." }
+  },
+  "M13-P02": {
+    subtitulo: "Declaração Universal dos Direitos Humanos, arts. 12 a 21",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Privacidade", texto: "Ninguém sofrerá **interferências arbitrárias** na vida privada, na família, no lar ou na correspondência, nem ataques à honra e à reputação (art. 12).", exemplo: "Divulgar fotos íntimas de alguém → viola o **art. 12**." },
+      { titulo: "Circulação e nacionalidade", texto: "Liberdade de **locomoção** e residência, e de sair do país e voltar (13); procurar **asilo** em caso de perseguição (14); direito a uma **nacionalidade** (15).", exemplo: "Ninguém pode ser impedido de voltar ao próprio país." },
+      { titulo: "Família e propriedade", texto: "Casamento com **livre e pleno consentimento**; a família tem proteção da sociedade e do Estado (16). Direito à **propriedade**, sem privação arbitrária (17).", exemplo: "Casamento forçado → viola o **art. 16**." },
+      { titulo: "Consciência e expressão", texto: "Liberdade de **pensamento, consciência e religião**, inclusive de mudar de crença (18), e liberdade de **opinião e expressão** (19).", exemplo: "Mudar de religião → **direito** assegurado." },
+      { titulo: "Reunião e governo", texto: "Reunião e associação **pacíficas**, sem obrigação de se associar (20); participar do governo, acesso ao serviço público e **eleições periódicas** com voto secreto (21).", exemplo: "Manifestação pacífica na praça → **protegida**." }
+    ],
+    nucleo: "Direitos civis",
+    ramos: ["Privacidade", "Circulação", "Família", "Expressão"],
+    roteiro: ["Identifique o artigo (12 a 21).", "Delimite o direito civil ou político envolvido.", "Confira o limite: a proteção é contra interferência arbitrária."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 20** protege a liberdade de reunião e associação **pacíficas**." }
+  },
+  "M13-P03": {
+    subtitulo: "Declaração Universal dos Direitos Humanos, arts. 22 a 30",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Segurança social e trabalho", texto: "Direito à **segurança social**; ao **trabalho**, à livre escolha de emprego, a condições justas, a **salário igual por trabalho igual** e a sindicalizar-se (arts. 22 e 23).", exemplo: "Mesmo cargo e mesmo trabalho → **mesmo salário**." },
+      { titulo: "Repouso e bem-estar", texto: "**Repouso e lazer**, limite razoável de jornada e **férias** remuneradas (24); padrão de vida que garanta saúde e bem-estar; cuidados especiais à maternidade e à infância (25).", exemplo: "Férias remuneradas → direito humano." },
+      { titulo: "Educação e cultura", texto: "Instrução **gratuita** ao menos nos graus elementares; a elementar é **obrigatória**; os pais escolhem o gênero de instrução (26); participação na vida cultural (27).", exemplo: "Ensino superior → acesso pelo **mérito**." },
+      { titulo: "Ordem social", texto: "Toda pessoa tem direito a uma **ordem social e internacional** em que os direitos da Declaração possam ser plenamente realizados (art. 28).", exemplo: "Cooperação entre países pelos direitos humanos." },
+      { titulo: "Deveres e limites", texto: "Toda pessoa tem **deveres para com a comunidade**; limites só os previstos em **lei** (29); nenhuma disposição autoriza **destruir** os direitos da Declaração (30).", exemplo: "Restrição de direito → só **por lei**." }
+    ],
+    nucleo: "Direitos sociais",
+    ramos: ["Trabalho", "Repouso", "Educação", "Ordem social"],
+    roteiro: ["Identifique o artigo (22 a 30).", "Delimite o direito social, econômico ou cultural.", "Confira os deveres e os limites legais (art. 29)."],
+    resposta: { curta: "Elementar obrigatória; gratuita ao menos nos graus elementares.", explicacao: "Art. 26 da DUDH. A instrução técnico-profissional deve ser acessível a todos; a superior, baseada no **mérito**." }
+  },
+  "M13-P04": {
+    subtitulo: "Lei Estadual 14.187/2010: penalidades administrativas por discriminação racial em SP",
+    icone: "balanca",
+    cards: [
+      { titulo: "Alcance da lei", texto: "Pune ato discriminatório por **raça ou cor** praticado no Estado por pessoa **física ou jurídica**, inclusive quem exerce **função pública** (art. 1º).", exemplo: "Loja, empresa ou servidor → todos sujeitos à lei." },
+      { titulo: "Atos discriminatórios", texto: "Ação vexatória; barrar o **ingresso** em local aberto ao público; recusar serviço, locação, hospedagem, **emprego** ou **saúde**; incitar preconceito, inclusive on-line (art. 2º).", exemplo: "Barrar a entrada no restaurante por cor → **art. 2º, II**." },
+      { titulo: "Sanções", texto: "**Advertência**; multa de **até 1.000 UFESPs** (até 3.000 na reincidência); **suspensão** da licença estadual por 30 dias; **cassação** da licença (art. 6º).", exemplo: "Estabelecimento reincidente → multa maior ou **cassação**." },
+      { titulo: "Agente público", texto: "Se praticado por **agente público, servidor ou militar** no exercício da função: advertência e multas **mais** as penalidades disciplinares da legislação própria (art. 6º, § 1º).", exemplo: "Guarda que discrimina na abordagem → multa + **processo disciplinar**." },
+      { titulo: "Processo e denúncia", texto: "Qualquer pessoa denuncia à **Secretaria da Justiça** (até pela internet), que instaura o processo e **comunica a polícia** se houver crime (arts. 3º e 4º).", exemplo: "Testemunhou discriminação → **pode denunciar**." }
+    ],
+    nucleo: "Igualdade racial",
+    ramos: ["Alcance", "Atos", "Sanções", "Agente público"],
+    roteiro: ["Identifique o ato e quem o praticou.", "Enquadre no art. 2º e defina a sanção do art. 6º.", "Confira as regras para agente público e a denúncia."],
+    resposta: { curta: "Administrativa.", explicacao: "A lei estadual prevê **sanções administrativas** (advertência, multa, suspensão e cassação de licença), sem prejuízo da responsabilização **penal** por outras leis." }
   }
 };
