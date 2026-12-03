@@ -905,7 +905,7 @@ export const QUESTOES = [
       "Barão Geraldo e Nova Aparecida."
     ],
     correta: "E",
-    comentario: "Campinas tem quatro distritos além da sede: Barão Geraldo, Joaquim Egídio, Nova Aparecida e Sousas. Valinhos, Vinhedo, Hortolândia, Sumaré, Paulínia e Americana são municípios da RMC; Cambuí e Taquaral são bairros de Campinas."
+    comentario: "Campinas tem seis distritos além da sede: Barão Geraldo, Joaquim Egídio, Nova Aparecida, Sousas e, desde 2015, Campo Grande e Ouro Verde. Valinhos, Vinhedo, Hortolândia, Sumaré, Paulínia e Americana são municípios da RMC; Cambuí e Taquaral são bairros de Campinas."
   },
   // Estatuto Geral das Guardas Municipais
   {
@@ -2059,7 +2059,7 @@ export const QUESTOES = [
     enunciado: "A Universidade Estadual de Campinas (Unicamp) está localizada no distrito de",
     alternativas: ["Sousas.", "Joaquim Egídio.", "Barão Geraldo.", "Nova Aparecida.", "Viracopos."],
     correta: "C",
-    comentario: "A Unicamp fica em Barão Geraldo, distrito ao norte de Campinas. Os outros distritos são Sousas, Joaquim Egídio e Nova Aparecida. Viracopos é o aeroporto, e não um distrito."
+    comentario: "A Unicamp fica em Barão Geraldo, distrito ao norte de Campinas. Os outros distritos são Sousas, Joaquim Egídio, Nova Aparecida, Campo Grande e Ouro Verde. Viracopos é o aeroporto, e não um distrito."
   },
   // Estatuto Geral das Guardas Municipais
   {

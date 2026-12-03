@@ -420,5 +420,207 @@ export const CONTEUDO = {
     ramos: ["Diferenças", "Razão", "Letras", "Figuras"],
     roteiro: ["Calcule diferenças ou razões entre os termos.", "Formule o padrão.", "Valide em todos os termos e só então calcule o próximo."],
     resposta: { curta: "26.", explicacao: "As diferenças são 3, 5, 7; a próxima é **9**: 17 + 9 = 26." }
+  },
+
+  // ======================= MÓDULO 04 · LEGISLAÇÃO MUNICIPAL =======================
+  // Fontes: Lei 1.399/1955 e Decreto 21.019/2020, texto da Biblioteca Jurídica de Campinas.
+  "M04-P01": {
+    subtitulo: "Quem passa pelo estágio, o que se avalia e qual norma regula cada parte",
+    icone: "documento",
+    cards: [
+      { titulo: "Objeto da avaliação", texto: "O art. 15, § 1º, aponta os requisitos do estágio: **idoneidade moral, assiduidade, disciplina e eficiência**.", exemplo: "Faltas injustificadas pesam no requisito **assiduidade**." },
+      { titulo: "Servidor abrangido", texto: "Vale para o funcionário **nomeado em virtude de concurso**, em cargo efetivo. Cargo em comissão não gera estabilidade.", exemplo: "Guarda aprovado no concurso → passa pelo **estágio probatório**." },
+      { titulo: "Estágio e estabilidade", texto: "O texto de 1955 prevê prazos menores (arts. 15 e 87), mas vale a Constituição: estabilidade após **3 anos** (EC 19/1998).", exemplo: "Na prova, use **3 anos** de efetivo exercício (art. 41 da CF)." },
+      { titulo: "Avaliação especial", texto: "A Constituição (art. 41, § 4º) exige **avaliação especial de desempenho** por comissão como condição para a estabilidade.", exemplo: "Em Campinas, ela ocorre no **Programa de Avaliação Probatória**." },
+      { titulo: "Lei e decreto", texto: "A **Lei 1.399/1955** é o estatuto dos funcionários; o **Decreto 21.019/2020** regulamenta a avaliação probatória.", exemplo: "Estatuto = lei · Regras da avaliação = decreto." }
+    ],
+    nucleo: "Estágio probatório",
+    ramos: ["Requisitos", "Concursado", "3 anos", "Avaliação"],
+    roteiro: ["Identifique a norma: lei (estatuto) ou decreto.", "Delimite a regra: quem, por quanto tempo e o que se avalia.", "Confira a condição: prevalece a Constituição (3 anos)."],
+    resposta: { curta: "O Decreto Municipal 21.019/2020.", explicacao: "Ele regulamenta o **Programa de Avaliação Probatória**, com base no art. 41, § 4º, da CF e nos arts. 12 e 15 da Lei 1.399/1955." }
+  },
+  "M04-P02": {
+    subtitulo: "O que o servidor deve fazer (art. 184) e o que não pode fazer (art. 185)",
+    icone: "escudo",
+    cards: [
+      { titulo: "Deveres do servidor", texto: "Assiduidade, pontualidade, discrição, urbanidade, lealdade, observância das normas e **obediência às ordens superiores, salvo as manifestamente ilegais**.", exemplo: "Ordem manifestamente ilegal → **não** há dever de cumprir." },
+      { titulo: "Condutas proibidas", texto: "Valer-se do cargo para **proveito pessoal**, receber **propinas ou presentes** em razão das atribuições, praticar usura, coagir subordinados por motivo partidário.", exemplo: "Aceitar presente de quem depende do seu serviço → **proibido**." },
+      { titulo: "Leitura por incisos", texto: "Também é dever **comunicar irregularidades** à autoridade superior, zelar pelo material e atender requisições da Fazenda e pedidos de certidão.", exemplo: "Soube de irregularidade em razão do cargo → **dever** de comunicar." },
+      { titulo: "Distinções em casos curtos", texto: "Pode **criticar** atos da administração em trabalho assinado (ponto de vista técnico); não pode se referir a eles de modo **depreciativo** em despacho ou parecer.", exemplo: "Crítica técnica assinada ✓ · Depreciação em despacho ✗." },
+      { titulo: "Responsabilidade funcional", texto: "Violar os incisos **IV a X** do art. 185 (proveito pessoal, propina, usura...) é causa de **demissão** (art. 198, IX).", exemplo: "Receber propina (art. 185, IX) → **demissão**." }
+    ],
+    nucleo: "Deveres e proibições",
+    ramos: ["Deveres", "Proibições", "Incisos", "Casos"],
+    roteiro: ["Identifique o artigo: 184 (dever) ou 185 (proibição).", "Localize o inciso que descreve a conduta.", "Confira a exceção e a consequência (art. 198)."],
+    resposta: { curta: "Não.", explicacao: "O **dever** indica conduta exigida (art. 184); a **proibição**, conduta vedada (art. 185)." }
+  },
+  "M04-P03": {
+    subtitulo: "As três esferas de responsabilidade e as seis penas do estatuto",
+    icone: "balanca",
+    cards: [
+      { titulo: "Responsabilidades", texto: "O funcionário responde **civil, penal e administrativamente** (art. 186). As sanções podem **acumular-se** e as instâncias são independentes (art. 190).", exemplo: "O mesmo fato pode gerar processo disciplinar e ação penal." },
+      { titulo: "Tipos de penalidade", texto: "Art. 191: **advertência, repreensão, multa, suspensão, demissão** e **cassação de aposentadoria e disponibilidade**.", exemplo: "São **6 penas**, da mais leve à mais grave." },
+      { titulo: "Natureza e gravidade", texto: "Na aplicação, consideram-se a **natureza e a gravidade** da infração e os danos ao serviço público (art. 192).", exemplo: "Falta leve → advertência **verbal**, anotada só no assentamento (art. 194)." },
+      { titulo: "Hipóteses de aplicação", texto: "Repreensão **por escrito** (art. 196); suspensão de até **90 dias**, por falta grave ou reincidência (art. 197); demissão nos casos do art. 198.", exemplo: "Abandono do cargo, corrupção passiva, ofensa física em serviço → **demissão**." },
+      { titulo: "Exceções e detalhes", texto: "A suspensão pode virar **multa** de até 50% do vencimento por dia, se convier ao serviço. Dano: indenização em parcelas de até **1/10** do vencimento.", exemplo: "Suspensão convertida em multa → o servidor continua trabalhando." }
+    ],
+    nucleo: "Penalidades",
+    ramos: ["Três esferas", "Seis penas", "Gravidade", "Hipóteses"],
+    roteiro: ["Identifique a esfera: civil, penal ou administrativa.", "Localize a pena no art. 191 e sua hipótese.", "Confira a gravidade e as exceções."],
+    resposta: { curta: "No art. 191.", explicacao: "São seis: **advertência, repreensão, multa, suspensão, demissão e cassação** de aposentadoria e disponibilidade." }
+  },
+  "M04-P04": {
+    subtitulo: "Quem aplica cada pena, os casos de demissão e os prazos de prescrição",
+    icone: "balanca",
+    cards: [
+      { titulo: "Dispositivo a dispositivo", texto: "195: abandono (edital de **20 dias**) · 196: repreensão escrita · 197: suspensão · 198: demissão · 199: o ato **menciona a causa**.", exemplo: "Toda demissão precisa indicar o **motivo** (art. 199)." },
+      { titulo: "Autoridades e competências", texto: "**Prefeito**: demissão, multa, cassação e suspensão por **mais de 30 dias**. Diretor de Departamento: nos demais casos (art. 201).", exemplo: "Suspensão de 45 dias → aplicada pelo **Prefeito**." },
+      { titulo: "Procedimento e registro", texto: "A advertência fica só no assentamento; a repreensão é escrita; a demissão pode levar a nota “**a bem do serviço público**”, conforme a gravidade (art. 200).", exemplo: "Demissão por corrupção → “a bem do serviço público”." },
+      { titulo: "Prazos e hipóteses", texto: "Abandono do cargo: ausência ao serviço, sem justa causa, por mais de **30 dias consecutivos** (art. 198, § 1º).", exemplo: "31 dias seguidos sem justificativa → **abandono**." },
+      { titulo: "Prescrição", texto: "Art. 204: **2 anos** (repreensão, multa, suspensão); **4 anos** (cassação e demissão por faltas interpoladas). Se também é crime, vale o prazo penal.", exemplo: "Falta punível com suspensão, cometida há 3 anos → **prescrita**." }
+    ],
+    nucleo: "Disciplina",
+    ramos: ["Arts. 195 a 199", "Competência", "Registro", "Abandono"],
+    roteiro: ["Identifique o artigo e a pena envolvida.", "Verifique a autoridade competente e o prazo.", "Confira a prescrição (art. 204)."],
+    resposta: { curta: "Sim.", explicacao: "O recorte disciplinar do edital vai até o **art. 204**, que trata da **prescrição** das faltas." }
+  },
+  "M04-P05": {
+    subtitulo: "Decreto 21.019/2020: como o estágio probatório é planejado e avaliado",
+    icone: "documento",
+    cards: [
+      { titulo: "Finalidade do programa", texto: "Aferir a **aptidão** do servidor admitido por concurso, tendo como objetivo final a **aquisição da estabilidade** (art. 1º).", exemplo: "Mede aptidão e capacidade no exercício do cargo." },
+      { titulo: "Abrangência e início", texto: "Dura os **3 primeiros anos** de efetivo exercício, com **6 avaliações semestrais**, ressalvadas as suspensões.", exemplo: "1º período: da entrada em exercício até o fim do **6º mês**." },
+      { titulo: "Critérios e instrumentos", texto: "Dez critérios (art. 3º), como desempenho, eficiência, disciplina, assiduidade e aptidão física e mental. Formulário eletrônico: **Desempenho (50) + Competências (50)**.", exemplo: "No mínimo **4 competências** são avaliadas." },
+      { titulo: "Ciclos e ciência", texto: "Cada semestre tem planejamento, acompanhamento e avaliação. O servidor registra ciência em até **5 dias corridos**; se não registrar, considera-se cientificado.", exemplo: "Discordou da nota → autoavaliação em até **15 dias**." },
+      { titulo: "Agentes envolvidos", texto: "O **superior hierárquico** avalia; na Guarda Municipal, com uma **comissão interna** nomeada pelo Secretário. A **Comissão Permanente** (5 servidores estáveis) analisa e julga.", exemplo: "Guarda → superior + **comissão interna**." }
+    ],
+    nucleo: "Avaliação probatória",
+    ramos: ["Finalidade", "3 anos", "Critérios", "Ciência"],
+    roteiro: ["Identifique a etapa: planejamento, acompanhamento ou avaliação.", "Localize o prazo e o responsável.", "Diferencie avaliação de mero decurso de tempo."],
+    resposta: { curta: "Do servidor admitido por concurso.", explicacao: "O programa avalia sua **aptidão** durante o estágio probatório, com vistas à **estabilidade**." }
+  },
+  "M04-P06": {
+    subtitulo: "Decreto 21.019/2020: nota mínima, suspensões, defesa e resultado",
+    icone: "balanca",
+    cards: [
+      { titulo: "Chefia e instâncias", texto: "O superior planeja e avalia; o Setor de Avaliação controla prazos; a **Comissão Permanente** julga as defesas e recomenda **estabilidade ou exoneração**.", exemplo: "Superior que perde prazos → comunicado à **Comissão**." },
+      { titulo: "Acompanhamento e ocorrências", texto: "Nota abaixo de **70** exige justificativa do superior. Limite: **12 faltas injustificadas** no estágio (jornada de 36 h).", exemplo: "Passou de 12 faltas injustificadas → pode ser **exonerado**." },
+      { titulo: "Suspensões da contagem", texto: "Suspendem o estágio: funções estranhas ao cargo, **licenças e afastamentos** legais, suspensões disciplinares e certas nomeações em comissão (art. 29).", exemplo: "Licença médica → o estágio **pausa** e depois retoma." },
+      { titulo: "Comunicação e defesa", texto: "Sem conceito favorável, o servidor apresenta **defesa escrita em 15 dias** da ciência oficial (art. 25). Fora do prazo: intempestiva.", exemplo: "Ciência em 1º/3 → defesa até **16/3**." },
+      { titulo: "Resultado e formalização", texto: "Aprovação: média final de **70%** dos pontos; a Comissão publica a **homologação** no Diário Oficial. Exoneração: portaria fundamentada do Prefeito.", exemplo: "Média final de 72% → **estabilidade**." }
+    ],
+    nucleo: "Decisões e recursos",
+    ramos: ["Comissão", "Nota 70", "Suspensão", "Defesa"],
+    roteiro: ["Identifique quem decide: superior, setor ou Comissão.", "Localize o prazo ou a hipótese de suspensão no decreto.", "Confira a consequência: estabilidade ou exoneração."],
+    resposta: { curta: "No Decreto Municipal 21.019/2020.", explicacao: "O **art. 29** lista as hipóteses de suspensão da contagem, como licenças e afastamentos legais." }
+  },
+
+  // ======================= MÓDULO 05 · GEOGRAFIA DE CAMPINAS =======================
+  "M05-P01": {
+    subtitulo: "A região de 20 municípios que tem Campinas como sede",
+    icone: "mapa",
+    cards: [
+      { titulo: "Composição oficial", texto: "**20 municípios**. Criada pela **LC estadual 870/2000**; Morungaba foi incluída em 2014.", exemplo: "Americana, Hortolândia, Indaiatuba, Paulínia, Sumaré, Valinhos, Vinhedo..." },
+      { titulo: "Localização no estado", texto: "Interior de São Paulo, a noroeste da capital, ligada a ela pelas rodovias **Anhanguera** e **Bandeirantes**.", exemplo: "Eixo São Paulo–interior passa por Campinas." },
+      { titulo: "Núcleo e conexões", texto: "**Campinas** é a sede e o polo da região. Pertencer à RMC **não** significa fazer divisa com Campinas.", exemplo: "Americana integra a RMC, mas **não** faz divisa com Campinas." },
+      { titulo: "Atividades econômicas", texto: "Predominam **comércio e serviços** (cerca de 2/3), com indústria forte e agropecuária pequena. Destaques: **REPLAN** e polo têxtil.", exemplo: "REPLAN: refinaria da Petrobras em **Paulínia**." },
+      { titulo: "Transportes e tecnologia", texto: "Rodovias Anhanguera, Bandeirantes, Dom Pedro I e Santos Dumont; **Aeroporto de Viracopos**, grande terminal de cargas; **Unicamp** e centros de pesquisa.", exemplo: "Dom Pedro I → Vale do Paraíba · Santos Dumont → Sorocaba." }
+    ],
+    nucleo: "RMC",
+    ramos: ["20 municípios", "Localização", "Núcleo", "Economia"],
+    roteiro: ["Localize o município ou equipamento.", "Classifique: integra a RMC, é vizinho ou é distrito.", "Explique a relação com Campinas."],
+    resposta: { curta: "Não.", explicacao: "A RMC é um **agrupamento administrativo**: Americana, por exemplo, integra a região sem fazer divisa com Campinas." }
+  },
+  "M05-P02": {
+    subtitulo: "Os municípios que fazem divisa com Campinas, por direção",
+    icone: "mapa",
+    cards: [
+      { titulo: "Limite no mapa oficial", texto: "Fazer divisa é **compartilhar limite territorial**, conferido no mapa oficial. Ser vizinho é diferente de pertencer à RMC.", exemplo: "**Itupeva** faz divisa com Campinas, mas **não** integra a RMC." },
+      { titulo: "Vizinhos ao norte", texto: "Ao **norte**, Jaguariúna; a **nordeste**, Pedreira; a **noroeste**, Paulínia.", exemplo: "Jaguariúna (N) · Pedreira (NE) · Paulínia (NO)." },
+      { titulo: "Vizinhos a leste", texto: "A **leste**, Morungaba; a **sudeste**, Valinhos.", exemplo: "Morungaba (L) · Valinhos (SE)." },
+      { titulo: "Vizinhos ao sul", texto: "Ao **sul**, Indaiatuba e Itupeva; a **sudoeste**, Monte Mor.", exemplo: "Indaiatuba e Itupeva (S) · Monte Mor (SO)." },
+      { titulo: "Oeste e fronteiras curtas", texto: "A **oeste**, Sumaré e Hortolândia. As classificações por direção variam entre fontes: na dúvida, confira o mapa oficial.", exemplo: "Sumaré e Hortolândia (O)." }
+    ],
+    nucleo: "Limítrofes",
+    ramos: ["Mapa oficial", "Norte", "Leste", "Sul"],
+    roteiro: ["Localize o município no mapa.", "Classifique: faz divisa ou só integra a região.", "Explique a posição em relação a Campinas."],
+    resposta: { curta: "A camada oficial de limites territoriais.", explicacao: "Só o **mapa oficial de limites** confirma a divisa; pertencer à mesma região não basta." }
+  },
+  "M05-P03": {
+    subtitulo: "Como o território de Campinas é dividido e referenciado",
+    icone: "mapa",
+    cards: [
+      { titulo: "Norte", texto: "Região **Norte**: distritos de **Barão Geraldo**, sede da Unicamp, e **Nova Aparecida**.", exemplo: "Unicamp → região **Norte**." },
+      { titulo: "Sul e Sudoeste", texto: "Regiões **Sul** e **Sudoeste**: o distrito de **Ouro Verde** (sudoeste) e a área do **Aeroporto de Viracopos**.", exemplo: "Ouro Verde → região **Sudoeste**." },
+      { titulo: "Leste", texto: "Região **Leste**: distritos de **Sousas** e **Joaquim Egídio**, com grandes áreas de **proteção ambiental**.", exemplo: "Sousas e Joaquim Egídio → região **Leste**." },
+      { titulo: "Noroeste", texto: "Região **Noroeste**: distrito de **Campo Grande**, criado em 2015.", exemplo: "Campo Grande → região **Noroeste**." },
+      { titulo: "Centro e legenda", texto: "O **Centro** concentra comércio e serviços. A Prefeitura organiza a cidade em **regiões** e **14 administrações regionais**; unidades de planejamento são outra classificação.", exemplo: "Região cardinal ≠ unidade de planejamento (APG)." }
+    ],
+    nucleo: "Regiões",
+    ramos: ["Norte", "Sudoeste", "Leste", "Noroeste"],
+    roteiro: ["Localize o bairro, distrito ou equipamento.", "Classifique pela região cardinal adotada.", "Explique a referência local (distrito, aeroporto, universidade)."],
+    resposta: { curta: "Não.", explicacao: "**APG** é unidade de **planejamento**; a zona ou região cardinal é uma **referência territorial**. Na prova, não misture as classificações." }
+  },
+  "M05-P04": {
+    subtitulo: "A sede e os seis distritos do município",
+    icone: "mapa",
+    cards: [
+      { titulo: "Sede e definição", texto: "Distrito é uma **divisão administrativa do município**, sem autonomia política. Campinas tem a **sede** e **6 distritos**.", exemplo: "Sousas é distrito de Campinas, e não município." },
+      { titulo: "Norte e noroeste", texto: "**Barão Geraldo** (norte, sede da Unicamp), **Nova Aparecida** (norte) e **Campo Grande** (noroeste, criado em 2015).", exemplo: "Unicamp → distrito de **Barão Geraldo**." },
+      { titulo: "Leste e proteção", texto: "**Sousas** e **Joaquim Egídio**, a leste, em área de **proteção ambiental**, com perfil mais rural e turístico.", exemplo: "Sousas e Joaquim Egídio → região **Leste**." },
+      { titulo: "Oeste e sudoeste", texto: "**Ouro Verde**, na região sudoeste, criado em **2015**, junto com Campo Grande.", exemplo: "Distritos mais novos: **Campo Grande** e **Ouro Verde**." },
+      { titulo: "Administração", texto: "Os distritos são atendidos por **subprefeituras e administrações regionais** ligadas à Prefeitura; não elegem prefeito nem têm câmara própria.", exemplo: "Subprefeitura de Barão Geraldo → parte da Prefeitura de Campinas." }
+    ],
+    nucleo: "Distritos",
+    ramos: ["Definição", "Norte", "Leste", "Sudoeste"],
+    roteiro: ["Localize o distrito no mapa.", "Classifique a região: norte, leste, noroeste ou sudoeste.", "Explique uma característica (Unicamp, proteção ambiental, criação recente)."],
+    resposta: { curta: "Distritos do município de Campinas.", explicacao: "Ficam na **região leste**, em área de proteção ambiental; não são municípios autônomos." }
+  },
+  "M05-P05": {
+    subtitulo: "Os equipamentos públicos municipais que a Guarda protege",
+    icone: "mapa",
+    cards: [
+      { titulo: "Sedes administrativas", texto: "O **Paço Municipal** é a sede da Prefeitura; **subprefeituras** e **administrações regionais** atendem regiões e distritos.", exemplo: "Subprefeitura de Sousas → serviço municipal descentralizado." },
+      { titulo: "Saúde", texto: "Rede municipal com **Centros de Saúde** (atenção primária, porta de entrada do SUS) e o **Hospital Municipal Dr. Mário Gatti**.", exemplo: "Centro de Saúde → **atenção primária**." },
+      { titulo: "Educação", texto: "Unidades municipais de **educação infantil** (creches e CEIs) e **escolas de ensino fundamental** (EMEFs).", exemplo: "Segurança escolar no entorno → competência da Guarda." },
+      { titulo: "Segurança", texto: "A **Guarda Municipal** protege bens, serviços, logradouros e instalações do Município: conhecer os próprios públicos faz parte do trabalho.", exemplo: "Praças, parques e prédios públicos = **próprios municipais**." },
+      { titulo: "Centros de referência", texto: "**CRAS** (proteção social básica) e **CREAS** (proteção especial, direitos violados) formam a rede **socioassistencial**.", exemplo: "CRAS → assistência social, e não saúde." }
+    ],
+    nucleo: "Próprios públicos",
+    ramos: ["Administração", "Saúde", "Educação", "Segurança"],
+    roteiro: ["Identifique o equipamento.", "Classifique a categoria: administração, saúde, educação, segurança ou assistência.", "Explique sua função para o cidadão."],
+    resposta: { curta: "Na rede socioassistencial.", explicacao: "O **CRAS** pertence à **assistência social**, e não à saúde ou à educação." }
+  },
+
+  // ======================= MÓDULO 06 · ESTATUTO GERAL DAS GUARDAS MUNICIPAIS =======================
+  "M06-P01": {
+    subtitulo: "Lei 13.022/2014: natureza, princípios e competências",
+    icone: "escudo",
+    cards: [
+      { titulo: "Âmbito e natureza", texto: "Instituição de **caráter civil**, uniformizada e armada conforme previsto em lei, com função de **proteção municipal preventiva** (art. 2º).", exemplo: "Guarda municipal **não** é força militar." },
+      { titulo: "Princípios mínimos", texto: "Direitos humanos e cidadania; preservação da vida; **patrulhamento preventivo**; evolução social da comunidade; **uso progressivo da força** (art. 3º).", exemplo: "Subordinação à PM **não** é princípio." },
+      { titulo: "Competência geral", texto: "Proteção de **bens, serviços, logradouros públicos e instalações** do Município (art. 4º): bens de uso comum, especial e dominiais.", exemplo: "Praça, escola e prédio da prefeitura → competência geral." },
+      { titulo: "Competências específicas", texto: "Prevenção, patrimônio ecológico e cultural, **segurança escolar**, apoio ao trânsito; no **flagrante**, encaminha o autor ao delegado e preserva o local (art. 5º).", exemplo: "Flagrante → encaminha ao **delegado**, sem lavrar o auto." },
+      { titulo: "Cooperação e limites", texto: "Atua **respeitadas as competências** federais e estaduais; pode agir com outros órgãos e municípios vizinhos; integra o **Susp**.", exemplo: "Investigar crimes → **não** é atribuição da guarda." }
+    ],
+    nucleo: "Guarda municipal",
+    ramos: ["Caráter civil", "Princípios", "Competência geral", "Específicas"],
+    roteiro: ["Identifique o dispositivo (arts. 2º a 5º).", "Delimite a regra: natureza, princípio ou competência.", "Confira o limite: competências de outros órgãos."],
+    resposta: { curta: "Proteger bens, serviços, logradouros e instalações do Município.", explicacao: "É a **competência geral** do art. 4º; as competências do art. 5º detalham como ela é exercida." }
+  },
+  "M06-P02": {
+    subtitulo: "Lei 13.022/2014: criação, efetivo, requisitos, controle e vedações",
+    icone: "escudo",
+    cards: [
+      { titulo: "Criação e efetivo", texto: "Criada por **lei municipal**. Efetivo máximo: **0,4%** da população (até 50 mil hab.), **0,3%** (até 500 mil; mín. 200) e **0,2%** (acima de 500 mil; mín. 1.500).", exemplo: "Campinas (mais de 1 milhão de hab.) → até **0,2%**." },
+      { titulo: "Requisitos de investidura", texto: "Nacionalidade brasileira, direitos políticos, quitação militar e eleitoral, **nível médio**, idade mínima de **18 anos**, aptidão física, mental e psicológica, idoneidade moral (art. 10).", exemplo: "Idade mínima: **18**, e não 21 anos." },
+      { titulo: "Capacitação", texto: "O exercício do cargo exige **capacitação específica**, com matriz curricular compatível; o Município pode criar órgão próprio de formação (arts. 11 e 12).", exemplo: "Curso de formação → exigência legal." },
+      { titulo: "Corregedoria e ouvidoria", texto: "Controle **interno**: corregedoria (efetivo acima de 50 ou uso de arma de fogo). Controle **externo**: **ouvidoria**, independente da direção (art. 13).", exemplo: "Ouvidoria existe em **qualquer** guarda." },
+      { titulo: "Prerrogativas e vedações", texto: "Cargos em comissão só para **efetivos** do quadro; **porte de arma** conforme a lei; cela separada antes da condenação definitiva; proibida denominação **igual à militar**.", exemplo: "Patentes militares → **vedadas** (art. 19)." }
+    ],
+    nucleo: "Estrutura e controle",
+    ramos: ["Efetivo", "Requisitos", "Capacitação", "Controle"],
+    roteiro: ["Identifique o dispositivo (arts. 6º a 19).", "Delimite a regra: criação, requisito, controle ou vedação.", "Confira números e condições (0,2%, 18 anos, mais de 50 servidores)."],
+    resposta: { curta: "A ouvidoria.", explicacao: "É o **controle externo**, independente da direção da guarda (art. 13, II); a corregedoria faz o controle **interno**." }
   }
 };

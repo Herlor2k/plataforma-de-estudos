@@ -99,7 +99,7 @@
   html,body{background:#fff!important}
   body *{visibility:hidden}
   .folha,.folha *{visibility:visible}
-  .folha{position:absolute;left:0;top:0;width:196mm;border:0;border-radius:0;padding:0;font-size:9.6pt}
+  .folha{position:absolute;left:0;top:0;width:196mm;border:0;border-radius:0;padding:0;font-size:9.3pt}
   .f-resp.oculta .f-curta,.f-resp.oculta .f-expl{filter:none}
   .f-resp.oculta::after{display:none}
   .f-card{break-inside:avoid}
