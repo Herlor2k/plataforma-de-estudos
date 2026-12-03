@@ -806,5 +806,146 @@ export const CONTEUDO = {
     ramos: ["Ação penal", "Discriminação", "Abandono", "Patrimônio"],
     roteiro: ["Identifique o dispositivo (arts. 95 a 108).", "Delimite a conduta: discriminar, abandonar, desviar ou coagir.", "Confira a regra da ação penal e das imunidades."],
     resposta: { curta: "Pública incondicionada.", explicacao: "Art. 95: o Ministério Público age **sem depender** de representação da vítima, e as imunidades patrimoniais do Código Penal não se aplicam." }
+  },
+
+  // ======================= MÓDULO 09 · CÓDIGO PENAL · PESSOA =======================
+  "M09-P01": {
+    subtitulo: "Código Penal, arts. 121 a 128: homicídio, feminicídio, suicídio, infanticídio e aborto",
+    icone: "balanca",
+    cards: [
+      { titulo: "Homicídio", texto: "Matar alguém (art. 121): **simples** (6 a 20 anos), **privilegiado** (relevante valor moral ou social, ou violenta emoção após injusta provocação), **qualificado** (12 a 30 anos) e **culposo**.", exemplo: "Matar por motivo torpe → homicídio **qualificado**." },
+      { titulo: "Feminicídio", texto: "**Crime autônomo** desde a Lei 14.994/2024 (art. 121-A): matar mulher por razões da condição do sexo feminino. Pena de **20 a 40 anos**.", exemplo: "Violência doméstica ou menosprezo à condição de mulher → **art. 121-A**." },
+      { titulo: "Induzimento ao suicídio", texto: "Induzir, instigar ou **prestar auxílio** a suicídio ou a **automutilação** (art. 122).", exemplo: "Incentivar alguém a se automutilar pela internet → **art. 122**." },
+      { titulo: "Infanticídio", texto: "Matar, sob a influência do **estado puerperal**, o próprio filho, durante o parto ou logo após (art. 123).", exemplo: "Sem estado puerperal → é **homicídio**." },
+      { titulo: "Aborto", texto: "Provocado pela gestante, com seu consentimento ou por terceiro. **Não se pune** o aborto feito por médico quando **necessário** (risco de vida) ou em gravidez resultante de **estupro** (art. 128).", exemplo: "Gravidez decorrente de estupro → aborto **legal** (art. 128)." }
+    ],
+    nucleo: "Crimes contra a vida",
+    ramos: ["Homicídio", "Feminicídio", "Suicídio", "Infanticídio"],
+    roteiro: ["Identifique a conduta e o artigo.", "Delimite a forma: simples, qualificada, privilegiada ou culposa.", "Confira a condição especial (puerpério, hipóteses do art. 128)."],
+    resposta: { curta: "Sim.", explicacao: "Desde a Lei 14.994/2024, o feminicídio é **crime autônomo**, no **art. 121-A**." }
+  },
+  "M09-P02": {
+    subtitulo: "Código Penal, art. 129: leve, grave, gravíssima, culposa e doméstica",
+    icone: "balanca",
+    cards: [
+      { titulo: "Bem jurídico e elementos", texto: "Ofender a **integridade corporal ou a saúde** de outrem (art. 129). Lesão leve: detenção de 3 meses a 1 ano.", exemplo: "Soco que causa hematoma → lesão **leve**." },
+      { titulo: "Grave e gravíssima", texto: "**Grave** (§ 1º): incapacidade por mais de 30 dias, perigo de vida, **debilidade permanente**. **Gravíssima** (§ 2º): **perda ou inutilização** de membro, sentido ou função, deformidade permanente.", exemplo: "Perder a visão dos dois olhos → **gravíssima**." },
+      { titulo: "Lesão culposa", texto: "Detenção de 2 meses a 1 ano (§ 6º). O juiz pode aplicar o **perdão judicial** se as consequências atingirem gravemente o próprio agente (§ 8º).", exemplo: "Acidente que fere o próprio filho → pode haver **perdão judicial**." },
+      { titulo: "Contexto doméstico", texto: "Lesão contra ascendente, descendente, irmão, cônjuge ou companheiro, ou com quem conviva, tem pena maior (§ 9º); contra a mulher por razões do sexo feminino, § 13.", exemplo: "Agressão ao companheiro em casa → **§ 9º**." },
+      { titulo: "Distinções", texto: "**Debilidade** permanente = grave; **perda ou inutilização** = gravíssima. Lesão seguida de **morte** (§ 3º): a morte não foi querida nem assumida.", exemplo: "Soco, queda e morte não desejada → lesão **seguida de morte**." }
+    ],
+    nucleo: "Lesão corporal",
+    ramos: ["Integridade", "Grave", "Culposa", "Doméstica"],
+    roteiro: ["Identifique o resultado da lesão.", "Classifique: leve, grave, gravíssima, culposa ou seguida de morte.", "Confira o contexto (doméstico, contra a mulher)."],
+    resposta: { curta: "Sim.", explicacao: "A **perda ou inutilização** de membro, sentido ou função está no **§ 2º** do art. 129 (lesão gravíssima)." }
+  },
+  "M09-P03": {
+    subtitulo: "Código Penal, arts. 130 a 145: perigo, omissão, rixa e crimes contra a honra",
+    icone: "balanca",
+    cards: [
+      { titulo: "Crimes de perigo", texto: "Perigo de contágio venéreo (130) e de moléstia grave (131); **perigo para a vida ou a saúde** de outrem (132): basta expor a risco, sem resultado.", exemplo: "Expor trabalhador a risco grave sem proteção → **art. 132**." },
+      { titulo: "Abandono e omissão", texto: "Abandono de incapaz (133); **omissão de socorro** (135): não prestar assistência, sem risco pessoal, nem pedir socorro; **maus-tratos** (136).", exemplo: "Ver ferido na rua e ir embora sem chamar ajuda → **art. 135**." },
+      { titulo: "Rixa", texto: "Participar de rixa é crime, **salvo para separar os contendores** (art. 137). Se houver morte ou lesão grave, a pena aumenta para todos.", exemplo: "Entrou na briga só para apartar → **não** é crime." },
+      { titulo: "Crimes contra a honra", texto: "**Calúnia**: imputar falsamente **crime**. **Difamação**: imputar fato **ofensivo à reputação**. **Injúria**: ofender dignidade ou decoro, **sem fato** (arts. 138 a 140).", exemplo: "Chamar de “ladrão” sem fato → **injúria**." },
+      { titulo: "Exceções e ação penal", texto: "Exceção da verdade cabe na calúnia; a **retratação** antes da sentença isenta de pena na calúnia e na difamação. Ação penal, em regra, **privada** (art. 145).", exemplo: "Ofendido entra com **queixa-crime**." }
+    ],
+    nucleo: "Perigo e honra",
+    ramos: ["Perigo", "Omissão", "Rixa", "Honra"],
+    roteiro: ["Identifique a conduta: expor, omitir, brigar ou ofender.", "Na honra, verifique se há fato imputado e se é crime.", "Confira a exceção (separar a rixa, retratação)."],
+    resposta: { curta: "Calúnia.", explicacao: "Art. 138: **imputar falsamente fato definido como crime**. Se o fato não for crime, é difamação." }
+  },
+  "M09-P04": {
+    subtitulo: "Código Penal, arts. 146 a 154-B: liberdade pessoal, domicílio e segredos",
+    icone: "balanca",
+    cards: [
+      { titulo: "Constrangimento ilegal", texto: "Constranger alguém, com violência ou grave ameaça, a **não fazer o que a lei permite** ou fazer o que ela não manda (art. 146). Art. 146-A: **intimidação sistemática** (bullying).", exemplo: "Obrigar alguém, sob ameaça, a sair da fila → **art. 146**." },
+      { titulo: "Ameaça e perseguição", texto: "**Ameaça** (147): prometer mal injusto e grave. **Perseguição** (147-A): perseguir **reiteradamente**. **Violência psicológica contra a mulher** (147-B).", exemplo: "Seguir e vigiar a ex todos os dias → **perseguição**." },
+      { titulo: "Cárcere e tráfico", texto: "**Sequestro e cárcere privado** (148), **redução a condição análoga à de escravo** (149) e **tráfico de pessoas** (149-A).", exemplo: "Trabalho forçado com dívida impagável → **art. 149**." },
+      { titulo: "Domicílio e correspondência", texto: "**Violação de domicílio** (150): entrar ou permanecer em casa alheia contra a vontade do morador. Não há crime de dia, para prisão com as formalidades legais, ou a qualquer hora se ali ocorre **crime** (§ 3º).", exemplo: "Guarda entra na casa onde ocorre crime → **não** é violação." },
+      { titulo: "Segredos e informática", texto: "Divulgação de segredo (153), violação de segredo profissional (154) e **invasão de dispositivo informático** (154-A); ação penal, em regra, mediante **representação** (154-B).", exemplo: "Invadir o celular de alguém para copiar fotos → **art. 154-A**." }
+    ],
+    nucleo: "Liberdade individual",
+    ramos: ["Constrangimento", "Ameaça", "Cárcere", "Domicílio"],
+    roteiro: ["Identifique o bem atingido: liberdade, domicílio ou segredo.", "Localize o artigo, inclusive os intercalados (146-A, 147-A, 147-B).", "Confira as exceções (flagrante) e a ação penal."],
+    resposta: { curta: "Sim.", explicacao: "**Ameaça** está no art. 147; **perseguição**, no art. 147-A, e exige reiteração." }
+  },
+
+  // ======================= MÓDULO 10 · CÓDIGO PENAL · PATRIMÔNIO =======================
+  "M10-P01": {
+    subtitulo: "Código Penal, arts. 155 a 160: subtração, violência e vantagem exigida",
+    icone: "balanca",
+    cards: [
+      { titulo: "Furto", texto: "Subtrair coisa alheia móvel (art. 155). Aumenta no **repouso noturno**; **qualificado** por rompimento de obstáculo, abuso de confiança, fraude, escalada, destreza, chave falsa ou concurso de pessoas.", exemplo: "Arrombar o portão para levar a bicicleta → furto **qualificado**." },
+      { titulo: "Roubo", texto: "Subtração com **violência ou grave ameaça** à pessoa (art. 157). **Impróprio** (§ 1º): violência logo depois, para garantir a coisa. **Latrocínio**: roubo com morte.", exemplo: "Empurrar o segurança para fugir com o produto → roubo **impróprio**." },
+      { titulo: "Extorsão", texto: "Constranger com violência ou grave ameaça para obter **vantagem econômica**: a vítima é obrigada a fazer, tolerar ou deixar de fazer algo (art. 158).", exemplo: "Cobrar “taxa de proteção” do comerciante → **extorsão**." },
+      { titulo: "Extorsão mediante sequestro", texto: "Sequestrar pessoa para obter qualquer vantagem como **condição ou preço do resgate** (art. 159).", exemplo: "Manter refém até a família pagar → **art. 159**." },
+      { titulo: "Extorsão indireta", texto: "Exigir ou receber, como garantia de dívida, **documento** que pode dar causa a procedimento criminal contra a vítima ou terceiro (art. 160).", exemplo: "Agiota exige cheque sem fundos como garantia → **art. 160**." }
+    ],
+    nucleo: "Subtração e extorsão",
+    ramos: ["Furto", "Roubo", "Extorsão", "Sequestro"],
+    roteiro: ["Verifique se houve subtração ou entrega pela vítima.", "Verifique se houve violência ou grave ameaça.", "Confira a forma: qualificada, impróprio, latrocínio, sequestro."],
+    resposta: { curta: "Violência ou grave ameaça à pessoa.", explicacao: "O roubo é a subtração com **violência ou grave ameaça**, ou após reduzir a vítima à impossibilidade de resistência (art. 157)." }
+  },
+  "M10-P02": {
+    subtitulo: "Código Penal, arts. 161 a 170: usurpação, dano e apropriação",
+    icone: "balanca",
+    cards: [
+      { titulo: "Usurpação", texto: "**Alteração de limites** (mover marco divisório), usurpação de águas e **esbulho possessório**: invadir terreno alheio com violência, grave ameaça ou mais de duas pessoas (arts. 161 e 162).", exemplo: "Mudar a cerca para o terreno do vizinho → **alteração de limites**." },
+      { titulo: "Dano", texto: "Destruir, inutilizar ou deteriorar coisa alheia (art. 163). **Qualificado** se contra patrimônio público, com violência, substância inflamável ou por motivo egoístico.", exemplo: "Quebrar o banco da praça → dano **qualificado** (patrimônio público)." },
+      { titulo: "Apropriação indébita", texto: "Apropriar-se de coisa alheia móvel de que tem a **posse ou detenção** (art. 168). A posse é anterior e lícita.", exemplo: "Não devolver o notebook recebido para trabalhar → **art. 168**." },
+      { titulo: "Apropriação previdenciária", texto: "Deixar de **repassar à previdência** social as contribuições recolhidas dos contribuintes, no prazo legal (art. 168-A).", exemplo: "Empresa desconta INSS do salário e não repassa → **art. 168-A**." },
+      { titulo: "Erro e coisa achada", texto: "Apropriar-se de coisa recebida por **erro**, caso fortuito ou força da natureza; ou de **coisa achada**, sem devolver ao dono ou entregar à autoridade em **15 dias** (art. 169).", exemplo: "Ficar com a carteira achada na rua → **coisa achada**." }
+    ],
+    nucleo: "Dano e apropriação",
+    ramos: ["Usurpação", "Dano", "Apropriação", "Previdenciária"],
+    roteiro: ["Verifique se o agente já tinha a coisa ou a subtraiu.", "Classifique: dano, apropriação ou usurpação.", "Confira qualificadoras e prazos (patrimônio público, 15 dias)."],
+    resposta: { curta: "A posse ou detenção prévia da coisa.", explicacao: "Na **apropriação indébita**, o agente já tem a **posse ou detenção** lícita do bem; no furto, ele o subtrai." }
+  },
+  "M10-P03": {
+    subtitulo: "Código Penal, arts. 171 a 183-A: fraudes, receptação e imunidades",
+    icone: "balanca",
+    cards: [
+      { titulo: "Estelionato", texto: "Obter vantagem ilícita induzindo ou mantendo alguém em **erro**, por artifício ou ardil (art. 171). **Fraude eletrônica**: pena maior. Ação, em regra, mediante **representação**.", exemplo: "Golpe do falso funcionário do banco → **estelionato**." },
+      { titulo: "Demais fraudes", texto: "Duplicata simulada (172), abuso de incapazes (173), fraude no comércio (175) e outras fraudes, como comer ou se hospedar **sem dinheiro para pagar** (176).", exemplo: "Jantar no restaurante sabendo que não pode pagar → **art. 176**." },
+      { titulo: "Receptação", texto: "Adquirir, receber, transportar ou ocultar coisa que **sabe** ser produto de crime (art. 180). **Culposa**: deveria presumir a origem pelo preço ou por quem oferece.", exemplo: "Comprar celular novo por R$ 50 de um desconhecido → **receptação culposa**." },
+      { titulo: "Escusas", texto: "**Isento de pena** quem pratica crime patrimonial contra **cônjuge** (na constância do casamento), **ascendente ou descendente** (art. 181). Contra irmão, ação mediante representação (art. 182).", exemplo: "Filho furta dinheiro do pai de 45 anos → **isento** de pena." },
+      { titulo: "Limites das escusas", texto: "As imunidades **não valem** em roubo, extorsão, crime com violência ou grave ameaça, para o terceiro que participa ou se a vítima tem **60 anos ou mais** (art. 183).", exemplo: "Filho furta o pai de 70 anos → **responde** pelo crime." }
+    ],
+    nucleo: "Fraude e receptação",
+    ramos: ["Estelionato", "Fraudes", "Receptação", "Escusas"],
+    roteiro: ["Verifique se houve engano da vítima (fraude) ou compra de produto de crime.", "Confira se há parentesco que gere imunidade.", "Verifique os limites do art. 183."],
+    resposta: { curta: "Não.", explicacao: "O **art. 183** afasta as imunidades em roubo, extorsão, crimes com violência ou grave ameaça e contra vítima de 60 anos ou mais." }
+  },
+
+  // ======================= MÓDULO 11 · CÓDIGO PENAL · ADMINISTRAÇÃO PÚBLICA =======================
+  "M11-P01": {
+    subtitulo: "Código Penal, arts. 312 a 318: peculato, concussão e corrupção passiva",
+    icone: "balanca",
+    cards: [
+      { titulo: "Peculato", texto: "Apropriar-se ou **desviar** bem de que tem a posse em razão do cargo (art. 312); **peculato-furto**: subtrair valendo-se do cargo. **Culposo**: reparar antes da sentença **extingue a punibilidade**.", exemplo: "Levar para casa o notebook da repartição → **peculato**." },
+      { titulo: "Sistemas da Administração", texto: "**Inserir dados falsos** ou alterar e excluir dados corretos em sistema da Administração para obter vantagem (313-A); modificar sistema sem autorização (313-B).", exemplo: "Apagar multas do sistema mediante pagamento → **313-A**." },
+      { titulo: "Documentos", texto: "**Extraviar** livro ou documento de que tem a guarda em razão do cargo, **sonegá-lo ou inutilizá-lo** (art. 314). Emprego irregular de verbas públicas (315).", exemplo: "Rasgar o auto de infração de um conhecido → **art. 314**." },
+      { titulo: "Concussão e corrupção", texto: "**Concussão** (316): **exigir** vantagem indevida. **Excesso de exação**: cobrar tributo indevido. **Corrupção passiva** (317): **solicitar ou receber**, ou aceitar promessa.", exemplo: "Exigiu dinheiro → **concussão** · Pediu → **corrupção passiva**." },
+      { titulo: "Contrabando e descaminho", texto: "Facilitar, com infração de dever funcional, a prática de **contrabando ou descaminho** (art. 318).", exemplo: "Fiscal que libera mercadoria proibida → **art. 318**." }
+    ],
+    nucleo: "Crimes funcionais",
+    ramos: ["Peculato", "Sistemas", "Documentos", "Concussão"],
+    roteiro: ["Identifique o verbo: apropriar, inserir, extraviar, exigir ou solicitar.", "Localize o artigo correspondente (312 a 318).", "Confira a forma: culposa, com reparação, excesso de exação."],
+    resposta: { curta: "Exigir.", explicacao: "Na **concussão** (art. 316), o funcionário **exige**; na corrupção passiva (art. 317), **solicita** ou **recebe**." }
+  },
+  "M11-P02": {
+    subtitulo: "Código Penal, arts. 319 a 327: prevaricação, sigilo e conceito de funcionário",
+    icone: "balanca",
+    cards: [
+      { titulo: "Prevaricação", texto: "Retardar ou deixar de praticar ato de ofício, ou praticá-lo contra a lei, para satisfazer **interesse ou sentimento pessoal** (319). 319-A: deixar de vedar o acesso do preso a **celular**.", exemplo: "Não autuar o amigo para não se indispor → **prevaricação**." },
+      { titulo: "Condescendência e advocacia", texto: "**Condescendência criminosa** (320): por indulgência, não punir subordinado infrator. **Advocacia administrativa** (321): defender interesse privado usando o cargo.", exemplo: "Usar o cargo para agilizar o processo do primo → **art. 321**." },
+      { titulo: "Violência e abandono", texto: "Praticar **violência** no exercício da função (322); **abandonar o cargo público**, fora dos casos permitidos em lei (323).", exemplo: "Deixar o posto e sumir durante o plantão → **abandono de função**." },
+      { titulo: "Exercício irregular e sigilo", texto: "Exercer a função **antes** das exigências legais ou **depois** de exonerado ou suspenso (324); **revelar fato sigiloso** que conhece em razão do cargo (325).", exemplo: "Contar a terceiros dados de investigação → **art. 325**." },
+      { titulo: "Funcionário público", texto: "Para o CP, é quem exerce **cargo, emprego ou função pública**, ainda que **transitoriamente ou sem remuneração** (art. 327); equipara-se quem atua em paraestatal ou empresa contratada.", exemplo: "Mesário na eleição → **funcionário público** para o CP." }
+    ],
+    nucleo: "Crimes funcionais",
+    ramos: ["Prevaricação", "Advocacia", "Abandono", "Sigilo"],
+    roteiro: ["Identifique o dever funcional violado.", "Localize o artigo (319 a 325).", "Confira se o agente é funcionário público pelo art. 327."],
+    resposta: { curta: "Sim.", explicacao: "O art. 327 abrange o exercício **transitório**, ainda que **sem remuneração**." }
   }
 };
