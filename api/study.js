@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { catalog, expire, fail, freshProgress, required, studentAction, studentView } from '../lib/domain.js';
+import { catalog, expire, fail, freshProgress, required, studentAction, studentView } from '../public/assets/domain.js';
 import { adminAction } from '../lib/admin.js';
-import { getFile, local, putFile, remote, transaction } from '../lib/storage.js';
+import { getFile, hosted, local, putFile, remote, transaction } from '../lib/storage.js';
 
 const max = 4400000;
 const anon = process.env.SUPABASE_ANON_KEY;
@@ -55,7 +55,7 @@ export default async function handler(request, response) {
   };
   try {
     const url = new URL(request.url || '/', 'http://localhost');
-    if (request.method === 'GET' && !url.searchParams.has('file')) return reply({demo:local()});
+    if (request.method === 'GET' && !url.searchParams.has('file')) return reply({demo:local(), browserMode:!hosted && !local()});
     const token = cookie(request,sessionKey);
     if (request.method === 'GET') {
       const user = await userFromToken(token);

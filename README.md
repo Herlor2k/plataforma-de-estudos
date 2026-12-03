@@ -8,6 +8,8 @@ Com Node.js 24, execute `npm start` na raiz e abra `http://127.0.0.1:3000`. A de
 
 ## Publicar na Vercel
 
+Importe o repositório na Vercel pela raiz do projeto com o preset Other. Sem variáveis do Supabase, o aluno já pode entrar com qualquer e-mail em formato válido e estudar com o conteúdo de exemplo. Nessa modalidade, o cookie mantém a sessão e o armazenamento do navegador guarda o progresso. O painel administrativo e a persistência no servidor ficam disponíveis após a configuração abaixo.
+
 1. No Supabase, crie um projeto e execute `supabase.sql` no SQL Editor. O script cria a tabela de dados e o bucket privado para os mapas.
 2. Nos modelos de e-mail **Magic Link** e **Confirm Sign Up** do Supabase, use `{{ .Token }}` para enviar o código. Configure a entrega de e-mails para o endereço administrativo. Consulte a [documentação de códigos por e-mail](https://supabase.com/docs/guides/auth/auth-email-passwordless).
 3. Importe este repositório na Vercel usando a raiz do projeto e o preset Other. Em Environment Variables, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `ADMIN_EMAIL`. A chave service role é usada exclusivamente no servidor. O arquivo `.env.example` lista as variáveis sem segredos.

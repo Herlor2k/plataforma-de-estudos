@@ -6,6 +6,8 @@ const assets = {
   '/':['index.html','text/html'],
   '/assets/app.js':['assets/app.js','text/javascript'],
   '/assets/admin.js':['assets/admin.js','text/javascript'],
+  '/assets/browser-store.js':['assets/browser-store.js','text/javascript'],
+  '/assets/domain.js':['assets/domain.js','text/javascript'],
   '/assets/style.css':['assets/style.css','text/css']
 };
 createServer(async (request,response) => {

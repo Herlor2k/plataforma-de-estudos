@@ -6,7 +6,29 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import handler from '../api/study.js';
-import { initial, freshProgress, studentAction, today } from '../lib/domain.js';
+import { initial, freshProgress, studentAction, today } from '../public/assets/domain.js';
+import { browserStudy } from '../public/assets/browser-store.js';
+
+test('sem Supabase, qualquer e-mail válido estuda e retoma o progresso no navegador', () => {
+  const values = new Map();
+  const storage = {getItem:key => values.get(key), setItem:(key,value) => values.set(key,value)};
+  const page = {location:{protocol:'https:'},cookie:''};
+  const call = (action,args = {}) => browserStudy(action,args,storage,page);
+  assert.throws(() => call('home'), {status:401});
+  call('enter',{email:' Qualquer@exemplo.invalid '});
+  assert.equal(call('home').email,'qualquer@exemplo.invalid');
+  call('map',{id:'m0',done:true});
+  assert.equal(call('collect',{topic:'t0'}).added,2);
+  const attempt = call('exam-start',{id:'e1'});
+  call('exam-update',{id:attempt.id,index:0,choice:1});
+  call('logout');
+  call('enter',{email:'outro@exemplo.invalid'});
+  assert.deepEqual(call('home').maps,{});
+  call('enter',{email:'qualquer@exemplo.invalid'});
+  assert.equal(call('home').maps.m0.status,'done');
+  assert.equal(call('exam-view',{id:attempt.id}).answers[0],1);
+  assert.throws(() => call('admin-view'),{status:404});
+});
 
 test('deadlines, question snapshots and repeated review ratings', () => {
   const db = initial();

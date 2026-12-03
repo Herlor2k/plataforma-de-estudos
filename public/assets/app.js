@@ -1,4 +1,5 @@
 import { renderAdmin, adminEvent } from './admin.js';
+import { browserStudy } from './browser-store.js';
 
 const shell = document.querySelector('#shell');
 const notice = document.querySelector('#notice');
@@ -18,6 +19,7 @@ let app, demo = false, screen = 'home', mapId = '', zoom = 100, session, attempt
 let filters = {query:'',discipline:'',status:'',topic:''};
 let reviewDiscipline = '';
 let adminLogin = false, adminEmail = '';
+let browserMode = false;
 
 export function announce(message) {
   notice.textContent = message;
@@ -25,6 +27,7 @@ export function announce(message) {
   noticeTimer = setTimeout(() => {notice.textContent = '';},5500);
 }
 export async function rpc(action, args = {}) {
+  if (browserMode) return browserStudy(action,args);
   const response = await fetch('/api/study',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...args})});
   const data = await response.json();
   if (!response.ok) throw Object.assign(new Error(data.error || 'Falha na conexão.'),{status:response.status});
@@ -50,7 +53,8 @@ function login() {
     '<form data-form="'+(adminLogin && adminEmail ? 'verify' : adminLogin ? 'otp' : 'enter')+'">'+field('E-mail','email',adminEmail,'email','required autocomplete="email"')+
     (adminLogin && adminEmail ? field('Código de acesso','code','','text','required inputmode="numeric" autocomplete="one-time-code"') : '')+
     '<button class="primary" type="submit">'+(adminLogin && !adminEmail ? 'Enviar código' : 'Entrar')+'</button></form>'+
-    actions(btn(adminLogin ? 'Voltar à entrada do aluno' : 'Acesso administrativo','admin-login'),
+    (browserMode ? '<p class="muted">Conteúdo de exemplo. Seu progresso fica neste navegador.</p>' : '')+
+    actions(browserMode ? '' : btn(adminLogin ? 'Voltar à entrada do aluno' : 'Acesso administrativo','admin-login'),
       demo ? btn('Experimentar como aluno','demo-student') : '', demo && adminLogin ? btn('Administração de demonstração','demo-admin') : '',
       adminLogin && adminEmail ? btn('Solicitar novo código','otp-reset') : '')+'</section></main>';
 }
@@ -309,7 +313,14 @@ shell.addEventListener('submit',event => {
 shell.innerHTML = '<main class="login" id="main">Carregando a plataforma…</main>';
 try {
   const config = await fetch('/api/study');
-  demo = (await config.json()).demo;
+  if (config.status === 404) {
+    browserMode = true;
+  } else {
+    if (!config.ok) throw new Error('Não foi possível carregar a plataforma. Tente novamente.');
+    const settings = await config.json();
+    demo = settings.demo;
+    browserMode = settings.browserMode;
+  }
   await refresh();
 } catch (error) {
   if (error.status !== 401) announce(error.message || 'Não foi possível carregar.');

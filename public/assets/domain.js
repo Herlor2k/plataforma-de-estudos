@@ -1,6 +1,4 @@
-import { randomUUID } from 'node:crypto';
-
-export const id = randomUUID;
+export const id = () => globalThis.crypto.randomUUID();
 export const today = (time = Date.now()) => isoDay(time);
 function isoDay(time) {
   const fields = Object.fromEntries(new Intl.DateTimeFormat('en', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(time).map(({type,value}) => [type,value]));
