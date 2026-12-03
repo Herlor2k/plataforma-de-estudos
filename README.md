@@ -1,26 +1,49 @@
-# Revisa Guarda | Campinas
+# Revisa Guarda | Campinas — Plataforma de estudos
 
-Plataforma independente de preparação para o concurso, com biblioteca de mapas, questões comentadas, simulados e revisão espaçada.
-
-## Experimentar localmente
-
-Com Node.js 24, execute `npm start` na raiz e abra `http://127.0.0.1:3000`. A demonstração guarda dados em `.data/`. Digite um e-mail para estudar ou use **Acesso administrativo → Administração de demonstração**. O servidor local escuta apenas na própria máquina.
+Plataforma de estudos para a prova objetiva da Guarda Municipal de Campinas (Edital nº 02/2026 · Vunesp).
+Site estático em HTML, CSS e JavaScript, sem etapa de build. Funciona no celular e no computador.
 
 ## Publicar na Vercel
 
-Importe o repositório na Vercel pela raiz do projeto com o preset Other. Sem variáveis do Supabase, o aluno já pode entrar com qualquer e-mail em formato válido e estudar com o conteúdo de exemplo. Nessa modalidade, o cookie mantém a sessão e o armazenamento do navegador guarda o progresso. O painel administrativo e a persistência no servidor ficam disponíveis após a configuração abaixo.
+Importe este repositório na Vercel com o preset **Other**, sem comando de build e com a raiz como pasta de saída.
 
-1. No Supabase, crie um projeto e execute `supabase.sql` no SQL Editor. O script cria a tabela de dados e o bucket privado para os mapas.
-2. Nos modelos de e-mail **Magic Link** e **Confirm Sign Up** do Supabase, use `{{ .Token }}` para enviar o código. Configure a entrega de e-mails para o endereço administrativo. Consulte a [documentação de códigos por e-mail](https://supabase.com/docs/guides/auth/auth-email-passwordless).
-3. Importe este repositório na Vercel usando a raiz do projeto e o preset Other. Em Environment Variables, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `ADMIN_EMAIL`. A chave service role é usada exclusivamente no servidor. O arquivo `.env.example` lista as variáveis sem segredos.
-4. Publique pela Vercel. Use **Acesso administrativo** para entrar pelo e-mail definido e digitar o código recebido. O aluno usa a entrada principal com qualquer endereço válido, sem código.
+Para testar no computador, sirva a pasta com qualquer servidor estático, por exemplo:
 
-Por padrão, a instalação inicia com três assuntos, seis questões, seis cartões e um simulado de exemplo. Defina `SHOW_EXAMPLES=false` antes da primeira utilização se quiser iniciar com a biblioteca vazia. Em Configurações, ajuste a marca, a data da prova e a referência ao edital. O painel permite editar, publicar e arquivar os exemplos. Os exemplos são originais e independentes do edital oficial.
+```
+python -m http.server 8080
+```
 
-## Sessão e conteúdos
+e abra `http://localhost:8080`. (Abrir o `index.html` direto pelo arquivo não funciona, porque os módulos JavaScript precisam de um servidor.)
 
-- O progresso do aluno é guardado no servidor e recuperado com o mesmo e-mail e cookie do navegador. Outro navegador ou dispositivo começa com progresso próprio. Limpar os cookies perde o vínculo com o progresso anterior.
-- O painel administrativo pode bloquear e-mails, definir turmas e marcar o conteúdo com uma turma específica. Por padrão, os materiais publicados sem turma ficam disponíveis para qualquer aluno.
-- Os arquivos privados são entregues somente pela API após o controle de sessão e de permissão. PDFs usam o leitor do navegador. Em dispositivos sem leitor embutido, use a opção de abrir o arquivo em nova aba. O limite é de 3 MB por arquivo.
-- A pontuação do simulado soma os pesos das questões corretas. Questões incorretas ou em branco valem zero. O servidor trava a tentativa no prazo e calcula o resultado a partir das respostas já salvas.
-- Questões e cartões aceitam importação CSV no painel. Use o modelo correspondente e valide a prévia antes de importar.
+## Como funciona o acesso
+
+- A pessoa entra digitando o e-mail. Não há verificação: qualquer e-mail válido entra.
+- O progresso fica salvo no navegador (localStorage), ligado ao e-mail. Um cookie mantém a pessoa logada por 365 dias (`diasSessao` em `config.js`).
+- Entrar com o mesmo e-mail no mesmo navegador recupera o progresso. Outro navegador ou aparelho começa do zero; para levar o progresso, use **Minha conta → Baixar cópia do progresso** e **Restaurar cópia**.
+
+## O que tem na plataforma
+
+| Área | O que faz |
+|---|---|
+| Início | Dias até a prova, revisões de hoje, continuar de onde parou, progresso por matéria, último simulado e semana do cronograma. |
+| Conteúdo | 4 blocos da prova, 21 módulos, 97 mapas. Cada mapa tem imagem com zoom, versão em texto, teste rápido com resposta comentada e "Marcar como estudado". |
+| Simulados | Simulado completo (50 questões, 3 horas, divisão 12/6/2/30), simulado personalizado por módulo, cronômetro, marcar para revisar, nota, desempenho por matéria e por módulo, gabarito comentado e envio das erradas para a revisão. Dá para sair e continuar depois. |
+| Revisão | Repetição espaçada (Errei 10 min · Difícil · Bom · Fácil). Cada mapa estudado libera um cartão; questões erradas do simulado também viram cartões. |
+| Bônus 01 | Atualização por Retificação: registro das atualizações do edital, com aviso de novidade no início. |
+| Bônus 02 | Cronograma até a prova: os 97 mapas divididos por semana a partir do dia em que a pessoa começou, com as últimas semanas para revisão e simulados. |
+| Bônus 03 | Mapas em PDF para imprimir, por módulo e completo. |
+| Bônus 04 | Raio-X da Vunesp. |
+
+## Onde colocar o conteúdo
+
+| O quê | Onde |
+|---|---|
+| Imagem de cada mapa | `mapas/M01-P01.webp` (o nome é o identificador do mapa). Enquanto não existir, aparece "Mapa em produção". |
+| Texto de cada mapa | Em `data/modulos.js`, adicione no mapa o campo `texto: ["tópico 1", "tópico 2", "tópico 3", "tópico 4", "tópico 5"]`. |
+| Questões dos simulados | `data/questoes.js` (o formato está explicado no topo do arquivo). Apague as questões com `demo: true` quando o banco real entrar. |
+| PDFs | `pdf/modulo-01.pdf` … `pdf/modulo-21.pdf` e `pdf/revisa-guarda-campinas-97-mapas.pdf`. |
+| Atualizações do edital | `data/bonus.js` → `ATUALIZACOES` (a mais recente no topo). |
+| Raio-X da Vunesp | `data/bonus.js` → `RAIO_X`. |
+| Data da prova, suporte no WhatsApp | `config.js`. |
+
+`data/modulos.js` foi gerado a partir do blueprint dos mapas (títulos, base legal, os 5 tópicos, teste rápido e resposta comentada de cada mapa).
