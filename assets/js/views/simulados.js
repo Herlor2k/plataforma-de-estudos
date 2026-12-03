@@ -16,6 +16,7 @@ export const questoesDaVersao = v =>
     .sort((a, b) => ordemBloco(a.q) - ordemBloco(b.q) || a.i - b.i).map(x => x.q);
 const tentativas = (st, v) => st.simulados.filter(s => s.tipo === "oficial" && s.versao === v && s.fim);
 const disponivel = v => questoesDaVersao(v).length > 0;
+const todosDisponiveis = () => Array.from({ length: VERSOES }, (_, k) => k + 1).every(disponivel);
 export const proximaVersao = st => {
   for (let v = 1; v <= VERSOES; v++) if (disponivel(v) && !tentativas(st, v).length) return v;
   return null;
@@ -108,8 +109,8 @@ export function simulados() {
       <div class="dist">${BLOCOS.map(b => `<div><b>${b.questoes}</b>${b.nome}</div>`).join("")}</div>
       <button class="btn" data-versao="${prox}" ${andamento ? "disabled" : ""}>Começar Simulado ${prox}</button>`
       : `
-      <h2>Você fez todos os simulados disponíveis</h2>
-      <p>Refaça um deles abaixo para medir sua evolução. Novos simulados serão liberados aqui.</p>`}
+      <h2>${todosDisponiveis() ? `Você concluiu os ${VERSOES} simulados!` : "Você fez todos os simulados disponíveis"}</h2>
+      <p>${todosDisponiveis() ? "Agora, refaça os simulados abaixo para medir sua evolução, de preferência começando pelos que tiveram a menor nota." : "Refaça um deles abaixo para medir sua evolução. Novos simulados serão liberados aqui."}</p>`}
     </section>
 
     <h2 style="margin:22px 0 10px">Simulados completos</h2>
@@ -292,7 +293,9 @@ export function resultado(id) {
         <button class="btn ghost block" data-refazer ${andamento ? "disabled" : ""}>↻ Refazer o Simulado ${sim.versao}</button>
         ${prox
           ? `<button class="btn block" data-novo="${prox}" ${andamento ? "disabled" : ""}>Começar novo simulado (Simulado ${prox})</button>`
-          : `<button class="btn block" disabled>Novos simulados em breve</button>`}
+          : todosDisponiveis()
+            ? `<a class="btn block" href="#/simulados">Ver todos os simulados</a>`
+            : `<button class="btn block" disabled>Novos simulados em breve</button>`}
       </div>
       <p class="muted small" style="margin-top:10px">Refazer usa as mesmas questões, para você medir sua evolução. Um novo simulado traz outras questões, algumas sobre o mesmo assunto escritas de outro jeito, para conferir se você aprendeu ou só decorou.</p>
     </div>` : `

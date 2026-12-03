@@ -40,7 +40,7 @@ e abra `http://localhost:8080`. (Abrir o `index.html` direto pelo arquivo não f
 |---|---|
 | Imagem de cada mapa | `mapas/M01-P01.webp` (o nome é o identificador do mapa). Enquanto não existir, aparece "Mapa em produção". |
 | Texto de cada mapa | Em `data/modulos.js`, adicione no mapa o campo `texto: ["tópico 1", "tópico 2", "tópico 3", "tópico 4", "tópico 5"]`. |
-| Questões dos simulados | `data/questoes.js` (o formato está explicado no topo do arquivo). O Simulado 1 já tem as 50 questões. Para liberar o Simulado 2, adicione 50 questões com `versao: 2` (12 do mód. 1, 6 dos mód. 2–3, 2 do mód. 4 e 30 dos mód. 5–21), e assim por diante até a versão 5. Textos-base de interpretação ficam em `TEXTOS`. |
+| Questões dos simulados | `data/questoes.js` (o formato está explicado no topo do arquivo). Os 5 simulados estão completos: 250 questões (50 por versão, campo `versao` de 1 a 5), cada versão com 12 do mód. 1, 6 dos mód. 2–3, 2 do mód. 4 e 30 dos mód. 5–21, gabarito equilibrado (10 por letra) e um texto-base próprio de Português (`TEXTOS`, T1 a T5). Para criar mais versões, aumente `VERSOES` em `data/estrutura.js` e adicione as questões com o novo número. |
 | PDFs | `pdf/modulo-01.pdf` … `pdf/modulo-21.pdf` e `pdf/revisa-guarda-campinas-97-mapas.pdf`. |
 | Atualizações do edital | `data/bonus.js` → `ATUALIZACOES` (a mais recente no topo). |
 | Raio-X da Vunesp | `data/bonus.js` → `RAIO_X`. |
