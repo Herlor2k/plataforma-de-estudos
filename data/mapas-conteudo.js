@@ -1056,5 +1056,202 @@ export const CONTEUDO = {
     ramos: ["Alcance", "Atos", "Sanções", "Agente público"],
     roteiro: ["Identifique o ato e quem o praticou.", "Enquadre no art. 2º e defina a sanção do art. 6º.", "Confira as regras para agente público e a denúncia."],
     resposta: { curta: "Administrativa.", explicacao: "A lei estadual prevê **sanções administrativas** (advertência, multa, suspensão e cassação de licença), sem prejuízo da responsabilização **penal** por outras leis." }
+  },
+
+  // ======================= MÓDULO 14 · CÓDIGO DE TRÂNSITO BRASILEIRO =======================
+  "M14-P01": {
+    subtitulo: "CTB, caps. I e II: trânsito seguro e o Sistema Nacional de Trânsito",
+    icone: "carro",
+    cards: [
+      { titulo: "Trânsito seguro", texto: "O trânsito em **condições seguras** é direito de todos e dever dos órgãos do Sistema Nacional de Trânsito (art. 1º, § 2º).", exemplo: "Buraco não sinalizado → o órgão de trânsito **responde**." },
+      { titulo: "Composição do SNT", texto: "CONTRAN, CETRANs e CONTRANDIFE, órgãos executivos de trânsito e rodoviários de União, Estados, DF e Municípios, **PRF**, **polícias militares** e **JARIs** (art. 7º).", exemplo: "Órgão municipal de trânsito → integra o **SNT**." },
+      { titulo: "Conselhos", texto: "**CONTRAN**: coordenador máximo, órgão normativo e consultivo. **CETRAN** (Estados) e **CONTRANDIFE** (DF): normativos e consultivos, e julgam recursos em 2ª instância.", exemplo: "Resolução sobre equipamentos → editada pelo **CONTRAN**." },
+      { titulo: "Órgãos executivos", texto: "Executivos de trânsito (como os Detrans), executivos rodoviários (como o DER) e a PRF executam, fiscalizam e autuam **dentro de suas circunscrições**.", exemplo: "Rodovia federal → fiscalização da **PRF**." },
+      { titulo: "Municípios e JARI", texto: "O Município autua infrações de **circulação, estacionamento e parada** (art. 24), inclusive por **guardas municipais** (STF). A **JARI** julga recursos em 1ª instância.", exemplo: "Guarda autua carro na calçada → competência **municipal**." }
+    ],
+    nucleo: "Sistema de trânsito",
+    ramos: ["Trânsito seguro", "SNT", "Conselhos", "Executivos"],
+    roteiro: ["Identifique o órgão citado.", "Classifique: normativo, executivo, fiscalizador ou recursal.", "Confira a circunscrição (União, Estado ou Município)."],
+    resposta: { curta: "A JARI.", explicacao: "A **JARI** funciona junto a cada órgão executivo e julga recursos em **1ª instância**; a 2ª instância cabe, em regra, ao CETRAN." }
+  },
+  "M14-P02": {
+    subtitulo: "CTB, cap. III: normas gerais de circulação e conduta",
+    icone: "carro",
+    cards: [
+      { titulo: "Deveres gerais", texto: "Não criar **perigo ou obstáculo** ao trânsito (art. 26) e manter o **domínio do veículo**, dirigindo com atenção e cuidado (art. 28).", exemplo: "Dirigir distraído → descumpre o **art. 28**." },
+      { titulo: "Preferência", texto: "Cruzamento sem sinalização: preferência de quem vem pela **rodovia**, de quem está na **rotatória** e, nos demais casos, de quem vem pela **direita** (art. 29, III).", exemplo: "Duas ruas comuns, sem placa → passa quem vem pela **direita**." },
+      { titulo: "Ultrapassagem e distância", texto: "Manter **distância de segurança** lateral e frontal; ultrapassar pela **esquerda**. Proibido em curvas, aclives sem visibilidade, pontes e **faixas de pedestres** (art. 32).", exemplo: "Ultrapassar na faixa de pedestres → **proibido**." },
+      { titulo: "Velocidades", texto: "Sem placa (art. 61): urbana **80** (trânsito rápido), **60** (arterial), **40** (coletora), **30** (local); rodovia de pista dupla: **110** km/h para automóveis.", exemplo: "Via local sem placa → máximo **30 km/h**." },
+      { titulo: "Passageiros e prioridades", texto: "**Cinto** para todos (art. 65); criança com menos de **10 anos** e menos de **1,45 m** no banco de trás, com dispositivo de retenção (art. 64). Viaturas de **urgência** têm prioridade (art. 29, VII).", exemplo: "Ambulância com sirene → abra passagem pela **esquerda**." }
+    ],
+    nucleo: "Circulação",
+    ramos: ["Deveres", "Preferência", "Ultrapassagem", "Velocidade"],
+    roteiro: ["Identifique a situação de trânsito.", "Aplique a regra de preferência, ultrapassagem ou velocidade.", "Confira as exceções (sinalização, urgência)."],
+    resposta: { curta: "Quem vem pela direita.", explicacao: "Art. 29, III, c, ressalvadas as preferências de quem está na **rodovia** ou na **rotatória**." }
+  },
+  "M14-P03": {
+    subtitulo: "CTB, caps. III-A a VI: motorista profissional, pedestres, bicicletas e educação",
+    icone: "carro",
+    cards: [
+      { titulo: "Tempo de direção", texto: "Motorista profissional de carga ou coletivo de passageiros: no máximo **5h30 ininterruptas** ao volante e **11 horas** de descanso a cada 24 horas (cap. III-A).", exemplo: "Caminhoneiro após 5h30 seguidas → **pausa** obrigatória." },
+      { titulo: "Pedestres", texto: "Usam calçada; sem ela, o bordo da pista em **fila única**. Na **faixa**, têm prioridade, salvo onde há **semáforo** (art. 70). Na via rural sem acostamento, andam em sentido contrário aos veículos.", exemplo: "Pedestre na faixa sem semáforo → **prioridade** dele." },
+      { titulo: "Não motorizados", texto: "Bicicleta circula nos bordos da pista, no **mesmo sentido** dos veículos, com preferência sobre os motorizados; na calçada, só se autorizado e sinalizado (arts. 58 e 59).", exemplo: "Ciclista na contramão → **irregular**." },
+      { titulo: "Direitos do cidadão", texto: "Qualquer pessoa pode pedir **sinalização, fiscalização** e mudanças de sinais aos órgãos de trânsito, que devem **responder por escrito** (arts. 72 e 73).", exemplo: "Morador pede lombada na rua da escola → órgão **responde**." },
+      { titulo: "Educação para o trânsito", texto: "É **direito de todos** e dever prioritário do SNT (art. 74), adotada desde a pré-escola até o ensino superior (art. 76).", exemplo: "Aula de trânsito na escola municipal → **art. 76**." }
+    ],
+    nucleo: "Usuários da via",
+    ramos: ["Profissional", "Pedestres", "Bicicletas", "Cidadão"],
+    roteiro: ["Identifique o usuário: motorista, pedestre ou ciclista.", "Aplique a regra de circulação ou de direito.", "Confira a exceção (semáforo, autorização)."],
+    resposta: { curta: "De todos.", explicacao: "Art. 74: a educação para o trânsito é **direito de todos** e dever prioritário dos órgãos do Sistema Nacional de Trânsito." }
+  },
+  "M14-P04": {
+    subtitulo: "CTB, caps. VII e VIII: sinalização, engenharia e obras na via",
+    icone: "carro",
+    cards: [
+      { titulo: "Tipos de sinais", texto: "**Verticais** (placas), **horizontais** (pintura), dispositivos auxiliares, **luminosos** (semáforos), sonoros e **gestos** do agente e do condutor (art. 87).", exemplo: "Faixa de pedestres → sinalização **horizontal**." },
+      { titulo: "Hierarquia", texto: "1º **ordens do agente**; 2º **semáforo**; 3º demais sinais; 4º normas de circulação (art. 89).", exemplo: "Semáforo verde, agente manda parar → **pare**." },
+      { titulo: "Implantação e responsabilidade", texto: "Via pavimentada não é entregue sem **sinalização** (art. 88). Sinalização **insuficiente ou incorreta** impede aplicar sanção pela infração (art. 90).", exemplo: "Placa de proibido escondida pela árvore → multa **inválida**." },
+      { titulo: "Engenharia e operação", texto: "Os órgãos com circunscrição sobre a via planejam, implantam e mantêm a sinalização e respondem pela **segurança** do tráfego.", exemplo: "Semáforo apagado → o órgão deve **operar** o cruzamento." },
+      { titulo: "Obras e eventos", texto: "Nenhuma obra ou evento que perturbe a circulação começa sem **permissão prévia** do órgão com circunscrição sobre a via, com sinalização adequada (art. 95).", exemplo: "Festa de rua → precisa de **autorização** de trânsito." }
+    ],
+    nucleo: "Sinalização",
+    ramos: ["Tipos", "Hierarquia", "Implantação", "Engenharia"],
+    roteiro: ["Identifique o tipo de sinal.", "Aplique a hierarquia do art. 89.", "Confira se a sinalização era suficiente (art. 90)."],
+    resposta: { curta: "A ordem do agente de trânsito.", explicacao: "Art. 89: as ordens do agente prevalecem sobre as normas de circulação e os demais sinais, inclusive o **semáforo**." }
+  },
+  "M14-P05": {
+    subtitulo: "CTB, caps. IX e X: veículos, equipamentos e circulação internacional",
+    icone: "carro",
+    cards: [
+      { titulo: "Classificação", texto: "Por **tração** (automotor, elétrico, humana, animal, reboque), **espécie** (passageiros, carga, misto...) e **categoria** (oficial, particular, aluguel, aprendizagem) (art. 96).", exemplo: "Táxi → categoria **aluguel**." },
+      { titulo: "Segurança", texto: "Nenhum veículo circula sem atender aos requisitos de segurança e aos **equipamentos obrigatórios** definidos pelo CONTRAN, como cinto e encosto de cabeça (arts. 103 e 105).", exemplo: "Carro sem cinto de segurança → **irregular**." },
+      { titulo: "Pesos e dimensões", texto: "Pesos, dimensões e lotação seguem os limites do CONTRAN; o excesso de carga gera infração e pode exigir **transbordo**.", exemplo: "Caminhão com excesso de peso → **transbordo** da carga." },
+      { titulo: "Identificação", texto: "O veículo é identificado pelo **chassi** (gravado) e pelas **placas** dianteira e traseira (arts. 114 e 115). Alterar características exige autorização.", exemplo: "Chassi adulterado → indício de **crime**." },
+      { titulo: "Circulação internacional", texto: "Veículos estrangeiros circulam conforme **acordos internacionais** e os documentos do país de origem (cap. X).", exemplo: "Carro argentino em turismo → documento de **origem**." }
+    ],
+    nucleo: "Veículos",
+    ramos: ["Classificação", "Segurança", "Pesos", "Identificação"],
+    roteiro: ["Classifique o veículo: tração, espécie e categoria.", "Confira equipamentos e identificação.", "Verifique a regra especial (estrangeiro, excesso de carga)."],
+    resposta: { curta: "No capítulo X.", explicacao: "O **capítulo X** do CTB trata dos veículos em circulação internacional." }
+  },
+  "M14-P06": {
+    subtitulo: "CTB, caps. XI e XII: registro e licenciamento",
+    icone: "carro",
+    cards: [
+      { titulo: "Registro", texto: "Todo veículo automotor, elétrico, reboque ou semirreboque deve ser **registrado** no órgão executivo de trânsito do Estado, no município de domicílio do proprietário (art. 120).", exemplo: "Carro novo → **registro** antes de circular." },
+      { titulo: "Novo registro", texto: "Expede-se novo **CRV** quando há **transferência** de propriedade, mudança de município, alteração de características ou de categoria (art. 123).", exemplo: "Carro vendido → novo **CRV**." },
+      { titulo: "Transferência", texto: "O comprador tem **30 dias** para transferir o veículo para o seu nome (art. 123, § 1º); o vendedor deve **comunicar** a venda ao órgão de trânsito (art. 134).", exemplo: "Vendeu e não comunicou → pode responder por multas." },
+      { titulo: "Licenciamento anual", texto: "O veículo deve ser **licenciado todo ano** para circular; o licenciamento exige a quitação de tributos, encargos e **multas** (arts. 130 e 131).", exemplo: "IPVA atrasado → **não** licencia." },
+      { titulo: "Registro × licenciamento", texto: "O **registro** identifica o veículo e o proprietário (uma vez); o **licenciamento** autoriza a circulação (todo ano). Sem licenciamento: infração **gravíssima** e remoção.", exemplo: "Carro não licenciado em blitz → **removido**." }
+    ],
+    nucleo: "Registro e licença",
+    ramos: ["Registro", "Novo CRV", "Transferência", "Licenciamento"],
+    roteiro: ["Identifique o ato: registro, transferência ou licenciamento.", "Confira o prazo e quem deve cumpri-lo.", "Verifique a consequência da irregularidade."],
+    resposta: { curta: "Não.", explicacao: "O **registro** identifica o veículo; o **licenciamento** autoriza sua circulação, renovado todo ano." }
+  },
+  "M14-P07": {
+    subtitulo: "CTB, caps. XIII, XIII-A e XIV: escolares, moto-frete e habilitação",
+    icone: "carro",
+    cards: [
+      { titulo: "Escolares", texto: "Exigem **autorização** do órgão de trânsito e **inspeção semestral**; condutor com mais de **21 anos**, categoria **D**, curso especializado e sem infração grave ou gravíssima nos últimos 12 meses.", exemplo: "Van escolar → motorista com mais de **21 anos** e categoria D." },
+      { titulo: "Moto-frete", texto: "Motos de moto-frete precisam de **registro como aluguel**, protetor de motor, **antena corta-pipa** e inspeção semestral (art. 139-A).", exemplo: "Motoboy sem antena corta-pipa → **irregular**." },
+      { titulo: "Categorias da CNH", texto: "**A**: 2 ou 3 rodas · **B**: até 3.500 kg e 8 passageiros · **C**: carga acima de 3.500 kg · **D**: mais de 8 passageiros · **E**: combinações com reboque pesado (art. 143).", exemplo: "Ônibus → categoria **D**." },
+      { titulo: "Formação e PPD", texto: "Requisitos: ser **penalmente imputável**, saber ler e escrever e ter identidade (art. 140). Aprovado nos exames, recebe a **Permissão para Dirigir**, válida por **1 ano**.", exemplo: "17 anos → **não** pode tirar CNH." },
+      { titulo: "Validade e renovação", texto: "Após a PPD, a CNH definitiva vale **10 anos** (menos de 50 anos), **5 anos** (50 a 69) ou **3 anos** (70 ou mais), renovada com exame médico.", exemplo: "Condutor de 72 anos → renova a cada **3 anos**." }
+    ],
+    nucleo: "Habilitação",
+    ramos: ["Escolares", "Moto-frete", "Categorias", "PPD"],
+    roteiro: ["Identifique o veículo ou o condutor.", "Confira a categoria e os requisitos.", "Verifique prazos (PPD de 1 ano, validade da CNH)."],
+    resposta: { curta: "A Permissão para Dirigir.", explicacao: "Vale **1 ano**; a CNH definitiva vem se o condutor não cometer infração grave ou gravíssima nem for reincidente em média." }
+  },
+  "M14-P08": {
+    subtitulo: "CTB, cap. XV (parte 1): infrações de circulação, parada e pedestres",
+    icone: "carro",
+    cards: [
+      { titulo: "Classificação", texto: "Infrações **leves** (3 pontos), **médias** (4), **graves** (5) e **gravíssimas** (7). Multas: R$ 88,38 · R$ 130,16 · R$ 195,23 · **R$ 293,47** (arts. 258 e 259).", exemplo: "Gravíssima → **7 pontos** e R$ 293,47." },
+      { titulo: "Circulação e velocidade", texto: "Excesso de velocidade (art. 218): até **20%** acima, média; de 20% a **50%**, grave; acima de **50%**, gravíssima ×3, com suspensão do direito de dirigir.", exemplo: "90 km/h em via de 60 → **50%** acima: grave." },
+      { titulo: "Parada e estacionamento", texto: "**Parada**: tempo de embarque ou desembarque. **Estacionamento**: mais que isso. Estacionar em calçada, faixa de pedestres ou vaga de idoso sem credencial é infração (art. 181).", exemplo: "Carro na vaga de idoso sem credencial → **gravíssima**." },
+      { titulo: "Ultrapassagem e preferência", texto: "Ultrapassar pela direita, na contramão em local proibido ou em faixa contínua; **não dar passagem** a viatura de urgência com sirene (art. 189: gravíssima).", exemplo: "Não abrir caminho para ambulância → **gravíssima**." },
+      { titulo: "Pedestres e ciclistas", texto: "Não dar preferência ao **pedestre na faixa** é gravíssima (art. 214). Pedestres também cometem infração, como andar fora da faixa ou da passarela (art. 254).", exemplo: "Avançar sobre pedestre na faixa → **gravíssima**." }
+    ],
+    nucleo: "Infrações I",
+    ramos: ["Pontos", "Velocidade", "Estacionamento", "Ultrapassagem"],
+    roteiro: ["Identifique a conduta e o artigo.", "Classifique a gravidade e os pontos.", "Confira multiplicadores e medidas (×3, suspensão, remoção)."],
+    resposta: { curta: "Não.", explicacao: "O **Anexo I** define: **parada** é só o tempo de embarque ou desembarque; **estacionamento** passa desse tempo." }
+  },
+  "M14-P09": {
+    subtitulo: "CTB, cap. XV (parte 2): habilitação, veículo, equipamentos e álcool",
+    icone: "carro",
+    cards: [
+      { titulo: "Habilitação e documentos", texto: "Dirigir **sem habilitação**, com CNH cassada ou suspensa: gravíssima ×3, com retenção do veículo (art. 162). Entregar o veículo a quem não é habilitado também é infração (art. 163).", exemplo: "Emprestar o carro a amigo sem CNH → **art. 163**." },
+      { titulo: "Condições do veículo", texto: "Conduzir veículo **não licenciado** (art. 230, V): gravíssima e **remoção**. Placa adulterada ou ilegível, equipamento obrigatório ausente: infrações do art. 230.", exemplo: "Licenciamento atrasado em blitz → carro **removido**." },
+      { titulo: "Equipamentos e transporte", texto: "Sem **cinto** (art. 167): grave e retenção. Moto sem **capacete** (art. 244): gravíssima e suspensão. **Celular** segurado ou manuseado ao volante (art. 252): gravíssima.", exemplo: "Digitar no celular dirigindo → **gravíssima**." },
+      { titulo: "Álcool e recusa", texto: "Dirigir sob influência de **álcool** (art. 165) e **recusar o teste** (art. 165-A): gravíssima ×10, suspensão por 12 meses, recolhimento da CNH e retenção do veículo.", exemplo: "Recusou o bafômetro → mesma punição do **art. 165**." },
+      { titulo: "Outras condutas", texto: "**Racha** ou exibição de manobra perigosa (arts. 173 e 175) e omitir socorro a vítima de acidente (art. 176): gravíssimas, com suspensão do direito de dirigir.", exemplo: "Cavalo de pau na avenida → **art. 175**." }
+    ],
+    nucleo: "Infrações II",
+    ramos: ["Habilitação", "Veículo", "Equipamentos", "Álcool"],
+    roteiro: ["Identifique a conduta e o artigo.", "Classifique a gravidade e o multiplicador.", "Confira penalidade e medida administrativa."],
+    resposta: { curta: "Não.", explicacao: "São infrações **autônomas** (arts. 165 e 165-A), mas com as **mesmas penalidades**: a recusa não depende de provar a embriaguez." }
+  },
+  "M14-P10": {
+    subtitulo: "CTB, caps. XVI e XVII: penalidades e medidas administrativas",
+    icone: "balanca",
+    cards: [
+      { titulo: "Natureza e autoria", texto: "O **condutor** responde pelos atos de direção; o **proprietário**, pela documentação e regularidade do veículo. O proprietário pode **indicar o condutor** infrator (art. 257).", exemplo: "Multa por excesso de velocidade → indicar quem **dirigia**." },
+      { titulo: "Penalidades", texto: "Art. 256: **advertência por escrito**, **multa**, **suspensão** do direito de dirigir, **cassação** da CNH ou da PPD e **curso de reciclagem**.", exemplo: "Advertência por escrito → para infração **leve ou média**, sem reincidência em 12 meses." },
+      { titulo: "Pontos e suspensão", texto: "Suspensão ao atingir, em 12 meses: **20 pontos** (com 2 ou mais gravíssimas), **30** (com 1 gravíssima) ou **40** (sem gravíssimas) (art. 261).", exemplo: "1 gravíssima + 25 pontos de outras → **30**: suspende." },
+      { titulo: "Medidas administrativas", texto: "Art. 269: **retenção** e **remoção** do veículo, **recolhimento** da CNH, da PPD ou do CRV, transbordo de carga e **teste de alcoolemia**, entre outras.", exemplo: "Guincho levando o carro → **remoção**." },
+      { titulo: "Penalidade × medida", texto: "**Penalidade** pune e passa por processo. **Medida administrativa** é providência imediata do agente, para corrigir a irregularidade ou proteger o trânsito.", exemplo: "Multa → penalidade · Remoção → **medida**." }
+    ],
+    nucleo: "Penalidades",
+    ramos: ["Autoria", "Penalidades", "Pontos", "Medidas"],
+    roteiro: ["Identifique quem responde: condutor ou proprietário.", "Classifique: penalidade ou medida administrativa.", "Confira a pontuação e a suspensão."],
+    resposta: { curta: "Não.", explicacao: "**Multa** é penalidade (art. 256); **remoção** é medida administrativa (art. 269)." }
+  },
+  "M14-P11": {
+    subtitulo: "CTB, cap. XVIII: do auto de infração ao recurso",
+    icone: "documento",
+    cards: [
+      { titulo: "Auto de infração", texto: "Lavrado pelo agente com tipificação, local, data e hora, placa e identificação do agente; pode ser feito por **equipamento** eletrônico regulamentado (art. 280).", exemplo: "Radar → auto lavrado por **equipamento**." },
+      { titulo: "Consistência e arquivamento", texto: "O auto é **arquivado** se for inconsistente ou irregular, ou se a **notificação da autuação** não for expedida em **30 dias** (art. 281).", exemplo: "Notificação chegou após 30 dias → auto **arquivado**." },
+      { titulo: "Notificações e defesa", texto: "Primeiro vem a **notificação da autuação** (prazo para defesa prévia e indicação do condutor); depois, a **notificação da penalidade**.", exemplo: "Duas notificações: **autuação** e **penalidade**." },
+      { titulo: "Aplicação da penalidade", texto: "Rejeitada a defesa, aplica-se a penalidade. Pagar a multa até o vencimento dá **20% de desconto**, e **40%** pelo sistema eletrônico, renunciando à defesa (art. 284).", exemplo: "Pagou pelo SNE sem recorrer → **40%** de desconto." },
+      { titulo: "Recursos e instâncias", texto: "1ª instância: **JARI** (prazo de, no mínimo, 30 dias). 2ª instância: **CETRAN**, CONTRANDIFE ou colegiado especial, em **30 dias** (arts. 285 a 289).", exemplo: "Recurso negado pela JARI → recorre ao **CETRAN**." }
+    ],
+    nucleo: "Processo",
+    ramos: ["Auto", "Arquivamento", "Notificações", "Penalidade"],
+    roteiro: ["Identifique a fase: autuação, defesa, penalidade ou recurso.", "Confira o prazo da fase.", "Indique a instância competente."],
+    resposta: { curta: "Não.", explicacao: "A **defesa da autuação** vem antes da penalidade; o **recurso** à JARI vem depois que a penalidade é aplicada." }
+  },
+  "M14-P12": {
+    subtitulo: "CTB, cap. XIX: crimes de trânsito",
+    icone: "balanca",
+    cards: [
+      { titulo: "Disposições gerais", texto: "Aplicam-se o CP e o CPP (art. 291). Ao condutor que presta **pronto e integral socorro** à vítima não se impõe **prisão em flagrante** nem fiança (art. 301).", exemplo: "Causou acidente e socorreu a vítima → **sem flagrante**." },
+      { titulo: "Crimes em espécie", texto: "Homicídio culposo (302), lesão culposa (303), **omissão de socorro** (304), **fuga** do local (305), **embriaguez** (306), **racha** (308), dirigir sem habilitação gerando perigo (309).", exemplo: "Fugir do local para não ser identificado → **art. 305**." },
+      { titulo: "Embriaguez ao volante", texto: "Dirigir com capacidade alterada por álcool: crime com **0,3 mg/L** no ar alveolar (bafômetro) ou **6 dg/L** no sangue, ou por outros sinais (art. 306).", exemplo: "Bafômetro: 0,35 mg/L → **crime**." },
+      { titulo: "Infração × crime", texto: "O mesmo fato pode gerar **infração administrativa** e **crime**. Dirigir sem CNH é infração; se gerar **perigo de dano**, também é crime (art. 309).", exemplo: "Sem CNH, em zigue-zague → infração **e** crime." },
+      { titulo: "Penas e remissões", texto: "Além da prisão, o juiz pode aplicar **suspensão ou proibição** de obter habilitação, por 2 meses a 5 anos (arts. 292 e 293).", exemplo: "Condenado por racha → pode ficar **sem dirigir**." }
+    ],
+    nucleo: "Crimes de trânsito",
+    ramos: ["Gerais", "Espécies", "Embriaguez", "Infração × crime"],
+    roteiro: ["Identifique a conduta e o resultado.", "Verifique se é só infração ou também crime.", "Confira regras especiais (socorro, embriaguez)."],
+    resposta: { curta: "Sim.", explicacao: "Podem **coexistir**: o mesmo fato pode ser infração administrativa e crime de trânsito." }
+  },
+  "M14-P13": {
+    subtitulo: "CTB, cap. XX e Anexo I: disposições finais e conceitos",
+    icone: "carro",
+    cards: [
+      { titulo: "Disposições finais", texto: "O cap. XX traz regras de transição e complementares; o **CONTRAN** regulamenta pontos do Código por resoluções.", exemplo: "Equipamento obrigatório novo → definido por **resolução**." },
+      { titulo: "Conceitos do Anexo I", texto: "O **Anexo I** reúne as definições usadas no Código: veículo, condutor, agente, parada, estacionamento, via etc.", exemplo: "Dúvida de conceito na prova → **Anexo I**." },
+      { titulo: "Via e suas partes", texto: "**Pista**: parte da via para veículos. **Calçada**: para pedestres, em regra segregada e em nível diferente. **Acostamento**: parada de emergência e circulação de pedestres e bicicletas, se não houver local próprio.", exemplo: "Parar o carro quebrado → no **acostamento**." },
+      { titulo: "Termos de circulação", texto: "**Agente da autoridade de trânsito**: pessoa credenciada para fiscalizar, operar, policiar ou patrulhar o trânsito. **Ultrapassagem**: movimento de passar à frente de outro veículo.", exemplo: "Guarda credenciado → **agente** de trânsito." },
+      { titulo: "Classificação das vias", texto: "Urbanas: de **trânsito rápido**, **arterial**, **coletora** e **local**. Rurais: **rodovias** (pavimentadas) e **estradas** (não pavimentadas).", exemplo: "Estrada de terra → **estrada**, e não rodovia." }
+    ],
+    nucleo: "Conceitos",
+    ramos: ["Disposições", "Anexo I", "Vias", "Termos"],
+    roteiro: ["Identifique o termo técnico.", "Busque a definição no Anexo I.", "Aplique ao caso (via, parada, agente)."],
+    resposta: { curta: "No Anexo I.", explicacao: "O **Anexo I** do CTB reúne os conceitos e definições usados em todo o Código." }
   }
 };
