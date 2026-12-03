@@ -194,7 +194,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent)}
 .ver-card h3{font-size:22px;color:var(--strong)}
 .ver-card p{margin-top:4px}
 .ver-card.next{border:2px solid var(--green)}
-.ver-card.done{background:#f7fbf8}
+.ver-card.done{background:color-mix(in srgb,var(--green) 6%,var(--card))}
 .ver-card.off{opacity:.6}
 .texto-base{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;margin-bottom:14px}
 .texto-base summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;color:var(--strong)}
