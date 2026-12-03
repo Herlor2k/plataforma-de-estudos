@@ -6,7 +6,7 @@ import { inicio } from "./views/inicio.js";
 import { conteudo, moduloView, mapaView } from "./views/conteudo.js";
 import { simulados, prova, resultado } from "./views/simulados.js";
 import { revisao, sairDaRevisao } from "./views/revisao.js";
-import { bonus, atualizacoes, cronograma, pdfs, raioX } from "./views/bonus.js";
+import { bonus, atualizacoes, cronograma, pdfs, raioX, imprimir } from "./views/bonus.js";
 import { conta } from "./views/conta.js";
 
 const app = document.getElementById("app");
@@ -27,6 +27,7 @@ const ROTAS = [
   [/^\/bonus\/cronograma$/, () => cronograma(), "bonus"],
   [/^\/bonus\/pdfs$/, () => pdfs(), "bonus"],
   [/^\/bonus\/raio-x$/, () => raioX(), "bonus"],
+  [/^\/imprimir\/(todos|\d+)$/, m => imprimir(m[1]), "bonus"],
   [/^\/conta$/, () => conta(), "conta"]
 ];
 

@@ -1,7 +1,9 @@
 import { dados, alterar } from "../store.js";
 import { CONFIG } from "../../../config.js";
 import { MODULOS } from "../../../data/modulos.js";
-import { ATUALIZACOES, RAIO_X, PDF_COMPLETO, pdfDoModulo } from "../../../data/bonus.js";
+import { ATUALIZACOES, RAIO_X } from "../../../data/bonus.js";
+import { CONTEUDO } from "../../../data/mapas-conteudo.js";
+import { folha } from "../mapa-folha.js";
 import { esc, pad, pct, MAPAS, estudado, modulo, dataBR, rerender, toast, ICON } from "../ui.js";
 import { inicioDoDia } from "../srs.js";
 
@@ -123,25 +125,45 @@ export function cronograma() {
 }
 
 // ---------- bônus 03 ----------
+// Os PDFs são gerados pela própria plataforma: a tela de impressão monta as folhas (uma por página A4)
+// e a pessoa escolhe "Salvar como PDF" na janela de impressão do navegador.
 export function pdfs() {
-  const linha = (nome, sub, href) => `<div class="between" data-pdf="${href}"><span><b>${esc(nome)}</b><br><span class="muted small">${esc(sub)}</span></span><span class="pill gold" data-st>Verificando…</span></div>`;
+  const disp = m => m.mapas.filter(x => CONTEUDO[x.id]).length;
+  const total = MAPAS.filter(x => CONTEUDO[x.id]).length;
+  const linha = (nome, sub, alvo, n) => `<div class="between"><span><b>${esc(nome)}</b><br><span class="muted small">${esc(sub)}</span></span>${n ? `<a class="btn sm" href="#/imprimir/${alvo}">Gerar PDF</a>` : `<span class="pill gold">Em produção</span>`}</div>`;
   return {
     html: `
     <a class="crumb" href="#/bonus">${ICON.voltar} Bônus</a>
-    <div class="page-head"><span class="eyebrow">Bônus 03</span><h1>97 mapas em PDF para imprimir</h1>
+    <div class="page-head"><span class="eyebrow">Bônus 03</span><h1>${total} mapas em PDF para imprimir</h1>
     <p>Imprima em A4, cole na parede e revise longe da tela.</p></div>
+    <div class="notice green" style="margin-bottom:12px"><b>Como gerar:</b> toque em “Gerar PDF”, depois em “Imprimir / Salvar PDF” e escolha <b>Salvar como PDF</b> (ou sua impressora). Cada mapa sai em uma folha A4.</div>
     <div class="card list">
-      ${linha("Todos os 97 mapas", "Arquivo único", PDF_COMPLETO)}
-      ${MODULOS.map(m => linha(`Módulo ${pad(m.n)} · ${m.titulo}`, `${m.mapas.length} ${m.mapas.length > 1 ? "mapas" : "mapa"}`, pdfDoModulo(m.n))).join("")}
-    </div>`,
+      ${linha(`Todos os ${total} mapas`, "Arquivo único, com todos os módulos", "todos", total)}
+      ${MODULOS.map(m => linha(`Módulo ${pad(m.n)} · ${m.titulo}`, `${disp(m)} ${disp(m) === 1 ? "mapa" : "mapas"}`, m.n, disp(m))).join("")}
+    </div>`
+  };
+}
+
+// Tela de impressão em lote: #/imprimir/todos ou #/imprimir/<n do módulo>
+export function imprimir(alvo) {
+  const mods = alvo === "todos" ? MODULOS : MODULOS.filter(m => m.n === +alvo);
+  if (!mods.length) return { semShell: true, html: `<div class="empty">Módulo não encontrado. <a class="link" href="#/bonus/pdfs">Voltar</a></div>` };
+  const mapas = mods.flatMap(m => m.mapas.filter(x => CONTEUDO[x.id]).map(x => ({ x, m })));
+  const titulo = alvo === "todos" ? `Todos os ${mapas.length} mapas` : `Módulo ${pad(mods[0].n)} · ${mods[0].titulo}`;
+  return {
+    semShell: true,
+    html: `
+    <div class="lote-bar">
+      <a class="link" href="#/bonus/pdfs">‹ Voltar</a>
+      <div><b>${esc(titulo)}</b><br><span class="muted small">${mapas.length} ${mapas.length === 1 ? "folha" : "folhas"} A4 · na janela de impressão, escolha “Salvar como PDF”</span></div>
+      <button class="btn" data-print>🖨️ Imprimir / Salvar PDF</button>
+    </div>
+    <div class="lote">${mapas.map(({ x, m }) => folha(x, m, CONTEUDO[x.id])).join("")}</div>`,
     mount(root) {
-      root.querySelectorAll("[data-pdf]").forEach(async row => {
-        const href = row.dataset.pdf, st = row.querySelector("[data-st]");
-        let ok = false;
-        try { const r = await fetch(href, { method: "HEAD" }); ok = r.ok && /pdf/.test(r.headers.get("content-type") || ""); } catch {}
-        st.outerHTML = ok ? `<a class="btn sm" href="${href}" download>Baixar PDF</a>` : `<span class="pill gold">Em produção</span>`;
-      });
-    }
+      root.querySelector("[data-print]").onclick = () => window.print();
+      document.title = `Revisa Guarda | Campinas — ${titulo}`;
+    },
+    unmount() { document.title = "Revisa Guarda | Campinas — Plataforma"; }
   };
 }
 

@@ -1,4 +1,7 @@
-// Conteúdo dos 4 bônus.
+// Conteúdo dos bônus.
+// BÔNUS 02 (cronograma) é calculado automaticamente a partir dos mapas.
+// BÔNUS 03 (mapas em PDF) é gerado pela própria plataforma a partir de data/mapas-conteudo.js
+// (tela #/imprimir/todos ou #/imprimir/<módulo>), sem arquivos de PDF para manter.
 
 // BÔNUS 01 · Atualização por Retificação
 // Adicione uma entrada no topo quando houver novidade. A mais recente aparece com o selo "Novo".
@@ -9,11 +12,6 @@ export const ATUALIZACOES = [
     texto: "Na conferência de 02/12/2026, não foi localizada retificação que altere o Anexo I (conteúdo programático). A plataforma segue a redação das leis em vigor em 11/11/2026, data de publicação do edital. Se a Vunesp publicar uma retificação, o conteúdo será atualizado e você verá o aviso aqui."
   }
 ];
-
-// BÔNUS 03 · Mapas em PDF para imprimir
-// Coloque os arquivos na pasta /pdf com estes nomes. Enquanto o arquivo não existir, aparece "Em produção".
-export const PDF_COMPLETO = "pdf/revisa-guarda-campinas-97-mapas.pdf";
-export const pdfDoModulo = n => `pdf/modulo-${String(n).padStart(2, "0")}.pdf`;
 
 // BÔNUS 04 · Raio-X da Vunesp
 // Seções com "emProducao: true" aparecem com o aviso de conteúdo em produção.
