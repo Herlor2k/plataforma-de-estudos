@@ -40,6 +40,16 @@ A solução não exigiu grandes investimentos. A administração trocou a placa 
 O episódio ensina algo que vale para qualquer serviço público. Informar não é apenas publicar uma regra; é garantir que ela chegue, de fato, a quem precisa conhecê-la. Uma norma que ninguém entende é, na prática, uma norma que não existe.
 
 (Texto elaborado para fins didáticos.)`
+  },
+  T3: {
+    titulo: "Mais olhos na rua",
+    corpo: `Há quem acredite que câmeras resolvem, sozinhas, o problema da segurança. A ideia é atraente: instala-se o equipamento, liga-se a tela e pronto, nada mais escapa. A realidade, contudo, é mais complexa.
+
+Uma câmera registra o que acontece, mas não interpreta o que vê. Alguém precisa acompanhar as imagens, perceber uma situação fora do comum e decidir o que fazer. Sem essa leitura humana, o equipamento torna-se apenas um arquivo de fatos já consumados — útil para investigar, pouco eficaz para prevenir.
+
+Por isso, as cidades que obtêm bons resultados combinam a tecnologia com equipes preparadas e presentes. O guarda que conhece o bairro, cumprimenta os comerciantes e sabe quais esquinas ficam desertas à noite enxerga o que nenhuma lente alcança. A câmera amplia esse olhar; não o substitui.
+
+(Texto elaborado para fins didáticos.)`
   }
 };
 
@@ -1220,5 +1230,579 @@ export const QUESTOES = [
     ],
     correta: "B",
     comentario: "O certificado de registro autoriza manter a arma exclusivamente no interior da residência ou do local de trabalho, quando o dono for o titular ou o responsável legal pelo estabelecimento (art. 5º da Lei 10.826/2003). O porte é outra autorização, mais restrita, para conduzir a arma fora desses locais."
+  },
+
+  // =========================== SIMULADO 3 ===========================
+  // ---------- Língua Portuguesa (12) ----------
+  {
+    id: "V3-01", versao: 3, mod: 1, mapa: "M01-P01", texto: "T3",
+    enunciado: "O texto defende, principalmente, a ideia de que",
+    alternativas: [
+      "as câmeras são úteis, mas dependem de pessoas preparadas e presentes para ajudar a prevenir problemas.",
+      "as câmeras de segurança deveriam ser retiradas das cidades.",
+      "a tecnologia resolve sozinha o problema da segurança.",
+      "os guardas municipais não precisam de equipamentos.",
+      "as imagens das câmeras não servem para investigações."
+    ],
+    correta: "A",
+    comentario: "O texto critica a ideia de que câmeras resolvem tudo “sozinhas”, mas reconhece sua utilidade: a conclusão é que a câmera “amplia esse olhar; não o substitui”. As alternativas B e D exageram para o lado oposto, e a E contradiz o texto (as imagens são “úteis para investigar”)."
+  },
+  {
+    id: "V3-02", versao: 3, mod: 1, mapa: "M01-P01", texto: "T3",
+    enunciado: "De acordo com o segundo parágrafo, sem acompanhamento humano, as câmeras",
+    alternativas: [
+      "deixam de gravar as imagens.",
+      "passam a interpretar sozinhas as situações.",
+      "tornam-se mais eficazes para prevenir crimes.",
+      "substituem completamente o trabalho dos guardas.",
+      "servem mais para investigar fatos que já aconteceram do que para evitá-los."
+    ],
+    correta: "E",
+    comentario: "O texto diz que, sem a leitura humana, o equipamento vira “um arquivo de fatos já consumados — útil para investigar, pouco eficaz para prevenir”."
+  },
+  {
+    id: "V3-03", versao: 3, mod: 1, mapa: "M01-P02", texto: "T3",
+    enunciado: "Na expressão “um arquivo de fatos já consumados”, o termo “consumados” significa",
+    alternativas: ["planejados.", "evitados.", "concluídos, já ocorridos.", "esquecidos.", "imaginados."],
+    correta: "C",
+    comentario: "“Consumado” é o que já se realizou por completo. O sentido é reforçado por “já”: são fatos que já aconteceram, por isso a câmera serve para investigar, e não para prevenir."
+  },
+  {
+    id: "V3-04", versao: 3, mod: 1, mapa: "M01-P02", texto: "T3",
+    enunciado: "No trecho “sabe quais esquinas ficam desertas à noite”, o termo que expressa sentido contrário ao de “desertas” é",
+    alternativas: ["vazias.", "movimentadas.", "escuras.", "abandonadas.", "silenciosas."],
+    correta: "B",
+    comentario: "“Desertas” são as esquinas sem gente. O antônimo é “movimentadas”. “Vazias” e “abandonadas” são sinônimos; “escuras” e “silenciosas” não expressam ideia contrária."
+  },
+  {
+    id: "V3-05", versao: 3, mod: 1, mapa: "M01-P07", texto: "T3",
+    enunciado: "No início do terceiro parágrafo, a expressão “Por isso” estabelece, com o que foi dito antes, relação de",
+    alternativas: [
+      "oposição, equivalendo a “No entanto”.",
+      "tempo, equivalendo a “Enquanto isso”.",
+      "concessão, equivalendo a “Embora”.",
+      "conclusão, equivalendo a “Portanto”.",
+      "condição, equivalendo a “Caso”."
+    ],
+    correta: "D",
+    comentario: "“Por isso” introduz a consequência do que foi explicado no parágrafo anterior: como a câmera não interpreta o que vê, as cidades combinam tecnologia com equipes preparadas. Equivale a “portanto”, “por conseguinte”."
+  },
+  {
+    id: "V3-06", versao: 3, mod: 1, mapa: "M01-P05", texto: "T3",
+    enunciado: "Em “A câmera amplia esse olhar; não o substitui”, o pronome “o” retoma",
+    alternativas: ["“esse olhar”.", "“a câmera”.", "“o bairro”.", "“o equipamento”.", "“o problema”."],
+    correta: "A",
+    comentario: "A câmera amplia esse olhar e não substitui esse olhar. O “olhar” é o do guarda que conhece o bairro, mencionado na frase anterior."
+  },
+  {
+    id: "V3-07", versao: 3, mod: 1, mapa: "M01-P03", texto: "T3",
+    enunciado: "Em “A câmera amplia esse olhar; não o substitui”, o ponto e vírgula poderia ser substituído, sem prejuízo do sentido, por",
+    alternativas: ["“, porque”.", "“, portanto”.", "“, quando”.", "“, ou seja,”.", "“, mas”."],
+    correta: "E",
+    comentario: "Há contraste entre as duas orações: a câmera amplia o olhar, mas não o substitui. A relação é adversativa, por isso “mas” mantém o sentido. As demais conjunções criariam relações de causa, conclusão, tempo ou explicação."
+  },
+  {
+    id: "V3-08", versao: 3, mod: 1, mapa: "M01-P08",
+    enunciado: "Assinale a alternativa em que a concordância nominal está de acordo com a norma-padrão.",
+    alternativas: [
+      "A guarda ficou meia preocupada com a ocorrência.",
+      "Os relatórios seguem anexo ao processo.",
+      "Seguem anexas as fotos da ocorrência.",
+      "Há bastante motivos para reforçar a ronda.",
+      "É proibido a entrada de pessoas não autorizadas."
+    ],
+    correta: "C",
+    comentario: "“Anexo” é adjetivo e concorda com o substantivo: anexas as fotos, anexos os relatórios. Correções: “meio preocupada” (meio é advérbio, invariável), “bastantes motivos” (bastante é adjetivo e varia), “É proibida a entrada” (com artigo, o particípio concorda)."
+  },
+  {
+    id: "V3-09", versao: 3, mod: 1, mapa: "M01-P06",
+    enunciado: "Ao passar a frase “A guarda registrou a ocorrência” para a voz passiva analítica, mantendo o tempo verbal, obtém-se:",
+    alternativas: [
+      "A ocorrência é registrada pela guarda.",
+      "A ocorrência foi registrada pela guarda.",
+      "A ocorrência tinha sido registrada pela guarda.",
+      "A guarda foi registrada pela ocorrência.",
+      "Registrou-se a guarda na ocorrência."
+    ],
+    correta: "B",
+    comentario: "Na voz passiva analítica, o objeto (a ocorrência) vira sujeito, e o verbo fica na forma ser + particípio, no mesmo tempo da ativa: registrou (pretérito perfeito) → foi registrada. O agente vem com “pela”: pela guarda."
+  },
+  {
+    id: "V3-10", versao: 3, mod: 1, mapa: "M01-P09",
+    enunciado: "Assinale a alternativa em que a regência nominal está de acordo com a norma-padrão.",
+    alternativas: [
+      "É preferível prevenir do que remediar.",
+      "O guarda demonstrou obediência das normas.",
+      "Não tenho dúvida que a ronda vai dar certo.",
+      "É preferível prevenir a remediar.",
+      "O candidato estava apto em dirigir a viatura."
+    ],
+    correta: "D",
+    comentario: "“Preferível” pede a preposição “a”: preferível isto a aquilo (sem “do que” e sem “mais”). Correções: “obediência às normas”, “dúvida de que”, “apto a” ou “apto para dirigir”."
+  },
+  {
+    id: "V3-11", versao: 3, mod: 1, mapa: "M01-P10",
+    enunciado: "Assinale a alternativa em que o acento indicativo de crase está empregado corretamente.",
+    alternativas: [
+      "A ronda terminou à meia-noite.",
+      "O guarda chegou à cavalo ao parque.",
+      "Daqui à pouco a feira vai começar.",
+      "Ele estava disposto à ajudar os moradores.",
+      "Assistiu à todo o jogo no estádio."
+    ],
+    correta: "A",
+    comentario: "Indicação de hora determinada leva crase: à meia-noite (equivale a “ao meio-dia”). Não há crase antes de palavra masculina (a cavalo), em “daqui a pouco”, antes de verbo (a ajudar) e antes de pronome indefinido (a todo)."
+  },
+  {
+    id: "V3-12", versao: 3, mod: 1, mapa: "M01-P10",
+    enunciado: "Assinale a alternativa em que a colocação pronominal está de acordo com a norma-padrão.",
+    alternativas: [
+      "Entregarei-lhe o relatório amanhã.",
+      "Me entregue o relatório até o meio-dia.",
+      "Entregar-lhe-ei o relatório amanhã.",
+      "Não entregue-me o relatório incompleto.",
+      "Quem entregou-lhe o relatório?"
+    ],
+    correta: "C",
+    comentario: "Com verbo no futuro do presente e sem palavra atrativa, usa-se a mesóclise: entregar-lhe-ei. Correções: “Entregue-me” (não se inicia frase com pronome oblíquo), “Não me entregue” (palavra negativa atrai), “Quem lhe entregou” (pronome interrogativo atrai). Ênclise com futuro (“entregarei-lhe”) está errada."
+  },
+
+  // ---------- Matemática e Raciocínio Lógico (6) ----------
+  {
+    id: "V3-13", versao: 3, mod: 2, mapa: "M02-P12",
+    enunciado: "Uma escada de 5 m de comprimento está apoiada em um muro vertical, com o pé a 3 m da base do muro. A altura do muro em que a escada se apoia é de",
+    alternativas: ["2 m.", "3 m.", "3,5 m.", "4 m.", "4,5 m."],
+    correta: "D",
+    comentario: "A escada é a hipotenusa de um triângulo retângulo: 5² = 3² + h² → 25 = 9 + h² → h² = 16 → h = 4 m (o triângulo 3-4-5)."
+  },
+  {
+    id: "V3-14", versao: 3, mod: 2, mapa: "M02-P11",
+    enunciado: "Uma caixa-d’água tem a forma de um cubo com 1,5 m de aresta interna. Sua capacidade é de",
+    alternativas: ["337,5 litros.", "3.375 litros.", "33.750 litros.", "2.250 litros.", "4.500 litros."],
+    correta: "B",
+    comentario: "Volume do cubo: 1,5 × 1,5 × 1,5 = 3,375 m³. Como 1 m³ = 1.000 litros, a capacidade é 3.375 litros."
+  },
+  {
+    id: "V3-15", versao: 3, mod: 2, mapa: "M02-P06",
+    enunciado: "O quadrado de um número positivo, menos o dobro desse número, é igual a 15. Esse número é",
+    alternativas: ["3.", "4.", "6.", "7.", "5."],
+    correta: "E",
+    comentario: "x² − 2x = 15 → x² − 2x − 15 = 0 → (x − 5)(x + 3) = 0. As raízes são 5 e −3. Como o número é positivo, x = 5. Confira: 25 − 10 = 15."
+  },
+  {
+    id: "V3-16", versao: 3, mod: 2, mapa: "M02-P02",
+    enunciado: "O valor da expressão 2⁵ − 3² + √81 é",
+    alternativas: ["32.", "14.", "50.", "23.", "41."],
+    correta: "A",
+    comentario: "2⁵ = 32; 3² = 9; √81 = 9. Então 32 − 9 + 9 = 32. Cuidado: 2⁵ não é 2 × 5."
+  },
+  {
+    id: "V3-17", versao: 3, mod: 3, mapa: "M03-P02",
+    enunciado: "Considere verdadeiras as afirmações: “Todos os guardas municipais são servidores públicos” e “Nenhum servidor público é menor de idade”. Conclui-se corretamente que",
+    alternativas: [
+      "todo servidor público é guarda municipal.",
+      "algum guarda municipal é menor de idade.",
+      "nenhum guarda municipal é menor de idade.",
+      "todo maior de idade é guarda municipal.",
+      "nenhum servidor público é guarda municipal."
+    ],
+    correta: "C",
+    comentario: "Em diagramas: o conjunto dos guardas está dentro do conjunto dos servidores, que não tem nenhum elemento em comum com o dos menores de idade. Logo, nenhum guarda é menor de idade. A alternativa A inverte a primeira premissa, o que não é válido."
+  },
+  {
+    id: "V3-18", versao: 3, mod: 3, mapa: "M03-P03",
+    enunciado: "Observe a sequência: 2, 6, 18, 54, ... Mantido o padrão, o próximo termo é",
+    alternativas: ["108.", "72.", "156.", "162.", "216."],
+    correta: "D",
+    comentario: "Cada termo é o anterior multiplicado por 3: 2 × 3 = 6, 6 × 3 = 18, 18 × 3 = 54, 54 × 3 = 162. Diferente das sequências de diferenças, aqui o padrão é multiplicativo."
+  },
+
+  // ---------- Legislação Municipal (2) ----------
+  {
+    id: "V3-19", versao: 3, mod: 4, mapa: "M04-P05",
+    enunciado: "No Município de Campinas, o Programa de Avaliação Probatória avalia",
+    alternativas: [
+      "os candidatos inscritos no concurso, antes da prova objetiva.",
+      "os servidores estáveis que pretendem promoção.",
+      "os servidores aposentados que retornam ao serviço.",
+      "os prestadores de serviço terceirizados.",
+      "o servidor admitido por concurso, durante o período de estágio probatório."
+    ],
+    correta: "E",
+    comentario: "O programa, regulamentado pelo Decreto Municipal nº 21.019/2020, acompanha e avalia o servidor nomeado por concurso durante o estágio probatório, verificando sua aptidão para o cargo."
+  },
+  {
+    id: "V3-20", versao: 3, mod: 4, mapa: "M04-P01",
+    enunciado: "Segundo a Constituição Federal, que se aplica também aos servidores municipais, como condição para a aquisição da estabilidade, é obrigatória(o)",
+    alternativas: [
+      "a aprovação em novo concurso público após três anos.",
+      "a avaliação especial de desempenho por comissão instituída para essa finalidade.",
+      "o pedido formal do servidor ao prefeito.",
+      "a filiação a sindicato da categoria.",
+      "a conclusão de curso superior."
+    ],
+    correta: "B",
+    comentario: "Art. 41 da Constituição: são estáveis após três anos de efetivo exercício os servidores nomeados para cargo efetivo em virtude de concurso público, e o § 4º exige a avaliação especial de desempenho por comissão. Em Campinas, essa avaliação é feita no Programa de Avaliação Probatória."
+  },
+
+  // ---------- Conhecimentos Específicos (30) ----------
+  // Geografia de Campinas
+  {
+    id: "V3-21", versao: 3, mod: 5, mapa: "M05-P05",
+    enunciado: "Os Centros de Referência de Assistência Social (CRAS) mantidos pelo Município fazem parte da rede de equipamentos públicos de",
+    alternativas: ["segurança pública.", "assistência social.", "educação infantil.", "saúde mental.", "trânsito e transporte."],
+    correta: "B",
+    comentario: "O CRAS é a porta de entrada da rede socioassistencial: atende famílias em situação de vulnerabilidade, dentro da política de assistência social, e não das redes de saúde, educação ou segurança."
+  },
+  {
+    id: "V3-22", versao: 3, mod: 5, mapa: "M05-P01",
+    enunciado: "A Região Metropolitana de Campinas foi criada por",
+    alternativas: [
+      "decreto do prefeito de Campinas.",
+      "lei federal, aprovada pelo Congresso Nacional.",
+      "emenda à Constituição Federal.",
+      "lei complementar estadual.",
+      "resolução da Câmara Municipal de Campinas."
+    ],
+    correta: "D",
+    comentario: "A RMC foi criada pela Lei Complementar Estadual nº 870/2000. Pela Constituição (art. 25, § 3º), cabe aos Estados instituir regiões metropolitanas por lei complementar."
+  },
+  // Estatuto Geral das Guardas Municipais
+  {
+    id: "V3-23", versao: 3, mod: 6, mapa: "M06-P01",
+    enunciado: "Segundo o Estatuto Geral das Guardas Municipais, diante de flagrante delito, compete à guarda municipal",
+    alternativas: [
+      "encaminhar ao delegado de polícia o autor da infração, preservando o local do crime, quando possível e sempre que necessário.",
+      "lavrar o auto de prisão em flagrante.",
+      "instaurar o inquérito policial.",
+      "liberar o autor mediante pagamento de fiança.",
+      "ouvir as testemunhas e arquivar a ocorrência."
+    ],
+    correta: "A",
+    comentario: "Art. 5º, XIV, da Lei 13.022/2014. Lavrar o auto de prisão em flagrante, instaurar inquérito e arbitrar fiança são atos da autoridade policial (delegado). O arquivamento cabe ao Judiciário, a pedido do Ministério Público."
+  },
+  {
+    id: "V3-24", versao: 3, mod: 6, mapa: "M06-P02",
+    enunciado: "Segundo o Estatuto Geral das Guardas Municipais, quanto aos postos e graduações, títulos, uniformes, distintivos e condecorações, a estrutura hierárquica da guarda municipal",
+    alternativas: [
+      "deve copiar a das Forças Armadas.",
+      "deve adotar as patentes da Polícia Militar.",
+      "é definida pelo Comando do Exército.",
+      "pode usar qualquer denominação, inclusive militar.",
+      "não pode utilizar denominação idêntica à das forças militares."
+    ],
+    correta: "E",
+    comentario: "Art. 19 do Estatuto. A guarda municipal é instituição de caráter civil, por isso não pode usar denominações idênticas às das forças militares."
+  },
+  // ECA
+  {
+    id: "V3-25", versao: 3, mod: 7, mapa: "M07-P02",
+    enunciado: "Segundo o Estatuto da Criança e do Adolescente, a criança e o adolescente têm o direito de ser educados e cuidados",
+    alternativas: [
+      "com castigos físicos moderados, quando aplicados pelos pais.",
+      "com castigos físicos apenas na escola.",
+      "sem o uso de castigo físico ou de tratamento cruel ou degradante.",
+      "com qualquer método escolhido pela família, sem limites legais.",
+      "sem castigo físico apenas até os 6 anos de idade."
+    ],
+    correta: "C",
+    comentario: "Art. 18-A do ECA (incluído pela Lei 13.010/2014, a Lei Menino Bernardo): o direito vale em qualquer idade e para pais, responsáveis, educadores e qualquer pessoa encarregada de cuidar, tratar ou educar a criança ou o adolescente."
+  },
+  {
+    id: "V3-26", versao: 3, mod: 7, mapa: "M07-P05",
+    enunciado: "Segundo o ECA, a hospedagem de criança ou adolescente em hotel, motel, pensão ou estabelecimento semelhante é",
+    alternativas: [
+      "proibida, salvo se autorizada ou acompanhada pelos pais ou responsável.",
+      "livre a partir dos 12 anos.",
+      "proibida em qualquer hipótese, mesmo com os pais.",
+      "permitida desde que o estabelecimento seja registrado na prefeitura.",
+      "permitida apenas com autorização do Conselho Tutelar."
+    ],
+    correta: "A",
+    comentario: "Art. 82 do ECA. A regra integra a prevenção especial (arts. 74 a 82), ao lado das normas sobre espetáculos, produtos vedados e classificação indicativa."
+  },
+  // Estatuto da Pessoa Idosa
+  {
+    id: "V3-27", versao: 3, mod: 8, mapa: "M08-P04",
+    enunciado: "Segundo o Estatuto da Pessoa Idosa, as medidas de proteção são aplicáveis sempre que os direitos reconhecidos na lei forem ameaçados ou violados",
+    alternativas: [
+      "apenas por ação do Estado.",
+      "somente por falta ou abuso da família.",
+      "exclusivamente por crimes praticados contra a pessoa idosa.",
+      "por ação ou omissão da sociedade ou do Estado; por falta, omissão ou abuso da família, curador ou entidade de atendimento; ou em razão da condição pessoal da pessoa idosa.",
+      "apenas quando a pessoa idosa tiver mais de 80 anos."
+    ],
+    correta: "D",
+    comentario: "São as três hipóteses do art. 43. Note que a própria condição pessoal da pessoa idosa pode justificar a medida, mesmo sem culpa de alguém."
+  },
+  {
+    id: "V3-28", versao: 3, mod: 8, mapa: "M08-P05",
+    enunciado: "Abandonar a pessoa idosa em hospital, casa de saúde ou entidade de longa permanência, ou não prover suas necessidades básicas quando obrigado por lei ou mandado,",
+    alternativas: [
+      "é apenas infração administrativa.",
+      "é crime previsto no Estatuto da Pessoa Idosa.",
+      "só é punido se houver morte da pessoa idosa.",
+      "depende de queixa da pessoa idosa para ser apurado.",
+      "não tem previsão legal."
+    ],
+    correta: "B",
+    comentario: "É crime previsto no art. 98 do Estatuto. Como todos os crimes do Estatuto, é de ação penal pública incondicionada (art. 95), sem depender de queixa."
+  },
+  // Código Penal · Pessoa
+  {
+    id: "V3-29", versao: 3, mod: 9, mapa: "M09-P03",
+    enunciado: "Durante uma discussão no trabalho, Carlos chamou o colega de “incompetente” e “burro” na frente de todos, sem atribuir a ele nenhum fato específico. Em tese, Carlos praticou",
+    alternativas: ["calúnia.", "difamação.", "ameaça.", "constrangimento ilegal.", "injúria."],
+    correta: "E",
+    comentario: "Art. 140 do CP: injúria é ofender a dignidade ou o decoro de alguém. Não há imputação de fato. Se Carlos atribuísse um crime ao colega, seria calúnia; se atribuísse um fato ofensivo à reputação, seria difamação."
+  },
+  {
+    id: "V3-30", versao: 3, mod: 9, mapa: "M09-P04",
+    enunciado: "Ameaçar alguém, por palavra, escrito ou gesto, ou qualquer outro meio simbólico, de causar-lhe mal injusto e grave configura o crime de",
+    alternativas: ["perseguição.", "injúria.", "ameaça.", "constrangimento ilegal.", "lesão corporal."],
+    correta: "C",
+    comentario: "É o crime de ameaça (art. 147 do CP). A perseguição (art. 147-A) exige reiteração. O constrangimento ilegal (art. 146) consiste em obrigar alguém a fazer ou deixar de fazer algo."
+  },
+  // Código Penal · Patrimônio
+  {
+    id: "V3-31", versao: 3, mod: 10, mapa: "M10-P01",
+    enunciado: "Um homem passou a exigir, todas as semanas, que um comerciante lhe pagasse uma “taxa de proteção”, ameaçando agredi-lo caso não pagasse. Em tese, trata-se do crime de",
+    alternativas: ["extorsão.", "roubo.", "furto.", "estelionato.", "apropriação indébita."],
+    correta: "A",
+    comentario: "Art. 158: extorsão é constranger alguém, mediante violência ou grave ameaça, a fazer, tolerar ou deixar de fazer algo, para obter vantagem econômica indevida. No roubo, o próprio agente subtrai o bem; na extorsão, a vítima é obrigada a entregá-lo."
+  },
+  {
+    id: "V3-32", versao: 3, mod: 10, mapa: "M10-P03",
+    enunciado: "Fingindo ser funcionário do banco, um homem ligou para uma idosa e a convenceu a transferir dinheiro para uma conta “de segurança”. Em tese, trata-se do crime de",
+    alternativas: ["furto.", "extorsão.", "roubo.", "estelionato.", "receptação."],
+    correta: "D",
+    comentario: "Art. 171: estelionato é obter vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil ou outro meio fraudulento. A vítima entrega o dinheiro enganada, e não ameaçada."
+  },
+  // Código Penal · Administração Pública
+  {
+    id: "V3-33", versao: 3, mod: 11, mapa: "M11-P01",
+    enunciado: "Um servidor levou para casa e passou a usar como seu um notebook da prefeitura que estava sob sua guarda em razão do cargo. Em tese, ele praticou o crime de",
+    alternativas: ["concussão.", "corrupção passiva.", "prevaricação.", "furto simples.", "peculato."],
+    correta: "E",
+    comentario: "Art. 312 do CP: peculato é o funcionário público apropriar-se de dinheiro, valor ou qualquer outro bem móvel, público ou particular, de que tem a posse em razão do cargo, ou desviá-lo em proveito próprio ou alheio."
+  },
+  // Lei Maria da Penha
+  {
+    id: "V3-34", versao: 3, mod: 12, mapa: "M12-P01",
+    enunciado: "Segundo a Lei Maria da Penha, as relações pessoais que caracterizam a violência doméstica e familiar contra a mulher",
+    alternativas: [
+      "aplicam-se somente a casais formados por homem e mulher.",
+      "independem de orientação sexual.",
+      "exigem casamento civil.",
+      "só se aplicam se houver filhos em comum.",
+      "excluem as relações entre parentes."
+    ],
+    correta: "B",
+    comentario: "Art. 5º, parágrafo único: as relações pessoais enunciadas no artigo independem de orientação sexual. A lei protege a mulher no âmbito da unidade doméstica, da família e de qualquer relação íntima de afeto."
+  },
+  {
+    id: "V3-35", versao: 3, mod: 12, mapa: "M12-P02",
+    enunciado: "No atendimento à mulher em situação de violência doméstica, a Lei Maria da Penha determina que a autoridade policial, entre outras providências,",
+    alternativas: [
+      "promova a reconciliação imediata do casal.",
+      "aguarde 30 dias antes de registrar a ocorrência.",
+      "forneça transporte para a ofendida e seus dependentes até abrigo ou local seguro, quando houver risco de vida.",
+      "exija a presença de advogado para ouvir a vítima.",
+      "encaminhe o caso ao Conselho Tutelar em todas as situações."
+    ],
+    correta: "C",
+    comentario: "Art. 11, III. O artigo também prevê garantir proteção policial quando necessário, encaminhar a ofendida ao hospital ou ao IML, acompanhá-la para retirar seus pertences e informá-la de seus direitos."
+  },
+  // Direitos Humanos e Igualdade Racial
+  {
+    id: "V3-36", versao: 3, mod: 13, mapa: "M13-P02",
+    enunciado: "Segundo a Declaração Universal dos Direitos Humanos, toda pessoa tem direito",
+    alternativas: [
+      "de circular livremente apenas se tiver autorização do governo.",
+      "de deixar seu país, mas não de regressar a ele.",
+      "à liberdade de locomoção somente na cidade onde nasceu.",
+      "de residir apenas no local indicado pelo Estado.",
+      "à liberdade de locomoção e residência dentro das fronteiras de cada Estado, e de deixar qualquer país, inclusive o próprio, e a ele regressar."
+    ],
+    correta: "E",
+    comentario: "É o art. 13 da DUDH, que garante a liberdade de circulação, dentro do país e para sair dele e retornar."
+  },
+  {
+    id: "V3-37", versao: 3, mod: 13, mapa: "M13-P03",
+    enunciado: "Segundo a Declaração Universal dos Direitos Humanos, quanto à instrução (educação),",
+    alternativas: [
+      "a instrução será gratuita, pelo menos nos graus elementares e fundamentais, e a instrução elementar será obrigatória.",
+      "a instrução superior será obrigatória para todos.",
+      "nenhum grau de instrução precisa ser gratuito.",
+      "a instrução é privilégio de quem pode pagar.",
+      "os pais não têm qualquer direito na escolha do tipo de instrução dos filhos."
+    ],
+    correta: "A",
+    comentario: "Art. 26 da DUDH. O mesmo artigo diz que a instrução técnico-profissional será acessível a todos, a superior baseada no mérito, e que os pais têm prioridade de direito na escolha do gênero de instrução dos filhos."
+  },
+  // Código de Trânsito Brasileiro
+  {
+    id: "V3-38", versao: 3, mod: 14, mapa: "M14-P03",
+    enunciado: "Segundo o Código de Trânsito Brasileiro, a educação para o trânsito é",
+    alternativas: [
+      "obrigação exclusiva das autoescolas.",
+      "facultativa nas escolas públicas.",
+      "direito apenas de quem possui CNH.",
+      "direito de todos e dever prioritário para os componentes do Sistema Nacional de Trânsito.",
+      "atribuição exclusiva da Polícia Rodoviária Federal."
+    ],
+    correta: "D",
+    comentario: "Art. 74 do CTB: “A educação para o trânsito é direito de todos e constitui dever prioritário para os componentes do Sistema Nacional de Trânsito.”"
+  },
+  {
+    id: "V3-39", versao: 3, mod: 14, mapa: "M14-P08",
+    enunciado: "Segundo o Anexo I do CTB, a imobilização do veículo com a finalidade e pelo tempo estritamente necessário para efetuar embarque ou desembarque de passageiros chama-se",
+    alternativas: ["estacionamento.", "parada.", "retenção.", "remoção.", "bloqueio."],
+    correta: "B",
+    comentario: "Parada é a imobilização pelo tempo estritamente necessário para embarque ou desembarque. Estacionamento é a imobilização por tempo superior a esse. Retenção e remoção são medidas administrativas."
+  },
+  {
+    id: "V3-40", versao: 3, mod: 14, mapa: "M14-P01",
+    enunciado: "Segundo o CTB, os recursos interpostos contra as penalidades impostas pelos órgãos executivos de trânsito são julgados, em primeira instância, pela(s)",
+    alternativas: [
+      "Justiça Federal.",
+      "Câmara Municipal.",
+      "Juntas Administrativas de Recursos de Infrações (JARI).",
+      "Polícia Militar.",
+      "autoescolas credenciadas."
+    ],
+    correta: "C",
+    comentario: "Art. 16 do CTB: junto a cada órgão ou entidade executivo de trânsito ou rodoviário funciona uma JARI, órgão colegiado que julga os recursos contra as penalidades por ele impostas."
+  },
+  // Código Tributário Nacional
+  {
+    id: "V3-41", versao: 3, mod: 15, mapa: "M15-P01",
+    enunciado: "Segundo o Código Tributário Nacional, considera-se poder de polícia a atividade da administração pública que",
+    alternativas: [
+      "cobra impostos sobre a renda.",
+      "julga crimes cometidos por agentes públicos.",
+      "presta exclusivamente serviços de saúde.",
+      "arrecada contribuições previdenciárias.",
+      "limitando ou disciplinando direito, interesse ou liberdade, regula a prática de ato ou a abstenção de fato, em razão de interesse público."
+    ],
+    correta: "E",
+    comentario: "Art. 78 do CTN. O exercício regular desse poder (fiscalização sanitária, alvarás, licenças) é um dos fatos geradores da taxa (art. 77)."
+  },
+  // Susp
+  {
+    id: "V3-42", versao: 3, mod: 16, mapa: "M16-P02",
+    enunciado: "Segundo a Lei nº 13.675/2018, são integrantes operacionais do Sistema Único de Segurança Pública, entre outros:",
+    alternativas: [
+      "as polícias civis, as polícias militares, os corpos de bombeiros militares e as guardas municipais.",
+      "o Exército, a Marinha e a Aeronáutica.",
+      "o Ministério Público e a Defensoria Pública.",
+      "o Supremo Tribunal Federal e os Tribunais de Justiça.",
+      "as Câmaras Municipais e as Assembleias Legislativas."
+    ],
+    correta: "A",
+    comentario: "Art. 9º, § 2º, da Lei do Susp. As Forças Armadas, o Ministério Público, o Judiciário e o Legislativo não estão entre os integrantes operacionais."
+  },
+  {
+    id: "V3-43", versao: 3, mod: 16, mapa: "M16-P02",
+    enunciado: "Segundo a Lei nº 13.675/2018, os órgãos integrantes do Susp atuarão nos limites de suas competências, de forma",
+    alternativas: [
+      "isolada, sem troca de informações.",
+      "hierarquizada, sob comando das Forças Armadas.",
+      "subordinada às polícias militares.",
+      "cooperativa, sistêmica e harmônica.",
+      "concorrente, disputando atribuições."
+    ],
+    correta: "D",
+    comentario: "Art. 9º, caput: os integrantes do Susp atuam nos limites de suas competências, de forma cooperativa, sistêmica e harmônica. É a ideia de integração que dá nome ao sistema."
+  },
+  // Crimes Ambientais
+  {
+    id: "V3-44", versao: 3, mod: 17, mapa: "M17-P03",
+    enunciado: "Causar poluição de qualquer natureza em níveis tais que resultem ou possam resultar em danos à saúde humana, ou que provoquem a mortandade de animais ou a destruição significativa da flora, é crime previsto no",
+    alternativas: ["art. 29 da Lei nº 9.605/1998.", "art. 54 da Lei nº 9.605/1998.", "art. 32 da Lei nº 9.605/1998.", "art. 65 da Lei nº 9.605/1998.", "Código de Trânsito Brasileiro."],
+    correta: "B",
+    comentario: "O art. 54 abre a seção dos crimes de poluição. Para não confundir: art. 29 (fauna silvestre), art. 32 (maus-tratos a animais) e art. 65 (pichação)."
+  },
+  {
+    id: "V3-45", versao: 3, mod: 17, mapa: "M17-P02",
+    enunciado: "Segundo a Lei nº 9.605/1998, provocar incêndio em mata ou floresta",
+    alternativas: [
+      "não é crime, apenas infração administrativa.",
+      "é crime apenas se for intencional.",
+      "é crime contra a flora, punido inclusive na forma culposa.",
+      "é crime contra a fauna.",
+      "só é crime em áreas de preservação permanente."
+    ],
+    correta: "C",
+    comentario: "Art. 41 da Lei de Crimes Ambientais. O parágrafo único prevê a forma culposa, com pena menor: mesmo sem intenção, quem provoca o incêndio por imprudência ou negligência responde pelo crime."
+  },
+  // Uso da Força
+  {
+    id: "V3-46", versao: 3, mod: 18, mapa: "M18-P01",
+    enunciado: "Segundo a Lei nº 13.060/2014, os órgãos de segurança pública devem priorizar os instrumentos de menor potencial ofensivo e obedecer aos princípios da",
+    alternativas: [
+      "hierarquia e disciplina.",
+      "publicidade e impessoalidade.",
+      "eficiência e economicidade.",
+      "supremacia do interesse público e da autotutela.",
+      "legalidade, necessidade, razoabilidade e proporcionalidade."
+    ],
+    correta: "E",
+    comentario: "Art. 2º da Lei 13.060/2014. A prioridade aos instrumentos de menor potencial ofensivo vale desde que seu uso não coloque em risco a integridade física ou psíquica dos agentes."
+  },
+  // Abuso de Autoridade
+  {
+    id: "V3-47", versao: 3, mod: 19, mapa: "M19-P02",
+    enunciado: "Segundo a Lei nº 13.869/2019, os crimes de abuso de autoridade são de ação penal",
+    alternativas: [
+      "pública incondicionada.",
+      "privada, dependendo de queixa da vítima.",
+      "pública condicionada à representação.",
+      "pública condicionada à requisição do Ministro da Justiça.",
+      "privada personalíssima."
+    ],
+    correta: "A",
+    comentario: "Art. 3º: os crimes são de ação penal pública incondicionada. Se o Ministério Público não agir no prazo legal, é admitida a ação privada subsidiária da pública (§ 1º)."
+  },
+  // Código de Processo Penal
+  {
+    id: "V3-48", versao: 3, mod: 20, mapa: "M20-P01",
+    enunciado: "Segundo o Código de Processo Penal, logo que tiver conhecimento da prática da infração penal, a autoridade policial deverá, entre outras providências,",
+    alternativas: [
+      "arquivar a ocorrência se não houver suspeito.",
+      "liberar o local imediatamente para limpeza.",
+      "aguardar a manifestação do juiz para agir.",
+      "dirigir-se ao local, providenciando para que não se alterem o estado e a conservação das coisas até a chegada dos peritos criminais.",
+      "ouvir apenas a vítima, dispensando testemunhas."
+    ],
+    correta: "D",
+    comentario: "Art. 6º, I, do CPP. A preservação do local é essencial para a perícia, e o Estatuto das Guardas reforça esse papel ao prever que a guarda preserve o local do crime quando possível e necessário (art. 5º, XIV)."
+  },
+  {
+    id: "V3-49", versao: 3, mod: 20, mapa: "M20-P01",
+    enunciado: "Segundo o Código de Processo Penal, o inquérito policial deverá terminar no prazo de",
+    alternativas: [
+      "5 dias, se o indiciado estiver preso, e 15 dias, se estiver solto.",
+      "10 dias, se o indiciado estiver preso, e 30 dias, se estiver solto.",
+      "30 dias em qualquer caso.",
+      "60 dias, se o indiciado estiver preso, e 90 dias, se estiver solto.",
+      "não há prazo definido em lei."
+    ],
+    correta: "B",
+    comentario: "Art. 10 do CPP: 10 dias se o indiciado tiver sido preso em flagrante ou preventivamente, e 30 dias quando estiver solto, com ou sem fiança. Leis especiais podem prever prazos diferentes."
+  },
+  // Controle de Armas
+  {
+    id: "V3-50", versao: 3, mod: 21, mapa: "M21-P01",
+    enunciado: "O Sistema Nacional de Armas (Sinarm), previsto no Estatuto do Desarmamento e regulamentado pelo Decreto nº 11.615/2023, funciona no âmbito",
+    alternativas: [
+      "do Comando do Exército.",
+      "das Secretarias Estaduais de Segurança Pública.",
+      "da Polícia Federal.",
+      "das guardas municipais.",
+      "do Ministério da Defesa."
+    ],
+    correta: "C",
+    comentario: "Art. 1º da Lei 10.826/2003: o Sinarm foi instituído no Ministério da Justiça, no âmbito da Polícia Federal. Não confunda com o Sigma, sistema de controle mantido pelo Comando do Exército."
   }
 ];
