@@ -1,5 +1,5 @@
 import { MODULOS } from "../../data/modulos.js";
-import { QUESTOES } from "../../data/questoes.js";
+import { QUESTOES, TEXTOS } from "../../data/questoes.js";
 import { CONFIG } from "../../config.js";
 import { venceu } from "./srs.js";
 
@@ -60,9 +60,10 @@ export function cartoesDisponiveis(st) {
     const q = questao(qid);
     if (!q) continue;
     const alts = q.alternativas.map((a, i) => `(${LETRAS[i]}) ${a}`).join("\n");
+    const t = q.texto && TEXTOS[q.texto];
     lista.push({
-      id: "Q-" + q.id, mod: q.mod, origem: "Questão do simulado",
-      frente: q.enunciado + "\n\n" + alts,
+      id: "Q-" + q.id, mod: q.mod, origem: "Questão do simulado", link: q.mapa ? "#/mapa/" + q.mapa : null,
+      frente: (t ? `Texto: ${t.titulo}\n${t.corpo}\n\n` : "") + q.enunciado + "\n\n" + alts,
       verso: `Resposta: ${q.correta}) ${q.alternativas[LETRAS.indexOf(q.correta)]}\n\n${q.comentario}`
     });
   }

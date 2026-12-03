@@ -15,7 +15,7 @@ export function planoCronograma(st) {
   const reserva = semanas >= 6 ? 2 : semanas >= 3 ? 1 : 0;
   const estudo = Math.max(1, semanas - reserva);
   const porSemana = Math.ceil(MAPAS.length / estudo);
-  const fimSim = (ini, fim) => st.simulados.some(s => s.fim && s.tipo === "completo" && s.fim >= ini && s.fim < fim + DIA);
+  const fimSim = (ini, fim) => st.simulados.some(s => s.fim && s.tipo === "oficial" && s.fim >= ini && s.fim < fim + DIA);
 
   return Array.from({ length: semanas }, (_, w) => {
     const ini = inicio + w * 7 * DIA;

@@ -1,19 +1,42 @@
 import { dados, alterar } from "../store.js";
-import { BLOCOS, PROVA, blocoDoModulo } from "../../../data/estrutura.js";
+import { BLOCOS, PROVA, VERSOES, blocoDoModulo } from "../../../data/estrutura.js";
 import { MODULOS } from "../../../data/modulos.js";
-import { QUESTOES } from "../../../data/questoes.js";
-import { esc, pad, pct, questao, modulo, toast, rerender, dataHoraBR, LETRAS, ICON } from "../ui.js";
+import { QUESTOES, TEXTOS } from "../../../data/questoes.js";
+import { esc, pad, pct, questao, modulo, mapa, toast, rerender, dataHoraBR, LETRAS, ICON } from "../ui.js";
 
 const MIN_POR_QUESTAO = PROVA.minutos / PROVA.questoes; // 3,6 min
 
 const embaralhar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const doBloco = b => QUESTOES.filter(q => b.mods.includes(q.mod));
 const emAndamento = st => st.simulados.find(s => !s.fim);
+const ordemBloco = q => BLOCOS.findIndex(b => b.mods.includes(q.mod));
 
-function criar(tipo, titulo, qs, minutos) {
-  const sim = { id: "S" + Date.now().toString(36), tipo, titulo, inicio: Date.now(), limite: Math.round(minutos * 60e3), qs, resp: {}, marc: {}, atual: 0, fim: null, acertos: 0 };
+// ---------- simulados oficiais (versões) ----------
+export const questoesDaVersao = v =>
+  QUESTOES.map((q, i) => ({ q, i })).filter(x => x.q.versao === v)
+    .sort((a, b) => ordemBloco(a.q) - ordemBloco(b.q) || a.i - b.i).map(x => x.q);
+const tentativas = (st, v) => st.simulados.filter(s => s.tipo === "oficial" && s.versao === v && s.fim);
+const disponivel = v => questoesDaVersao(v).length > 0;
+export const proximaVersao = st => {
+  for (let v = 1; v <= VERSOES; v++) if (disponivel(v) && !tentativas(st, v).length) return v;
+  return null;
+};
+const duracao = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}` : `${m} min`);
+const minutosVersao = n =>(n >= PROVA.questoes ? PROVA.minutos : Math.max(1, Math.round(n * MIN_POR_QUESTAO)));
+
+function criar(dadosSim) {
+  const sim = Object.assign({ id: "S" + Date.now().toString(36), inicio: Date.now(), resp: {}, marc: {}, atual: 0, fim: null, acertos: 0 }, dadosSim);
+  sim.limite = Math.round(sim.minutos * 60e3);
+  delete sim.minutos;
   alterar(s => s.simulados.push(sim));
   location.hash = "#/prova/" + sim.id;
+}
+
+function iniciarVersao(v) {
+  const st = dados();
+  if (emAndamento(st)) { toast("Termine ou continue o simulado em andamento primeiro."); return; }
+  const qs = questoesDaVersao(v).map(q => q.id);
+  const n = tentativas(st, v).length + 1;
+  criar({ tipo: "oficial", versao: v, titulo: `Simulado ${v}`, tentativa: n, qs, minutos: minutosVersao(qs.length) });
 }
 
 function finalizar(id) {
@@ -26,6 +49,14 @@ function finalizar(id) {
   location.hash = "#/resultado/" + id;
 }
 
+const rotuloSim = s => s.tipo === "oficial" ? `Simulado ${s.versao}${s.tentativa > 1 ? ` · ${s.tentativa}ª tentativa` : ""}` : s.titulo;
+
+const textoBase = (id, aberto) => {
+  const t = TEXTOS[id];
+  if (!t) return "";
+  return `<details class="texto-base" ${aberto ? "open" : ""}><summary>Texto: ${esc(t.titulo)}</summary><div class="texto-corpo">${esc(t.corpo)}</div></details>`;
+};
+
 // ---------- lista ----------
 let selMods = new Set();
 let qtd = 20;
@@ -33,43 +64,61 @@ let qtd = 20;
 export function simulados() {
   const st = dados();
   const andamento = emAndamento(st);
-  const disponiveis = BLOCOS.map(b => Math.min(doBloco(b).length, b.questoes));
-  const totalCompleto = disponiveis.reduce((a, b) => a + b, 0);
-  const temDemo = QUESTOES.some(q => q.demo);
+  const prox = proximaVersao(st);
   const feitos = [...st.simulados].filter(s => s.fim).reverse();
   const porMod = n => QUESTOES.filter(q => q.mod === n).length;
   const poolPers = QUESTOES.filter(q => !selMods.size || selMods.has(q.mod));
   const nPers = Math.min(qtd, poolPers.length);
+
+  const cards = Array.from({ length: VERSOES }, (_, k) => {
+    const v = k + 1, qs = questoesDaVersao(v), ts = tentativas(st, v);
+    const ultima = ts[ts.length - 1];
+    const melhor = ts.reduce((m, t) => Math.max(m, t.acertos), 0);
+    if (!qs.length) return `<div class="ver-card off"><div class="between"><h3>Simulado ${v}</h3><span class="pill">Em breve</span></div><p class="muted small">50 questões · disponível em breve</p></div>`;
+    return `<div class="ver-card${ts.length ? " done" : ""}${v === prox ? " next" : ""}">
+      <div class="between"><h3>Simulado ${v}</h3>${ts.length ? `<span class="pill dark">✓ Feito</span>` : v === prox ? `<span class="pill">Próximo</span>` : `<span class="pill">Disponível</span>`}</div>
+      <p class="muted small">${qs.length} questões · ${duracao(minutosVersao(qs.length))}${ts.length ? ` · melhor nota ${melhor}/${qs.length} · ${ts.length} ${ts.length > 1 ? "tentativas" : "tentativa"}` : ""}</p>
+      <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+        ${ts.length
+          ? `<a class="btn ghost sm" href="#/resultado/${ultima.id}">Ver resultado</a><button class="btn sm" data-versao="${v}" ${andamento ? "disabled" : ""}>Refazer</button>`
+          : `<button class="btn sm" data-versao="${v}" ${andamento ? "disabled" : ""}>Começar</button>`}
+      </div>
+    </div>`;
+  }).join("");
 
   return {
     html: `
     <div class="page-head">
       <span class="eyebrow">Simulados</span>
       <h1>Treine como vai ser no dia</h1>
-      <p>Questões no formato Vunesp, com 5 alternativas, nota no final e resposta comentada.</p>
+      <p>Simulados no formato da Vunesp: 50 questões, 5 alternativas, 3 horas, nota no final e gabarito comentado.</p>
     </div>
-
-    ${temDemo ? `<div class="notice" style="margin-bottom:12px">O banco de questões está em montagem: por enquanto há <b>${QUESTOES.length} questões de exemplo</b>. Os simulados já funcionam com elas.</div>` : ""}
 
     ${andamento ? `
     <div class="card between" style="margin-bottom:12px;border:2px solid var(--green)">
-      <div><span class="eyebrow">Em andamento</span><h3>${esc(andamento.titulo)}</h3><p class="muted small">${Object.keys(andamento.resp).length} de ${andamento.qs.length} respondidas</p></div>
+      <div><span class="eyebrow">Em andamento</span><h3>${esc(rotuloSim(andamento))}</h3><p class="muted small">${Object.keys(andamento.resp).length} de ${andamento.qs.length} respondidas</p></div>
       <a class="btn sm" href="#/prova/${andamento.id}">Continuar</a>
     </div>` : ""}
 
     <section class="sim-hero">
       <span class="pill dark">Padrão da prova</span>
-      <h2>Simulado completo</h2>
-      <p>${PROVA.questoes} questões em ${PROVA.minutos / 60} horas, com a mesma divisão do edital.</p>
-      <div class="dist">${BLOCOS.map((b, i) => `<div><b>${b.questoes}</b>${b.nome}${disponiveis[i] < b.questoes ? `<br><span style="color:#ffd27a">${disponiveis[i]} no banco</span>` : ""}</div>`).join("")}</div>
-      <button class="btn" data-completo ${totalCompleto && !andamento ? "" : "disabled"}>${totalCompleto < PROVA.questoes ? `Começar com ${totalCompleto} questões` : "Começar simulado completo"}</button>
-      ${totalCompleto < PROVA.questoes ? `<p class="small" style="margin-top:10px;color:#a9c4b2">Tempo proporcional: ${Math.round(totalCompleto * MIN_POR_QUESTAO)} min.</p>` : ""}
+      ${prox ? `
+      <h2>Simulado ${prox}</h2>
+      <p>${prox === 1 ? "Comece pelo primeiro simulado completo." : "Um simulado novo, com outras questões, para conferir se você realmente aprendeu."}</p>
+      <div class="dist">${BLOCOS.map(b => `<div><b>${b.questoes}</b>${b.nome}</div>`).join("")}</div>
+      <button class="btn" data-versao="${prox}" ${andamento ? "disabled" : ""}>Começar Simulado ${prox}</button>`
+      : `
+      <h2>Você fez todos os simulados disponíveis</h2>
+      <p>Refaça um deles abaixo para medir sua evolução. Novos simulados serão liberados aqui.</p>`}
     </section>
 
-    <section class="card" style="margin-top:12px">
-      <span class="eyebrow">Simulado personalizado</span>
-      <h3 style="margin:4px 0 6px">Escolha os módulos</h3>
-      <p class="muted small" style="margin-bottom:12px">Sem módulo marcado, a plataforma sorteia de todos.</p>
+    <h2 style="margin:22px 0 10px">Simulados completos</h2>
+    <div class="ver-grid">${cards}</div>
+
+    <section class="card" style="margin-top:22px">
+      <span class="eyebrow">Treino por assunto</span>
+      <h3 style="margin:4px 0 6px">Simulado personalizado</h3>
+      <p class="muted small" style="margin-bottom:12px">Escolha os módulos e a quantidade. As questões são sorteadas de todos os simulados. Sem módulo marcado, a plataforma sorteia de todos.</p>
       <div class="chips">${MODULOS.map(m => {
         const n = porMod(m.n);
         return `<button class="chip${selMods.has(m.n) ? " on" : ""}" data-mod="${m.n}" ${n ? "" : "disabled style='opacity:.45'"}>${pad(m.n)} · ${esc(m.titulo)} (${n})</button>`;
@@ -86,22 +135,19 @@ export function simulados() {
       <h2 style="margin-bottom:10px">Histórico</h2>
       ${feitos.length ? `<div class="card list">${feitos.map(s => `
         <a class="hist-row" href="#/resultado/${s.id}">
-          <span><b>${esc(s.titulo)}</b><br><span class="muted small">${dataHoraBR(s.fim)} · ${pct(s.acertos, s.qs.length)}% de acertos</span></span>
+          <span><b>${esc(rotuloSim(s))}</b><br><span class="muted small">${dataHoraBR(s.fim)} · ${pct(s.acertos, s.qs.length)}% de acertos</span></span>
           <span class="score">${s.acertos}<small>/${s.qs.length}</small></span>
         </a>`).join("")}</div>`
         : `<div class="card empty"><div class="ico">📝</div>Você ainda não fez nenhum simulado.</div>`}
     </section>`,
     mount(root) {
-      root.querySelector("[data-completo]")?.addEventListener("click", () => {
-        const qs = BLOCOS.flatMap(b => embaralhar(doBloco(b)).slice(0, b.questoes).map(q => q.id));
-        criar("completo", "Simulado completo", qs, qs.length >= PROVA.questoes ? PROVA.minutos : qs.length * MIN_POR_QUESTAO);
-      });
+      root.querySelectorAll("[data-versao]").forEach(b => b.onclick = () => iniciarVersao(+b.dataset.versao));
       root.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { const n = +b.dataset.mod; selMods.has(n) ? selMods.delete(n) : selMods.add(n); rerender(); });
       root.querySelector("[data-qtd]").onchange = e => { qtd = +e.target.value; rerender(); };
       root.querySelector("[data-pers]")?.addEventListener("click", () => {
-        const qs = embaralhar(poolPers).slice(0, nPers).map(q => q.id);
+        const qs = embaralhar(poolPers).slice(0, nPers).sort((a, b) => ordemBloco(a) - ordemBloco(b)).map(q => q.id);
         const nomes = selMods.size ? [...selMods].sort((a, b) => a - b).map(n => modulo(n).titulo) : ["Todos os módulos"];
-        criar("personalizado", nomes.length > 2 ? `${nomes.length} módulos` : nomes.join(" + "), qs, Math.max(1, qs.length * MIN_POR_QUESTAO));
+        criar({ tipo: "personalizado", titulo: nomes.length > 2 ? `Personalizado · ${nomes.length} módulos` : "Personalizado · " + nomes.join(" + "), qs, minutos: Math.max(1, qs.length * MIN_POR_QUESTAO) });
       });
     }
   };
@@ -115,6 +161,12 @@ export function prova(id) {
   if (!sim) return { semShell: true, html: `<div class="empty">Simulado não encontrado. <a class="link" href="#/simulados">Voltar</a></div>` };
   if (sim.fim) { location.hash = "#/resultado/" + id; return { semShell: true, html: "" }; }
   if (Date.now() >= sim.inicio + sim.limite) { finalizar(id); return { semShell: true, html: "" }; }
+  // questões removidas do banco depois que o simulado começou
+  if (sim.qs.some(x => !questao(x))) {
+    alterar(s => { const t = s.simulados.find(x => x.id === id); t.qs = t.qs.filter(x => questao(x)); t.atual = 0; });
+    if (!dados().simulados.find(x => x.id === id).qs.length) { alterar(s => { s.simulados = s.simulados.filter(x => x.id !== id); }); location.hash = "#/simulados"; return { semShell: true, html: "" }; }
+    return prova(id);
+  }
 
   const i = Math.min(sim.atual || 0, sim.qs.length - 1);
   const q = questao(sim.qs[i]);
@@ -126,7 +178,7 @@ export function prova(id) {
     semShell: true,
     html: `
     <header class="exam-top">
-      <a class="t" href="#/simulados" style="text-decoration:none">${esc(sim.titulo)}<small>${respondidas} de ${sim.qs.length} respondidas · sair e continuar depois</small></a>
+      <a class="t" href="#/simulados" style="text-decoration:none">${esc(rotuloSim(sim))}<small>${respondidas} de ${sim.qs.length} respondidas · sair e continuar depois</small></a>
       <span class="timer" data-timer>--:--</span>
     </header>
     <main class="exam">
@@ -134,6 +186,7 @@ export function prova(id) {
         <span class="pill">Questão ${i + 1} de ${sim.qs.length}</span>
         <span class="pill">${esc(blocoDoModulo(q.mod).curto)} · Mód. ${pad(q.mod)}</span>
       </div>
+      ${q.texto ? textoBase(q.texto, !(i > 0 && questao(sim.qs[i - 1])?.texto === q.texto)) : ""}
       <p class="q-text">${esc(q.enunciado)}</p>
       <div class="alts">${q.alternativas.map((a, k) => `
         <button class="alt${sim.resp[q.id] === LETRAS[k] ? " sel" : ""}" data-alt="${LETRAS[k]}"><b>${LETRAS[k]}</b><span>${esc(a)}</span></button>`).join("")}
@@ -209,6 +262,12 @@ export function resultado(id) {
   const naRevisao = erradas.filter(q => st.cartoesQuestoes[q.id]).length;
   const minutos = Math.round((sim.fim - sim.inicio) / 60e3);
   const cls = p => (p >= 70 ? "" : p >= 50 ? "mid" : "low");
+  const prox = proximaVersao(st);
+  const andamento = emAndamento(st);
+
+  // comparação com a tentativa anterior do mesmo simulado
+  const anteriores = sim.tipo === "oficial" ? tentativas(st, sim.versao).filter(t => t.fim < sim.fim) : [];
+  const anterior = anteriores[anteriores.length - 1];
 
   const perfBlocos = BLOCOS.map(b => {
     const qb = qs.filter(q => b.mods.includes(q.mod));
@@ -220,20 +279,36 @@ export function resultado(id) {
   const mods = [...new Set(qs.map(q => q.mod))].sort((a, b) => a - b);
   const perfMods = mods.map(n => {
     const qm = qs.filter(q => q.mod === n), a = qm.filter(certo).length;
-    return `<div class="between small"><a class="link" href="#/modulo/${n}">${pad(n)} · ${esc(modulo(n).titulo)}</a><b>${a}/${qm.length}</b></div>`;
+    return `<div class="between small"><a class="link" href="#/modulo/${n}">${pad(n)} · ${esc(modulo(n).titulo)}</a><b style="color:${a === qm.length ? "var(--green)" : a === 0 ? "var(--red)" : "inherit"}">${a}/${qm.length}</b></div>`;
   }).join("");
 
   const lista = qs.map((q, k) => ({ q, k })).filter(({ q }) =>
     filtro === "todas" || (filtro === "erradas" && sim.resp[q.id] && !certo(q)) || (filtro === "branco" && !sim.resp[q.id]) || (filtro === "certas" && certo(q)));
 
+  const acoes = sim.tipo === "oficial" ? `
+    <div class="card" style="margin-top:12px">
+      <span class="eyebrow">E agora?</span>
+      <div class="grid g2" style="margin-top:10px">
+        <button class="btn ghost block" data-refazer ${andamento ? "disabled" : ""}>↻ Refazer o Simulado ${sim.versao}</button>
+        ${prox
+          ? `<button class="btn block" data-novo="${prox}" ${andamento ? "disabled" : ""}>Começar novo simulado (Simulado ${prox})</button>`
+          : `<button class="btn block" disabled>Novos simulados em breve</button>`}
+      </div>
+      <p class="muted small" style="margin-top:10px">Refazer usa as mesmas questões, para você medir sua evolução. Um novo simulado traz outras questões, algumas sobre o mesmo assunto escritas de outro jeito, para conferir se você aprendeu ou só decorou.</p>
+    </div>` : `
+    <div class="card" style="margin-top:12px"><a class="btn block" href="#/simulados">Fazer outro simulado</a></div>`;
+
   return {
     html: `
     <a class="crumb" href="#/simulados">${ICON.voltar} Simulados</a>
     <section class="result-hero">
-      <p class="eyebrow" style="color:var(--lime)">${esc(sim.titulo)}</p>
+      <p class="eyebrow" style="color:var(--lime)">${esc(rotuloSim(sim))}</p>
       <div class="n">${sim.acertos}<small>/${qs.length}</small></div>
       <p><b style="color:#fff">${pct(sim.acertos, qs.length)}% de acertos</b> · ${minutos} min · ${dataHoraBR(sim.fim)}</p>
+      ${anterior ? `<p style="margin-top:6px">${sim.acertos > anterior.acertos ? `▲ ${sim.acertos - anterior.acertos} acertos a mais que na tentativa anterior` : sim.acertos < anterior.acertos ? `▼ ${anterior.acertos - sim.acertos} acertos a menos que na tentativa anterior` : "Mesma nota da tentativa anterior"} (${anterior.acertos}/${anterior.qs.length})</p>` : ""}
     </section>
+
+    ${acoes}
 
     <div class="grid g2" style="margin-top:12px">
       <div class="card perf"><span class="eyebrow">Desempenho por matéria</span>${perfBlocos}</div>
@@ -248,18 +323,23 @@ export function resultado(id) {
     </div>
     ${lista.length ? lista.map(({ q, k }) => {
       const r = sim.resp[q.id];
+      const m = q.mapa && mapa(q.mapa);
       return `<article class="review">
         <div class="q-head"><span class="pill${!r ? " gold" : certo(q) ? "" : " red"}">${k + 1} · ${!r ? "Em branco" : certo(q) ? "Certa" : "Errada"}</span><span class="pill">Mód. ${pad(q.mod)}</span></div>
+        ${q.texto ? textoBase(q.texto, false) : ""}
         <p class="q-text" style="font-size:15.5px">${esc(q.enunciado)}</p>
         <div class="alts">${q.alternativas.map((a, i) => {
           const L = LETRAS[i];
           return `<div class="alt${L === q.correta ? " ok" : L === r ? " bad" : ""}"><b>${L}</b><span>${esc(a)}${L === r ? " <em class='small muted'>(sua resposta)</em>" : ""}</span></div>`;
         }).join("")}</div>
         <div class="coment"><b>Comentário:</b> ${esc(q.comentario)}</div>
+        ${m ? `<a class="link small" style="display:inline-block;margin-top:10px" href="#/mapa/${m.id}">Estudar este assunto: ${esc(m.titulo)} →</a>` : ""}
       </article>`;
     }).join("") : `<div class="card empty">Nenhuma questão neste filtro.</div>`}`,
     mount(root) {
       root.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; rerender(); });
+      root.querySelector("[data-refazer]")?.addEventListener("click", () => iniciarVersao(sim.versao));
+      root.querySelector("[data-novo]")?.addEventListener("click", e => iniciarVersao(+e.currentTarget.dataset.novo));
       root.querySelector("[data-revisar]")?.addEventListener("click", () => {
         alterar(s => erradas.forEach(q => { s.cartoesQuestoes[q.id] = s.cartoesQuestoes[q.id] || Date.now(); }));
         toast(`${erradas.length} questões enviadas para a revisão.`);

@@ -27,7 +27,7 @@ e abra `http://localhost:8080`. (Abrir o `index.html` direto pelo arquivo não f
 |---|---|
 | Início | Dias até a prova, revisões de hoje, continuar de onde parou, progresso por matéria, último simulado e semana do cronograma. |
 | Conteúdo | 4 blocos da prova, 21 módulos, 97 mapas. Cada mapa tem imagem com zoom, versão em texto, teste rápido com resposta comentada e "Marcar como estudado". |
-| Simulados | Simulado completo (50 questões, 3 horas, divisão 12/6/2/30), simulado personalizado por módulo, cronômetro, marcar para revisar, nota, desempenho por matéria e por módulo, gabarito comentado e envio das erradas para a revisão. Dá para sair e continuar depois. |
+| Simulados | 5 simulados oficiais de 50 questões (3 horas, divisão 12/6/2/30). Ao terminar um, a pessoa escolhe **Refazer** (mesmas questões, com comparação de nota) ou **Começar novo simulado** (próxima versão). Versões sem questões aparecem como "Em breve". Também há simulado personalizado por módulo, cronômetro, texto-base nas questões de interpretação, marcar para revisar, nota, desempenho por matéria e por módulo, gabarito comentado com link para o mapa e envio das erradas para a revisão. Dá para sair e continuar depois. |
 | Revisão | Repetição espaçada (Errei 10 min · Difícil · Bom · Fácil). Cada mapa estudado libera um cartão; questões erradas do simulado também viram cartões. |
 | Bônus 01 | Atualização por Retificação: registro das atualizações do edital, com aviso de novidade no início. |
 | Bônus 02 | Cronograma até a prova: os 97 mapas divididos por semana a partir do dia em que a pessoa começou, com as últimas semanas para revisão e simulados. |
@@ -40,7 +40,7 @@ e abra `http://localhost:8080`. (Abrir o `index.html` direto pelo arquivo não f
 |---|---|
 | Imagem de cada mapa | `mapas/M01-P01.webp` (o nome é o identificador do mapa). Enquanto não existir, aparece "Mapa em produção". |
 | Texto de cada mapa | Em `data/modulos.js`, adicione no mapa o campo `texto: ["tópico 1", "tópico 2", "tópico 3", "tópico 4", "tópico 5"]`. |
-| Questões dos simulados | `data/questoes.js` (o formato está explicado no topo do arquivo). Apague as questões com `demo: true` quando o banco real entrar. |
+| Questões dos simulados | `data/questoes.js` (o formato está explicado no topo do arquivo). O Simulado 1 já tem as 50 questões. Para liberar o Simulado 2, adicione 50 questões com `versao: 2` (12 do mód. 1, 6 dos mód. 2–3, 2 do mód. 4 e 30 dos mód. 5–21), e assim por diante até a versão 5. Textos-base de interpretação ficam em `TEXTOS`. |
 | PDFs | `pdf/modulo-01.pdf` … `pdf/modulo-21.pdf` e `pdf/revisa-guarda-campinas-97-mapas.pdf`. |
 | Atualizações do edital | `data/bonus.js` → `ATUALIZACOES` (a mais recente no topo). |
 | Raio-X da Vunesp | `data/bonus.js` → `RAIO_X`. |

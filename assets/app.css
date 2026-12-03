@@ -184,6 +184,19 @@ input:focus,select:focus{outline:none;border-color:var(--green)}
 .score{font-family:"Barlow Condensed";font-weight:800;font-size:28px;color:var(--deep2);text-align:right}
 .score small{font-size:15px;color:var(--muted)}
 
+.ver-grid{display:grid;gap:10px}
+@media(min-width:700px){.ver-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.ver-grid{grid-template-columns:repeat(3,1fr)}}
+.ver-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.ver-card h3{font-size:22px;color:var(--deep2)}
+.ver-card p{margin-top:4px}
+.ver-card.next{border:2px solid var(--green)}
+.ver-card.done{background:#f7fbf8}
+.ver-card.off{opacity:.6}
+.texto-base{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;margin-bottom:14px}
+.texto-base summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;color:var(--deep2)}
+.texto-corpo{padding:0 16px 14px;font-size:15.5px;line-height:1.65;white-space:pre-line;color:#2c3d33}
+
 /* prova */
 .exam-top{position:sticky;top:0;z-index:40;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
 .exam-top .t{font-weight:700;font-size:14px;line-height:1.2}
