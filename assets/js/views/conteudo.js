@@ -2,6 +2,8 @@ import { dados, alterar } from "../store.js";
 import { BLOCOS } from "../../../data/estrutura.js";
 import { MODULOS } from "../../../data/modulos.js";
 import { esc, pad, pct, modulo, mapa, estudado, progressoModulo, vizinhos, toast, rerender, ICON, TOTAL_MAPAS } from "../ui.js";
+import { CONTEUDO } from "../../../data/mapas-conteudo.js";
+import { folha } from "../mapa-folha.js";
 
 // ---------- lista de módulos ----------
 export function conteudo() {
@@ -70,6 +72,8 @@ export function mapaView(id) {
   if (st.ultimoMapa !== id) alterar(s => { s.ultimoMapa = id; s.mapas[id] = Object.assign({}, s.mapas[id], { visto: Date.now() }); });
 
   const img = `mapas/${id}.webp`;
+  const c = CONTEUDO[id];
+  if (c) return mapaDesenhado(x, m, c, feito, ant, prox, id);
   return {
     html: `
     <a class="crumb" href="#/modulo/${m.n}">${ICON.voltar} Módulo ${pad(m.n)} · ${esc(m.titulo)}</a>
@@ -135,6 +139,64 @@ export function mapaView(id) {
         alterar(s => { delete s.mapas[id].estudado; });
         rerender();
       });
+    }
+  };
+}
+
+// Mapa com conteúdo próprio: folha desenhada em HTML/SVG (vetorial), versão em texto e impressão A4.
+function mapaDesenhado(x, m, c, feito, ant, prox, id) {
+  const sem = s => String(s).replace(/\*\*/g, "");
+  return {
+    html: `
+    <a class="crumb" href="#/modulo/${m.n}">${ICON.voltar} Módulo ${pad(m.n)} · ${esc(m.titulo)}</a>
+    <div class="between" style="flex-wrap:wrap;margin-bottom:12px">
+      <div class="seg" role="tablist" style="margin:0">
+        <button class="${aba === "mapa" ? "on" : ""}" data-aba="mapa">Mapa mental</button>
+        <button class="${aba === "texto" ? "on" : ""}" data-aba="texto">Versão em texto</button>
+      </div>
+      <div class="row" style="gap:8px">${feito ? `<span class="pill dark">✓ Estudado</span>` : ""}<button class="btn ghost sm" data-imprimir>🖨️ Imprimir / PDF</button></div>
+    </div>
+
+    <div data-painel="mapa" ${aba === "mapa" ? "" : "hidden"}>${folha(x, m, c)}</div>
+
+    <div data-painel="texto" ${aba === "texto" ? "" : "hidden"} class="stack">
+      <div class="page-head" style="margin:0"><span class="eyebrow">${esc(x.id)} · ${esc(x.base)}</span><h1 style="margin-top:6px">${esc(x.titulo)}</h1><p>${esc(c.subtitulo || "")}</p></div>
+      ${c.cards.map((k, i) => `<div class="topic"><h4><span>${i + 1}</span>${esc(k.titulo)}</h4><p style="color:var(--ink)">${esc(sem(k.texto))}${k.exemplo ? `<br><br><b>Exemplo:</b> ${esc(sem(k.exemplo))}` : ""}</p></div>`).join("")}
+      <div class="topic"><h4><span>✓</span>Roteiro de revisão</h4><p style="color:var(--ink)">${c.roteiro.map((p, i) => `${i + 1}. ${esc(sem(p))}`).join("<br>")}</p></div>
+      <div class="quiz"><span class="pill gold">? Teste rápido</span><p class="q">${esc(x.teste)}</p>
+        <div class="a" data-resp hidden><b>${esc(sem(c.resposta.curta))}</b> ${esc(sem(c.resposta.explicacao))}</div>
+        <button class="btn dark block" data-mostrar>Mostrar resposta</button></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px;align-items:start">
+      <div class="stack">
+        ${feito
+          ? `<div class="notice green">✓ Você marcou este mapa como estudado. O teste rápido já está na sua revisão.</div>
+             <button class="btn ghost block" data-desmarcar>Desmarcar como estudado</button>`
+          : `<button class="btn block" data-estudado>Marcar como estudado</button>
+             <p class="muted small" style="text-align:center">Ao marcar, o teste rápido entra na sua revisão espaçada.</p>`}
+      </div>
+      <div class="pager" style="margin:0">
+        ${ant ? `<a href="#/mapa/${ant.id}"><small>‹ Anterior</small>${esc(ant.titulo)}</a>` : "<span></span>"}
+        ${prox ? `<a class="nx" href="#/mapa/${prox.id}"><small>Próximo ›</small>${esc(prox.titulo)}</a>` : "<span></span>"}
+      </div>
+    </div>`,
+    mount(root) {
+      root.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { aba = b.dataset.aba; rerender(); });
+      const resp = root.querySelector(".f-resp");
+      resp?.classList.add("oculta");
+      resp?.addEventListener("click", () => resp.classList.remove("oculta"));
+      root.querySelector("[data-imprimir]").onclick = () => {
+        if (aba !== "mapa") { aba = "mapa"; rerender(); }
+        setTimeout(() => window.print(), 50);
+      };
+      root.querySelector("[data-mostrar]")?.addEventListener("click", e => { root.querySelector("[data-resp]").hidden = false; e.currentTarget.remove(); });
+      root.querySelector("[data-estudado]")?.addEventListener("click", () => {
+        alterar(s => { s.mapas[id] = Object.assign({}, s.mapas[id], { estudado: Date.now() }); });
+        toast("Mapa estudado! O teste rápido foi para a revisão.");
+        if (prox && prox.mod === x.mod) location.hash = "#/mapa/" + prox.id; else rerender();
+      });
+      root.querySelector("[data-desmarcar]")?.addEventListener("click", () => { alterar(s => { delete s.mapas[id].estudado; }); rerender(); });
     }
   };
 }
