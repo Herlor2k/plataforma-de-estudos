@@ -1253,5 +1253,290 @@ export const CONTEUDO = {
     ramos: ["Disposições", "Anexo I", "Vias", "Termos"],
     roteiro: ["Identifique o termo técnico.", "Busque a definição no Anexo I.", "Aplique ao caso (via, parada, agente)."],
     resposta: { curta: "No Anexo I.", explicacao: "O **Anexo I** do CTB reúne os conceitos e definições usados em todo o Código." }
+  },
+
+  // ======================= MÓDULO 15 · CÓDIGO TRIBUTÁRIO NACIONAL =======================
+  "M15-P01": {
+    subtitulo: "CTN, arts. 77 a 79: quando o Município pode cobrar taxa",
+    icone: "documento",
+    cards: [
+      { titulo: "Fato gerador", texto: "**Exercício regular do poder de polícia** ou **utilização** de serviço público **específico e divisível**, prestado ou posto à disposição (art. 77).", exemplo: "Alvará de funcionamento → taxa de **polícia**." },
+      { titulo: "Poder de polícia", texto: "Atividade que, limitando ou disciplinando direito, interesse ou liberdade, regula a prática de ato ou a abstenção de fato em razão de **interesse público** (art. 78).", exemplo: "Fiscalização sanitária do restaurante → **poder de polícia**." },
+      { titulo: "Uso efetivo ou potencial", texto: "**Efetivo**: o contribuinte usa o serviço. **Potencial**: serviço de **utilização compulsória**, posto à disposição e em funcionamento (art. 79, I).", exemplo: "Coleta de lixo na rua → taxa **mesmo sem usar**." },
+      { titulo: "Específico e divisível", texto: "**Específico**: destacável em unidades autônomas. **Divisível**: pode ser usado separadamente por cada usuário (art. 79, II e III).", exemplo: "Iluminação pública → **não** é divisível, não cabe taxa." },
+      { titulo: "Limites da base de cálculo", texto: "A taxa **não pode** ter base de cálculo ou fato gerador idênticos aos de **imposto**, nem ser calculada pelo **capital** das empresas (art. 77, parágrafo único).", exemplo: "Taxa calculada sobre o valor venal do imóvel → **inválida**." }
+    ],
+    nucleo: "Taxas",
+    ramos: ["Fato gerador", "Poder de polícia", "Uso potencial", "Divisível"],
+    roteiro: ["Identifique a atividade estatal.", "Classifique: poder de polícia ou serviço público.", "Confira se é específico e divisível e se a base de cálculo é válida."],
+    resposta: { curta: "Sim.", explicacao: "Art. 79, I, b: quando o serviço é de **utilização compulsória** e está **posto à disposição**, em funcionamento." }
+  },
+
+  // ======================= MÓDULO 16 · SISTEMA ÚNICO DE SEGURANÇA PÚBLICA =======================
+  "M16-P01": {
+    subtitulo: "Lei 13.675/2018: o Susp e a Política Nacional de Segurança Pública",
+    icone: "escudo",
+    cards: [
+      { titulo: "Finalidade e âmbito", texto: "Institui o **Susp** e cria a **PNSPDS** para preservar a ordem pública e a incolumidade das pessoas e do patrimônio, por atuação **conjunta, coordenada, sistêmica e integrada** (art. 1º).", exemplo: "Guarda, PM e Polícia Civil atuando **juntas**." },
+      { titulo: "Princípios", texto: "Respeito aos **direitos humanos** e às garantias, valorização dos profissionais, **eficiência** na prevenção e na repressão, participação social e **uso comedido e proporcional da força** (art. 4º).", exemplo: "Abordagem com força proporcional → **princípio** da PNSPDS." },
+      { titulo: "Diretrizes", texto: "Planejamento estratégico, **atuação integrada**, intercâmbio de informações, prevenção da violência, formação dos profissionais e uso de tecnologia (art. 5º).", exemplo: "Base de dados compartilhada entre os órgãos." },
+      { titulo: "Objetivos", texto: "Fomentar a **integração** das ações, estimular a **prevenção** e o enfrentamento da violência e aprimorar a gestão das políticas de segurança (art. 6º).", exemplo: "Programa municipal de prevenção → alinhado à PNSPDS." },
+      { titulo: "Competências", texto: "A **União** estabelece a PNSPDS; **Estados, DF e Municípios** estabelecem suas políticas, observadas as diretrizes nacionais (art. 3º).", exemplo: "Campinas faz sua política seguindo a **nacional**." }
+    ],
+    nucleo: "PNSPDS",
+    ramos: ["Finalidade", "Princípios", "Diretrizes", "Objetivos"],
+    roteiro: ["Identifique se a questão trata do Susp ou da PNSPDS.", "Delimite: princípio, diretriz, objetivo ou competência.", "Confira o papel de cada ente."],
+    resposta: { curta: "PNSPDS.", explicacao: "Política Nacional de Segurança Pública e Defesa Social, criada pela Lei 13.675/2018 junto com o Susp." }
+  },
+  "M16-P02": {
+    subtitulo: "Lei 13.675/2018: quem integra o Susp e como os órgãos atuam juntos",
+    icone: "escudo",
+    cards: [
+      { titulo: "Integrantes estratégicos", texto: "**União, Estados, DF e Municípios**, por meio de seus **Poderes Executivos**, e os **conselhos** de segurança pública e defesa social (art. 9º, § 1º).", exemplo: "Prefeitura de Campinas → integrante **estratégico**." },
+      { titulo: "Integrantes operacionais", texto: "Polícias federal, rodoviária, civis e militares, **bombeiros**, **guardas municipais**, órgãos penitenciários, institutos de perícia e agentes de trânsito, entre outros (art. 9º, § 2º).", exemplo: "Guarda Municipal → integrante **operacional**." },
+      { titulo: "Competências e integração", texto: "Os integrantes atuam **nos limites de suas competências**, de forma **cooperativa, sistêmica e harmônica**, sem hierarquia entre eles (art. 9º).", exemplo: "A guarda **não** se subordina à PM." },
+      { titulo: "Operações integradas", texto: "Operações planejadas e executadas em conjunto, **compartilhamento de dados** e aceitação mútua de registros de ocorrência (art. 10).", exemplo: "Ocorrência registrada pela guarda aceita pela Polícia Civil." },
+      { titulo: "Conselhos e participação", texto: "Os **conselhos** de segurança pública e defesa social, com participação da **sociedade civil**, têm caráter consultivo, sugestivo e de acompanhamento social.", exemplo: "Conselho municipal de segurança → participação **social**." }
+    ],
+    nucleo: "Composição do Susp",
+    ramos: ["Estratégicos", "Operacionais", "Integração", "Operações"],
+    roteiro: ["Identifique o órgão citado.", "Classifique: integrante estratégico ou operacional.", "Confira a forma de atuação (sem hierarquia)."],
+    resposta: { curta: "Sim.", explicacao: "O art. 9º, § 2º, inclui as **guardas municipais** entre os integrantes **operacionais** do Susp." }
+  },
+  "M16-P03": {
+    subtitulo: "Lei 13.675/2018: planos, metas, informação e valorização profissional",
+    icone: "escudo",
+    cards: [
+      { titulo: "Planos", texto: "A União institui o **Plano Nacional de Segurança Pública e Defesa Social**, com metas e ações; Estados, DF e Municípios elaboram **planos próprios**, alinhados ao nacional.", exemplo: "Plano municipal de segurança → alinhado ao **nacional**." },
+      { titulo: "Acompanhamento e avaliação", texto: "As metas são acompanhadas por **indicadores** e avaliadas periodicamente, com divulgação dos resultados.", exemplo: "Redução de homicídios medida por **indicador**." },
+      { titulo: "Informação e transparência", texto: "O **Sinesp** reúne dados de segurança pública dos entes, alimentados de forma padronizada e com transparência.", exemplo: "Dados de ocorrências enviados ao **Sinesp**." },
+      { titulo: "Educação e valorização", texto: "Formação continuada com **matriz curricular nacional** e atenção à **saúde e à qualidade de vida** dos profissionais de segurança.", exemplo: "Curso de formação da guarda segue a **matriz nacional**." },
+      { titulo: "Programas e sistemas", texto: "Programas nacionais e sistemas integrados apoiam a prevenção e o enfrentamento da criminalidade; os dados retroalimentam o planejamento.", exemplo: "Resultado ruim → **ajuste** no plano." }
+    ],
+    nucleo: "Planejamento",
+    ramos: ["Planos", "Avaliação", "Sinesp", "Valorização"],
+    roteiro: ["Identifique o instrumento: plano, indicador, sistema ou programa.", "Delimite qual ente o elabora ou alimenta.", "Confira a ligação com a avaliação de resultados."],
+    resposta: { curta: "Sim.", explicacao: "A lei disciplina os **planos** de segurança pública e o **acompanhamento** de metas e indicadores." }
+  },
+
+  // ======================= MÓDULO 17 · CRIMES AMBIENTAIS =======================
+  "M17-P01": {
+    subtitulo: "Lei 9.605/1998, arts. 29 a 37: crimes contra a fauna",
+    icone: "escudo",
+    cards: [
+      { titulo: "Fauna silvestre", texto: "Matar, perseguir, caçar, **apanhar** ou utilizar fauna silvestre sem permissão; também quem **vende**, guarda ou mantém em cativeiro sem autorização (art. 29).", exemplo: "Vender passarinho silvestre na feira → **art. 29**." },
+      { titulo: "Autorização e hipóteses", texto: "Com **licença** do órgão competente, não há crime. Na guarda doméstica de espécie **não ameaçada**, o juiz pode deixar de aplicar a pena (art. 29, § 2º).", exemplo: "Papagaio criado há anos, espécie não ameaçada → possível **perdão**." },
+      { titulo: "Pesca", texto: "Pescar no **período proibido** (defeso) ou em local interditado (art. 34); pescar com **explosivos** ou substâncias tóxicas (art. 35).", exemplo: "Pesca com bomba no rio → **art. 35**." },
+      { titulo: "Maus-tratos", texto: "Abuso, maus-tratos, ferir ou mutilar animais silvestres, domésticos ou domesticados (art. 32). Contra **cão ou gato**: reclusão de 2 a 5 anos (§ 1º-A).", exemplo: "Espancar o cachorro → pena **maior** (§ 1º-A)." },
+      { titulo: "Exceções", texto: "**Não é crime** o abate em **estado de necessidade** para saciar a fome, para proteger lavoura ou rebanho (com autorização) ou de animal **nocivo** (art. 37).", exemplo: "Matar animal para comer em situação de fome → **não** é crime." }
+    ],
+    nucleo: "Fauna",
+    ramos: ["Silvestre", "Autorização", "Pesca", "Maus-tratos"],
+    roteiro: ["Identifique o animal e a conduta.", "Verifique se havia licença ou exceção do art. 37.", "Confira a pena especial (cão ou gato)."],
+    resposta: { curta: "O art. 32.", explicacao: "Abuso, maus-tratos, ferir ou mutilar animais; contra **cão ou gato**, a pena é maior (§ 1º-A)." }
+  },
+  "M17-P02": {
+    subtitulo: "Lei 9.605/1998, arts. 38 a 53: crimes contra a flora",
+    icone: "escudo",
+    cards: [
+      { titulo: "Florestas protegidas", texto: "Destruir ou danificar floresta de **preservação permanente**, mesmo em formação (art. 38), ou vegetação da **Mata Atlântica** (art. 38-A).", exemplo: "Desmatar a mata ciliar do rio → **APP** (art. 38)." },
+      { titulo: "Madeira e produtos", texto: "Cortar árvores em APP sem permissão (art. 39); receber ou vender madeira e produtos florestais sem a **licença** do vendedor (art. 46).", exemplo: "Comprar madeira sem documento de origem → **art. 46**." },
+      { titulo: "Incêndio e balões", texto: "Provocar **incêndio** em mata ou floresta, inclusive na forma **culposa** (art. 41); fabricar, vender ou soltar **balões** que possam causar incêndio (art. 42).", exemplo: "Soltar balão em festa junina → **art. 42**." },
+      { titulo: "Plantas de logradouros", texto: "Destruir, danificar ou maltratar **plantas de ornamentação** de logradouros públicos ou de propriedade alheia, inclusive culposamente (art. 49).", exemplo: "Arrancar as mudas da praça → **art. 49**." },
+      { titulo: "Aumento de pena", texto: "A pena aumenta se o crime atinge **espécie ameaçada**, causa erosão ou redução de águas, ocorre em época de seca ou à noite, entre outras hipóteses (art. 53).", exemplo: "Corte de árvore ameaçada de extinção → pena **aumentada**." }
+    ],
+    nucleo: "Flora",
+    ramos: ["APP", "Madeira", "Incêndio", "Logradouros"],
+    roteiro: ["Identifique a vegetação atingida.", "Localize a conduta (38 a 53) e a forma culposa.", "Confira as causas de aumento (art. 53)."],
+    resposta: { curta: "A proteção penal da flora.", explicacao: "Os arts. 38 a 53 punem danos a florestas e vegetação, com **causas de aumento** no art. 53." }
+  },
+  "M17-P03": {
+    subtitulo: "Lei 9.605/1998, arts. 54 a 61: poluição e outros crimes ambientais",
+    icone: "escudo",
+    cards: [
+      { titulo: "Poluição", texto: "Causar poluição que resulte ou possa resultar em **danos à saúde humana**, mortandade de animais ou destruição significativa da flora; há forma culposa (art. 54).", exemplo: "Despejar esgoto industrial no rio → **art. 54**." },
+      { titulo: "Exploração mineral", texto: "Extrair recursos minerais **sem autorização** ou em desacordo com ela (art. 55).", exemplo: "Retirar areia do rio sem licença → **art. 55**." },
+      { titulo: "Substâncias perigosas", texto: "Produzir, transportar, armazenar ou usar **substância tóxica** ou perigosa em desacordo com as exigências legais (art. 56).", exemplo: "Guardar agrotóxico sem as normas de segurança → **art. 56**." },
+      { titulo: "Atividades poluidoras", texto: "Construir ou fazer funcionar estabelecimento **potencialmente poluidor** sem **licença** ambiental ou contrariando as normas (art. 60).", exemplo: "Oficina de pintura sem licença ambiental → **art. 60**." },
+      { titulo: "Pragas e dispositivos", texto: "Disseminar **doença ou praga** que possa causar dano à agricultura, à pecuária, à fauna ou à flora (art. 61). Há artigos vetados nesta seção.", exemplo: "Introduzir praga em plantação → **art. 61**." }
+    ],
+    nucleo: "Poluição",
+    ramos: ["Poluição", "Mineração", "Tóxicos", "Licença"],
+    roteiro: ["Identifique o dano ou risco ambiental.", "Localize o artigo (54 a 61).", "Verifique a falta de licença e a forma culposa."],
+    resposta: { curta: "O art. 54.", explicacao: "Ele abre a seção dos crimes de **poluição** e outros crimes ambientais." }
+  },
+  "M17-P04": {
+    subtitulo: "Lei 9.605/1998, arts. 62 a 69-A: patrimônio cultural, urbano e administração ambiental",
+    icone: "escudo",
+    cards: [
+      { titulo: "Bens protegidos", texto: "Destruir ou deteriorar bem **especialmente protegido** por lei, ato administrativo ou decisão judicial, arquivo, museu ou biblioteca (art. 62).", exemplo: "Danificar prédio tombado → **art. 62**." },
+      { titulo: "Alteração e construção", texto: "Alterar o aspecto de local protegido por valor **paisagístico, histórico ou cultural** sem autorização (art. 63); **construir** em solo não edificável (art. 64).", exemplo: "Erguer construção em área não edificável → **art. 64**." },
+      { titulo: "Pichação e grafite", texto: "**Pichar** edificação ou monumento urbano é crime, com pena maior em bem tombado. **Grafite** para valorizar o patrimônio, com consentimento ou autorização, **não** é (art. 65).", exemplo: "Pichar o muro da escola → **crime** (art. 65)." },
+      { titulo: "Deveres funcionais", texto: "Funcionário que faz **afirmação falsa** em licenciamento (66) ou concede **licença** irregular (67); deixar de cumprir dever ambiental (68); **obstar a fiscalização** (69).", exemplo: "Impedir a entrada do fiscal ambiental → **art. 69**." },
+      { titulo: "Laudo falso ou enganoso", texto: "Elaborar ou apresentar estudo, laudo ou relatório ambiental **falso ou enganoso**, inclusive por omissão (art. 69-A).", exemplo: "Laudo que esconde a contaminação do solo → **art. 69-A**." }
+    ],
+    nucleo: "Patrimônio urbano",
+    ramos: ["Bens protegidos", "Construção", "Pichação", "Deveres"],
+    roteiro: ["Identifique o bem ou o dever violado.", "Localize o artigo (62 a 69-A).", "Confira a exceção do grafite autorizado."],
+    resposta: { curta: "O art. 69-A.", explicacao: "Estudo, laudo ou relatório ambiental **falso ou enganoso**, inclusive por omissão." }
+  },
+
+  // ======================= MÓDULO 18 · USO DA FORÇA =======================
+  "M18-P01": {
+    subtitulo: "Lei 13.060/2014: instrumentos de menor potencial ofensivo",
+    icone: "escudo",
+    cards: [
+      { titulo: "Finalidade e destinatários", texto: "Disciplina o uso dos **instrumentos de menor potencial ofensivo** pelos agentes de segurança pública em todo o território nacional (art. 1º).", exemplo: "Tonfa, espargidor e arma de choque → **menor potencial**." },
+      { titulo: "Princípios", texto: "**Legalidade, necessidade, razoabilidade e proporcionalidade**; prioridade aos instrumentos de menor potencial ofensivo, sem pôr em risco o agente (art. 2º).", exemplo: "Contenção com instrumento não letal → **prioridade**." },
+      { titulo: "Restrições", texto: "**Não** é legítimo atirar em quem **foge desarmado** ou sem risco imediato, nem em **veículo** que fura bloqueio, salvo risco de morte ou lesão (art. 2º).", exemplo: "Atirar em quem foge desarmado → **ilegítimo**." },
+      { titulo: "Formação e conceito", texto: "Os cursos de formação incluem esses **instrumentos e técnicas** (art. 3º). São projetados para conter, debilitar ou incapacitar **temporariamente** (art. 4º).", exemplo: "Treino com arma de choque → conteúdo **obrigatório**." },
+      { titulo: "Assistência e comunicação", texto: "Havendo **ferimento**: **socorro médico** imediato e aviso à **família** ou pessoa indicada (art. 6º). O poder público fornece os instrumentos (art. 5º).", exemplo: "Suspeito ferido na contenção → socorro e aviso à **família**." }
+    ],
+    nucleo: "Menor potencial",
+    ramos: ["Finalidade", "Princípios", "Restrições", "Formação"],
+    roteiro: ["Identifique o instrumento e a situação.", "Aplique os princípios e as restrições do art. 2º.", "Confira o dever de socorro e comunicação (art. 6º)."],
+    resposta: { curta: "Socorro médico imediato e comunicação à família.", explicacao: "Art. 6º: assistência e socorro aos feridos e comunicação à **família ou à pessoa indicada** por eles." }
+  },
+  "M18-P02": {
+    subtitulo: "Decreto 12.341/2024: como o uso da força é regulado e controlado",
+    icone: "balanca",
+    cards: [
+      { titulo: "Princípios e vedações", texto: "**Legalidade, precaução, necessidade, proporcionalidade, razoabilidade, responsabilização e não discriminação** (art. 2º); arma de fogo é **último recurso**.", exemplo: "Precaução → planejar para **evitar** o uso da força." },
+      { titulo: "Comunicação e desescalada", texto: "Priorizar **comunicação**, **negociação** e técnicas que evitem a escalada da violência; força compatível com a ameaça (art. 3º).", exemplo: "Conversa antes de qualquer contenção → **prioridade**." },
+      { titulo: "Habilitação e capacitação", texto: "Só **habilitados** usam os instrumentos; capacitação **anual** obrigatória, em serviço; ao menos **2 instrumentos** de menor potencial por profissional.", exemplo: "Treinamento sobre uso da força → **todo ano**." },
+      { titulo: "Relatório e transparência", texto: "Ferimento ou morte → **relatório circunstanciado** (art. 3º, § 5º). Dados públicos, canais de denúncia, corregedorias e ouvidorias (art. 7º).", exemplo: "Disparo com ferido → **relatório circunstanciado**." },
+      { titulo: "Governança", texto: "**Comitê Nacional** de monitoramento, com a sociedade civil. Repasse do **Fundo Nacional de Segurança Pública** exige cumprir as regras (art. 9º).", exemplo: "Município que ignora as regras → pode perder **recursos**." }
+    ],
+    nucleo: "Uso da força",
+    ramos: ["Princípios", "Desescalada", "Capacitação", "Relatório"],
+    roteiro: ["Identifique a situação de uso da força.", "Aplique princípios, último recurso e habilitação.", "Confira os deveres posteriores: relatório e registro."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 3º, § 5º**, exige relatório circunstanciado sempre que o uso da força resultar em **ferimento ou morte**." }
+  },
+
+  // ======================= MÓDULO 19 · ABUSO DE AUTORIDADE =======================
+  "M19-P01": {
+    subtitulo: "Lei 13.869/2019: quem pode cometer, quando é crime e como se processa",
+    icone: "balanca",
+    cards: [
+      { titulo: "Sujeito ativo", texto: "**Qualquer agente público**, servidor ou não, de qualquer dos Poderes, inclusive quem exerce a função de forma transitória ou sem remuneração (art. 2º).", exemplo: "Guarda municipal → **pode** cometer abuso de autoridade." },
+      { titulo: "Exercício ou pretexto", texto: "A conduta deve ocorrer **no exercício** das funções ou **a pretexto** de exercê-las (art. 1º).", exemplo: "Usar a farda de folga para intimidar → **a pretexto** da função." },
+      { titulo: "Finalidade específica", texto: "É preciso agir para **prejudicar** outrem, **beneficiar** a si ou a terceiro, ou por **mero capricho ou satisfação pessoal** (art. 1º, § 1º). Não há forma culposa.", exemplo: "Erro sem intenção → **não** é abuso." },
+      { titulo: "Divergência", texto: "A divergência na **interpretação de lei** ou na **avaliação de fatos e provas** não configura, por si só, abuso de autoridade (art. 1º, § 2º).", exemplo: "Interpretação razoável, depois rejeitada pelo juiz → **não** é crime." },
+      { titulo: "Ação penal e efeitos", texto: "Ação **pública incondicionada**, admitida a privada subsidiária (art. 3º). **Inabilitação** e **perda do cargo** só na **reincidência**, com declaração motivada (art. 4º).", exemplo: "Primeira condenação → perda do cargo **não** é automática." }
+    ],
+    nucleo: "Abuso de autoridade",
+    ramos: ["Agente", "Função", "Finalidade", "Divergência"],
+    roteiro: ["Identifique se o autor é agente público.", "Verifique a finalidade específica.", "Afaste a mera divergência e confira os efeitos."],
+    resposta: { curta: "Não.", explicacao: "Art. 1º, § 2º: a divergência na interpretação de lei ou na avaliação de fatos e provas **não configura** abuso." }
+  },
+  "M19-P02": {
+    subtitulo: "Lei 13.869/2019: condutas típicas, sanções e independência das instâncias",
+    icone: "balanca",
+    cards: [
+      { titulo: "Liberdade pessoal", texto: "Decretar prisão fora das hipóteses legais (art. 9º); deixar de comunicar prisão ao juiz (12); **constranger o preso** a se exibir à curiosidade pública ou a produzir prova contra si (13).", exemplo: "Expor o preso para fotos da imprensa → **art. 13**." },
+      { titulo: "Domicílio e prova", texto: "Invadir **domicílio** sem ordem judicial ou fora das hipóteses legais (art. 22); obter prova por **meio ilícito** (25); divulgar gravação sem relação com a prova (28).", exemplo: "Entrar em casa sem flagrante nem mandado → **art. 22**." },
+      { titulo: "Investigação e prerrogativas", texto: "Continuar interrogando quem decidiu ficar **calado** (art. 15); identificar-se **falsamente** ao preso (16); negar ao advogado **acesso aos autos** (32).", exemplo: "Insistir em perguntas após o “quero ficar calado” → **art. 15**." },
+      { titulo: "Instâncias independentes", texto: "As penas da lei aplicam-se **independentemente** das sanções civis e administrativas (art. 6º); penas restritivas de direitos podem substituir a prisão (art. 5º).", exemplo: "Condenado criminalmente → ainda responde **administrativamente**." },
+      { titulo: "Procedimento", texto: "Aplicam-se o **CPP** e, no que couber, a **Lei 9.099/1995** (art. 39). A lei também alterou outras normas, como a de prisão temporária.", exemplo: "Crime de menor potencial → pode seguir o rito da **Lei 9.099**." }
+    ],
+    nucleo: "Condutas e sanções",
+    ramos: ["Liberdade", "Domicílio", "Investigação", "Instâncias"],
+    roteiro: ["Identifique a conduta e o bem atingido.", "Localize o artigo correspondente.", "Confira a independência das instâncias e o procedimento."],
+    resposta: { curta: "Não.", explicacao: "Art. 6º: as penas da lei são aplicadas **independentemente** das sanções civis e administrativas." }
+  },
+
+  // ======================= MÓDULO 20 · CÓDIGO DE PROCESSO PENAL =======================
+  "M20-P01": {
+    subtitulo: "CPP, arts. 4º a 10: polícia judiciária, início do inquérito e prazos",
+    icone: "documento",
+    cards: [
+      { titulo: "Polícia judiciária", texto: "Exercida pelas **autoridades policiais** em suas circunscrições, com a finalidade de apurar a **infração penal e sua autoria** (art. 4º).", exemplo: "Delegado instaura inquérito → **polícia judiciária**." },
+      { titulo: "Instauração", texto: "Ação pública: **de ofício**, por **requisição** do juiz ou do MP, ou a **requerimento** do ofendido. Ação privada: só a requerimento de quem pode propô-la (art. 5º).", exemplo: "Crime de ação pública → delegado age **de ofício**." },
+      { titulo: "Providências", texto: "Ir ao local e **preservá-lo** até a chegada dos peritos; apreender objetos; ouvir o ofendido e o indiciado; determinar exame de corpo de delito (art. 6º).", exemplo: "Guarda isola a cena do crime → preserva a **prova**." },
+      { titulo: "Indiciamento e reprodução", texto: "**Identificação** do indiciado e **reprodução simulada** dos fatos, desde que não contrarie a moralidade ou a ordem pública (art. 7º).", exemplo: "Reconstituição do crime → **reprodução simulada**." },
+      { titulo: "Prazos e relatório", texto: "**10 dias** se o indiciado estiver **preso**; **30 dias** se estiver **solto**. Ao final, a autoridade faz o **relatório** e envia ao juiz (art. 10).", exemplo: "Indiciado preso em flagrante → inquérito em **10 dias**." }
+    ],
+    nucleo: "Inquérito",
+    ramos: ["Finalidade", "Instauração", "Providências", "Reprodução"],
+    roteiro: ["Identifique o tipo de ação penal.", "Delimite a forma de instauração e as providências.", "Confira o prazo (preso ou solto)."],
+    resposta: { curta: "Apurar a infração penal e sua autoria.", explicacao: "Art. 4º do CPP: é a finalidade da **polícia judiciária** e do inquérito." }
+  },
+  "M20-P02": {
+    subtitulo: "CPP, arts. 11 a 23: tramitação, arquivamento e sigilo do inquérito",
+    icone: "documento",
+    cards: [
+      { titulo: "Remessa", texto: "Os **instrumentos do crime** e os objetos de prova **acompanham** os autos (art. 11); o inquérito acompanha a denúncia quando lhe serve de base (art. 12).", exemplo: "Faca apreendida vai **junto** com o inquérito." },
+      { titulo: "Diligências", texto: "A autoridade cumpre **requisições** do juiz ou do MP (13); o ofendido pode **requerer** diligências (14); o MP só devolve o inquérito para diligências **imprescindíveis** (16).", exemplo: "Vítima pede a oitiva de testemunha → **requerimento**." },
+      { titulo: "Arquivamento", texto: "A autoridade policial **não pode** mandar arquivar (art. 17). Arquivado o inquérito, novas pesquisas só com **notícia de novas provas** (art. 18).", exemplo: "Delegado quer arquivar → **não pode**." },
+      { titulo: "Sigilo e acesso", texto: "A autoridade assegura o **sigilo** necessário à apuração (art. 20); o advogado tem acesso aos elementos **já documentados** (Súmula Vinculante 14).", exemplo: "Advogado pede para ver os autos → acesso ao que **já foi documentado**." },
+      { titulo: "Art. 14-A", texto: "Servidor de segurança pública investigado por **uso da força letal** no exercício da função deve ser **citado** e pode constituir **defensor** em até 48 horas.", exemplo: "Guarda investigado por disparo em serviço → **art. 14-A**." }
+    ],
+    nucleo: "Tramitação",
+    ramos: ["Remessa", "Diligências", "Arquivamento", "Sigilo"],
+    roteiro: ["Identifique a fase do inquérito.", "Delimite quem pode requerer, requisitar ou arquivar.", "Confira as garantias (sigilo, art. 14-A)."],
+    resposta: { curta: "Não.", explicacao: "Art. 17: a autoridade policial **não pode mandar arquivar** autos de inquérito." }
+  },
+  "M20-P03": {
+    subtitulo: "CPP, arts. 301 a 310: prisão em flagrante e audiência de custódia",
+    icone: "balanca",
+    cards: [
+      { titulo: "Quem prende e quando", texto: "Qualquer do povo **pode** e as autoridades e seus agentes **devem** prender em flagrante (301). Flagrante: está cometendo, acaba de cometer, é perseguido logo após ou encontrado logo depois com objetos (302).", exemplo: "Guarda vê o furto acontecer → **deve** prender." },
+      { titulo: "Auto de prisão", texto: "O preso é apresentado à **autoridade**, que ouve o condutor, as testemunhas e o preso e lavra o **auto de prisão em flagrante** (art. 304).", exemplo: "Guarda conduz o preso → é ouvido como **condutor**." },
+      { titulo: "Comunicações e prazos", texto: "Comunicação **imediata** ao juiz, ao MP e à família; auto ao juiz em **24 h** (cópia à Defensoria se não houver advogado); **nota de culpa** em 24 h (art. 306).", exemplo: "Prendeu às 10h → auto ao juiz até as **10h do dia seguinte**." },
+      { titulo: "Audiência de custódia", texto: "Em até **24 h**, o juiz **relaxa** a prisão ilegal, **converte** em preventiva (se presentes os requisitos) ou concede **liberdade provisória** (art. 310).", exemplo: "Flagrante ilegal → **relaxamento**." },
+      { titulo: "Situações especiais", texto: "Crime permanente: há flagrante **enquanto durar** a permanência (art. 303). Audiência de custódia não realizada em 24 h sem motivo idôneo → prisão **ilegal** (art. 310, § 4º).", exemplo: "Vítima ainda em cativeiro → **flagrante** a qualquer momento." }
+    ],
+    nucleo: "Flagrante",
+    ramos: ["Quem prende", "Auto", "Comunicação", "Custódia"],
+    roteiro: ["Verifique a hipótese de flagrante (art. 302).", "Siga as formalidades e prazos (24 h).", "Confira a decisão do juiz na custódia."],
+    resposta: { curta: "Não.", explicacao: "Art. 310, I: a prisão em flagrante ilegal deve ser **relaxada**; a preventiva exige requisitos próprios." }
+  },
+
+  // ======================= MÓDULO 21 · CONTROLE DE ARMAS =======================
+  // Fonte: Decreto 11.615/2023, texto do Planalto (com alterações do Decreto 12.345/2024).
+  "M21-P01": {
+    subtitulo: "Decreto 11.615/2023: objeto, categorias de armas e sistemas de controle",
+    icone: "escudo",
+    cards: [
+      { titulo: "Objeto", texto: "Regulamenta a **Lei 10.826/2003** (Estatuto do Desarmamento): aquisição, registro, posse, porte, cadastro, comercialização, atividades de CACs e o **Sinarm** (art. 1º).", exemplo: "Regras para comprar e registrar arma → **Decreto 11.615**." },
+      { titulo: "Categorias", texto: "Armas de uso **permitido**, **restrito** e **proibido**. Restritas incluem as **automáticas** e as de maior energia; proibidas incluem **réplicas** que possam ser confundidas com armas (arts. 11 a 14).", exemplo: "Fuzil automático → uso **restrito**." },
+      { titulo: "Sinarm e Sigma", texto: "**Sinarm** (Polícia Federal): armas civis, portes, apreensões, furtos e roubos. **Sigma** (Exército): armas das Forças Armadas, PMs e bombeiros (art. 3º).", exemplo: "Pistola de cidadão comum → cadastro no **Sinarm**." },
+      { titulo: "Competências", texto: "**PF**: registro, porte de defesa pessoal, transferências, instrutores e psicólogos. **Exército**: classificação dos produtos controlados, comércio e registro de CACs.", exemplo: "Loja de armas → autorizada pelo **Exército**." },
+      { titulo: "Cadastro e controle", texto: "Furto, roubo, extravio e apreensão são comunicados **imediatamente** à PF; alterações cadastrais em **15 dias**; canal eletrônico para denunciar porte ostensivo ou uso de arma embriagado.", exemplo: "Arma furtada → comunicar à **PF** na hora." }
+    ],
+    nucleo: "Controle de armas",
+    ramos: ["Objeto", "Categorias", "Sinarm e Sigma", "Competências"],
+    roteiro: ["Identifique a arma ou o ato.", "Classifique a categoria e o sistema (Sinarm ou Sigma).", "Confira o órgão competente (PF ou Exército)."],
+    resposta: { curta: "A Lei Federal 10.826/2003.", explicacao: "O Decreto 11.615/2023 regulamenta o **Estatuto do Desarmamento**." }
+  },
+  "M21-P02": {
+    subtitulo: "Decreto 11.615/2023: aquisição, posse, porte e fiscalização",
+    icone: "escudo",
+    cards: [
+      { titulo: "Aquisição e registro", texto: "Defesa pessoal: **25 anos** ou mais, **efetiva necessidade** comprovada, sem inquérito ou processo, aptidão técnica e psicológica; até **2 armas** (art. 15).", exemplo: "Pessoa de 23 anos → **não** pode comprar para defesa pessoal." },
+      { titulo: "Posse × porte × trânsito", texto: "**Posse** (CRAF): manter em casa ou no trabalho. **Porte**: circular com a arma, de forma velada. **Guia de tráfego**: transportar desmuniciada, sem autorizar o porte.", exemplo: "Levar a arma na cintura → exige **porte**." },
+      { titulo: "Autoridades", texto: "A **PF** expede o CRAF e o porte de defesa pessoal, em caráter **excepcional**. Guardas municipais têm **porte funcional** concedido pela PF, válido por **10 anos**, nos limites do Estado (art. 57).", exemplo: "Porte do guarda → concedido pela **PF**." },
+      { titulo: "Fiscalização e efeitos", texto: "CRAF de defesa pessoal: **5 anos**. Porte ostensivo, arma em escola, estádio ou banco, ou embriaguez → **cassação** e apreensão (art. 51).", exemplo: "Cidadão armado no estádio → porte **cassado**." },
+      { titulo: "Deveres e responsabilidade", texto: "Comunicar mudança de domicílio, extravio, furto ou roubo; **violência doméstica** leva à apreensão imediata; perda de idoneidade leva à **cassação** (art. 28).", exemplo: "Denunciado por violência doméstica → arma **apreendida**." }
+    ],
+    nucleo: "Posse e porte",
+    ramos: ["Aquisição", "Posse × porte", "Autoridades", "Fiscalização"],
+    roteiro: ["Identifique o ato: aquisição, posse, porte ou transporte.", "Confira requisitos, prazos e autoridade.", "Verifique as hipóteses de cassação e apreensão."],
+    resposta: { curta: "Não.", explicacao: "O **registro (CRAF)** autoriza manter a arma em casa ou no trabalho; o **porte** autoriza circular com ela." }
+  },
+  "M21-P03": {
+    subtitulo: "Decreto 11.615/2023: guardas municipais, comércio, CACs e vigência",
+    icone: "escudo",
+    cards: [
+      { titulo: "Guarda municipal", texto: "Porte **funcional** concedido pela PF, por **10 anos**; formação em órgão policial, municipal ou conveniado; treino mínimo de **60 a 100 horas**, conforme a arma, e qualificação anual de **80 horas** (arts. 57 a 59).", exemplo: "Pistola semiautomática → **100 horas** de treino." },
+      { titulo: "Corregedoria e ouvidoria", texto: "A PF só concede porte a guardas de municípios com **corregedoria** própria e independente e **ouvidoria** permanente (art. 60), em linha com o Estatuto das Guardas.", exemplo: "Município sem ouvidoria → guarda **sem porte**." },
+      { titulo: "Comercialização", texto: "Venda só por estabelecimento autorizado pelo **Exército**; venda informada em **48 h**; o comprador comunica em **7 dias úteis**; proibida arma sem número ou adulterada (art. 17).", exemplo: "Loja vende arma sem informar em 48 h → **irregular**." },
+      { titulo: "CACs e clubes", texto: "Colecionador, atirador e caçador: idade mínima de **25 anos** para colecionar; limites por nível de atirador; clubes a mais de **1 km** de escolas; transporte proibido no **dia da eleição**.", exemplo: "Clube de tiro ao lado da escola → **irregular**." },
+      { titulo: "Alterações vigentes", texto: "O Decreto 12.345/2024 alterou regras de CACs e clubes. Para a prova, vale a redação **em vigor até 11/11/2026**, data do edital.", exemplo: "Alteração posterior ao edital → **fora** da prova." }
+    ],
+    nucleo: "Hipóteses especiais",
+    ramos: ["Guarda municipal", "Corregedoria", "Comércio", "CACs"],
+    roteiro: ["Identifique a categoria: guarda, comércio ou CAC.", "Confira os requisitos e prazos do decreto.", "Verifique se a regra estava em vigor na data do edital."],
+    resposta: { curta: "Conferindo se estava em vigor até 11/11/2026.", explicacao: "O edital (item 12.1.2) cobra a legislação **vigente na data de sua publicação**." }
   }
 };
