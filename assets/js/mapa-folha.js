@@ -73,7 +73,7 @@ export function folha(mapa, modulo, c) {
   const radial = `
     <section class="f-radial" aria-label="Mapa: ${esc(c.nucleo)}">
       <svg class="f-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M50 50L22 15M50 50L78 15M50 50L22 85M50 50L78 85"/>
+        <path class="l1" d="M50 50L22 15"/><path class="l2" d="M50 50L78 15"/><path class="l3" d="M50 50L22 85"/><path class="l4" d="M50 50L78 85"/>
       </svg>
       <div class="f-core"><span class="f-core-ico">${ICONES[c.icone] || ICONES.livro}</span><b>${esc(c.nucleo)}</b></div>
       ${c.ramos.map((r, i) => `<div class="f-node f-n${i + 1}">${esc(r)}</div>`).join("")}
