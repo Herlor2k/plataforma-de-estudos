@@ -622,5 +622,189 @@ export const CONTEUDO = {
     ramos: ["Efetivo", "Requisitos", "Capacitação", "Controle"],
     roteiro: ["Identifique o dispositivo (arts. 6º a 19).", "Delimite a regra: criação, requisito, controle ou vedação.", "Confira números e condições (0,2%, 18 anos, mais de 50 servidores)."],
     resposta: { curta: "A ouvidoria.", explicacao: "É o **controle externo**, independente da direção da guarda (art. 13, II); a corregedoria faz o controle **interno**." }
+  },
+
+  // ======================= MÓDULO 07 · ESTATUTO DA CRIANÇA E DO ADOLESCENTE =======================
+  "M07-P01": {
+    subtitulo: "Lei 8.069/1990, arts. 1º a 6º: a base do ECA",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Proteção integral", texto: "O ECA dispõe sobre a **proteção integral** à criança e ao adolescente: são **sujeitos de direitos**, e não objetos de tutela (art. 1º).", exemplo: "Os direitos valem independentemente da situação da família." },
+      { titulo: "Definições etárias", texto: "**Criança**: até 12 anos incompletos. **Adolescente**: de 12 a 18 anos. Excepcionalmente, o ECA se aplica entre 18 e 21 anos (art. 2º).", exemplo: "12 anos completos → **adolescente**." },
+      { titulo: "Direitos fundamentais", texto: "Gozam de todos os direitos fundamentais da pessoa humana, **sem discriminação** de nascimento, situação familiar, idade, sexo, raça, religião ou condição econômica (art. 3º).", exemplo: "Mesmo direito para todas as crianças, sem distinção." },
+      { titulo: "Prioridade absoluta", texto: "Dever da **família, comunidade, sociedade e poder público** (art. 4º): primazia no socorro, precedência no atendimento, preferência nas políticas e nos recursos.", exemplo: "Em um acidente, a criança recebe **socorro primeiro**." },
+      { titulo: "Critérios de interpretação", texto: "Nenhuma criança será objeto de negligência, exploração ou violência (art. 5º). Na interpretação, considera-se sua **condição peculiar** de pessoa em desenvolvimento (art. 6º).", exemplo: "Dúvida na aplicação → a interpretação que mais protege." }
+    ],
+    nucleo: "Proteção integral",
+    ramos: ["Sujeitos de direitos", "Idades", "Sem discriminação", "Prioridade"],
+    roteiro: ["Identifique o dispositivo (arts. 1º a 6º).", "Delimite a regra: idade, direito ou dever.", "Confira a exceção (aplicação entre 18 e 21 anos)."],
+    resposta: { curta: "Adolescente.", explicacao: "Criança tem **até 12 anos incompletos**; com 12 anos completos, já é adolescente (art. 2º)." }
+  },
+  "M07-P02": {
+    subtitulo: "Lei 8.069/1990, arts. 15 a 18-B: liberdade, respeito e dignidade",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Liberdade", texto: "Ir, vir e estar nos logradouros públicos (ressalvadas restrições legais), opinião, crença, **brincar**, praticar esportes e participar da vida familiar e comunitária (art. 16).", exemplo: "Brincar e se divertir é **direito** previsto em lei." },
+      { titulo: "Respeito", texto: "Inviolabilidade da integridade **física, psíquica e moral**: imagem, identidade, autonomia, valores, crenças, espaços e objetos pessoais (art. 17).", exemplo: "Expor a imagem da criança de forma vexatória → viola o **respeito**." },
+      { titulo: "Dignidade", texto: "É dever de todos **velar pela dignidade**, pondo-os a salvo de tratamento desumano, violento, aterrorizante, vexatório ou constrangedor (art. 18).", exemplo: "Humilhar adolescente em público → viola a **dignidade**." },
+      { titulo: "Sem castigo físico", texto: "Direito de ser educado **sem castigo físico** ou tratamento cruel ou degradante, por pais, educadores ou qualquer cuidador (art. 18-A, Lei Menino Bernardo).", exemplo: "Bater como forma de “correção” → **vedado**." },
+      { titulo: "Providências", texto: "Quem usar castigo físico sujeita-se, conforme a gravidade, a programa de proteção à família, tratamento, cursos de orientação e **advertência**, aplicados pelo **Conselho Tutelar** (art. 18-B).", exemplo: "Medidas do art. 18-B → aplicadas pelo **Conselho Tutelar**." }
+    ],
+    nucleo: "Liberdade e dignidade",
+    ramos: ["Liberdade", "Respeito", "Dignidade", "Sem castigo"],
+    roteiro: ["Identifique o dispositivo (arts. 15 a 18-B).", "Delimite o direito violado: liberdade, respeito ou dignidade.", "Confira a providência e quem a aplica."],
+    resposta: { curta: "Sim.", explicacao: "O dever de **velar pela dignidade** vale para crianças **e** adolescentes (art. 18)." }
+  },
+  "M07-P03": {
+    subtitulo: "Lei 8.069/1990, arts. 53 a 59-A: escola, cultura, esporte e lazer",
+    icone: "livro",
+    cards: [
+      { titulo: "Direitos do estudante", texto: "Igualdade de **acesso e permanência**, respeito dos educadores, contestar avaliações, entidades estudantis e **escola pública e gratuita perto de casa** (art. 53).", exemplo: "Vaga em escola próxima da residência → **direito**." },
+      { titulo: "Deveres do Estado e dos pais", texto: "Estado: ensino fundamental **obrigatório e gratuito** e educação infantil até 5 anos. Pais: **matricular** os filhos (art. 55).", exemplo: "Filho em idade escolar fora da escola → descumprimento dos pais." },
+      { titulo: "Comunicações da escola", texto: "A escola comunica ao **Conselho Tutelar**: maus-tratos, faltas reiteradas e evasão (esgotados seus recursos) e repetência elevada (art. 56).", exemplo: "Aluno com marcas de agressão → escola **comunica** o Conselho." },
+      { titulo: "Cultura, esporte e lazer", texto: "Respeito aos valores culturais; os **Municípios**, com apoio de Estados e União, estimulam espaços para cultura, esporte e lazer (arts. 58 e 59).", exemplo: "Praça com quadra e oficinas → política municipal." },
+      { titulo: "Proteção do art. 59-A", texto: "Instituições que atendem crianças com recursos públicos exigem **certidões de antecedentes criminais** dos colaboradores, renovadas a cada **6 meses**.", exemplo: "ONG conveniada → certidões de todos os colaboradores." }
+    ],
+    nucleo: "Educação e lazer",
+    ramos: ["Estudante", "Deveres", "Comunicações", "Cultura"],
+    roteiro: ["Identifique o dispositivo (arts. 53 a 59-A).", "Delimite quem tem o dever: Estado, pais, escola ou instituição.", "Confira a quem se comunica (Conselho Tutelar)."],
+    resposta: { curta: "Sim.", explicacao: "O art. 53, I, assegura **igualdade de condições para o acesso e a permanência** na escola." }
+  },
+  "M07-P04": {
+    subtitulo: "Lei 8.069/1990, arts. 70 a 73: prevenir é dever de todos",
+    icone: "escudo",
+    cards: [
+      { titulo: "Dever geral", texto: "É dever **de todos** prevenir a ocorrência de ameaça ou violação dos direitos da criança e do adolescente (art. 70).", exemplo: "Vizinho, escola, guarda e família → todos têm o dever." },
+      { titulo: "Políticas de prevenção", texto: "União, Estados, DF e Municípios atuam de forma **articulada** para coibir castigo físico e tratamento cruel: campanhas, capacitação e apoio às famílias (art. 70-A).", exemplo: "Campanha contra a violência doméstica infantil." },
+      { titulo: "Comunicação e profissionais", texto: "Entidades de saúde, educação e assistência devem ter pessoal capacitado para reconhecer e **comunicar ao Conselho Tutelar** suspeitas de maus-tratos (art. 70-B).", exemplo: "Enfermeira suspeita de agressão → **comunica** o Conselho." },
+      { titulo: "Direitos na prevenção", texto: "Direito a informação, cultura, lazer, esportes, diversões, espetáculos, produtos e serviços que respeitem sua **condição peculiar** de pessoa em desenvolvimento (art. 71).", exemplo: "Programação adequada à faixa etária." },
+      { titulo: "Responsabilidade", texto: "Descumprir as normas de prevenção gera **responsabilidade** da pessoa física ou jurídica (art. 73).", exemplo: "Estabelecimento que descumpre regra de proteção → **responde**." }
+    ],
+    nucleo: "Prevenção",
+    ramos: ["Dever de todos", "Políticas", "Comunicação", "Direitos"],
+    roteiro: ["Identifique o dispositivo (arts. 70 a 73).", "Delimite quem tem o dever de prevenir ou comunicar.", "Confira a consequência do descumprimento."],
+    resposta: { curta: "Não.", explicacao: "O art. 70 diz que prevenir é **dever de todos**: família, sociedade e Estado." }
+  },
+  "M07-P05": {
+    subtitulo: "Lei 8.069/1990, arts. 74 a 82: espetáculos, produtos e hospedagem",
+    icone: "escudo",
+    cards: [
+      { titulo: "Classificação indicativa", texto: "O poder público regula diversões e espetáculos, informando sua **natureza**, as **faixas etárias** a que não se recomendam e os locais e horários inadequados (art. 74).", exemplo: "Filme “não recomendado para menores de 14 anos”." },
+      { titulo: "Informação e espetáculos", texto: "Os responsáveis afixam na entrada a natureza do espetáculo e a faixa etária; rádio e TV exibem programação educativa no horário recomendado ao público infanto-juvenil.", exemplo: "Cartaz na bilheteria com a **classificação**." },
+      { titulo: "Acesso", texto: "Acesso a diversões adequadas à faixa etária; **menores de 10 anos** só entram e permanecem acompanhados dos pais ou responsável (art. 75).", exemplo: "Criança de 9 anos sozinha no cinema → **não** pode." },
+      { titulo: "Produtos vedados", texto: "Proibida a venda a crianças e adolescentes de **armas e munições**, **bebidas alcoólicas**, produtos que causem dependência, **fogos de estampido**, revistas impróprias e bilhetes de loteria (art. 81).", exemplo: "Vender cerveja a adolescente → **proibido**." },
+      { titulo: "Hospedagem", texto: "Proibida em hotel, motel, pensão ou similar, **salvo se autorizada ou acompanhada** pelos pais ou responsável (art. 82).", exemplo: "Adolescente sozinho em hotel → só com **autorização**." }
+    ],
+    nucleo: "Prevenção especial",
+    ramos: ["Classificação", "Informação", "Acesso", "Produtos"],
+    roteiro: ["Identifique o dispositivo (arts. 74 a 82).", "Delimite a regra: faixa etária, produto ou local.", "Confira a exceção (acompanhamento ou autorização)."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 82** proíbe a hospedagem, salvo autorização ou acompanhamento dos pais ou responsável." }
+  },
+  "M07-P06": {
+    subtitulo: "Lei 8.069/1990, arts. 90 a 97: quem executa os programas e quem fiscaliza",
+    icone: "documento",
+    cards: [
+      { titulo: "Regimes e programas", texto: "Orientação sociofamiliar, meio aberto, colocação familiar, **acolhimento institucional**, prestação de serviços, liberdade assistida, semiliberdade e **internação** (art. 90).", exemplo: "Abrigo para crianças afastadas da família → **acolhimento**." },
+      { titulo: "Inscrição e registro", texto: "Entidades **não governamentais** registram-se no **Conselho Municipal dos Direitos da Criança e do Adolescente**, que comunica o registro ao Conselho Tutelar e ao juiz (art. 91).", exemplo: "ONG nova → registro no **CMDCA**." },
+      { titulo: "Obrigações das entidades", texto: "No acolhimento: preservar vínculos familiares, **não desmembrar grupos de irmãos**, atendimento personalizado e em pequenos grupos (art. 92).", exemplo: "Irmãos acolhidos → ficam **juntos**." },
+      { titulo: "Fiscalização", texto: "Entidades governamentais e não governamentais são fiscalizadas pelo **Judiciário, Ministério Público e Conselhos Tutelares** (art. 95).", exemplo: "Conselho Tutelar visita o abrigo → **fiscalização**." },
+      { titulo: "Medidas por irregularidade", texto: "Governamentais: advertência, afastamento de dirigentes, fechamento de unidade. Não governamentais: advertência, suspensão de verbas, interdição, **cassação do registro** (art. 97).", exemplo: "ONG irregular → pode ter o registro **cassado**." }
+    ],
+    nucleo: "Entidades",
+    ramos: ["Programas", "Registro", "Obrigações", "Fiscalização"],
+    roteiro: ["Identifique o dispositivo (arts. 90 a 97).", "Delimite: tipo de entidade e programa.", "Confira quem fiscaliza e qual medida cabe."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 95** prevê a fiscalização pelo **Judiciário, Ministério Público e Conselhos Tutelares**." }
+  },
+  "M07-P07": {
+    subtitulo: "Lei 8.069/1990, arts. 103 a 111: ato infracional, apreensão e garantias",
+    icone: "balanca",
+    cards: [
+      { titulo: "Conceito e inimputabilidade", texto: "Ato infracional é a conduta descrita como **crime ou contravenção**. Menores de 18 anos são **penalmente inimputáveis**; vale a idade na data do fato (arts. 103 e 104).", exemplo: "Furto praticado aos 17 anos → **ato infracional**." },
+      { titulo: "Consequência para a criança", texto: "Ao ato infracional de **criança** correspondem **medidas de proteção** (art. 101), e não medidas socioeducativas (art. 105).", exemplo: "Criança de 10 anos → **medida de proteção**." },
+      { titulo: "Direitos individuais", texto: "Só pode ser privado de liberdade em **flagrante** ou por **ordem escrita e fundamentada** do juiz; tem direito à identificação dos responsáveis e a ser informado de seus direitos (art. 106).", exemplo: "Apreensão sem flagrante nem ordem judicial → **ilegal**." },
+      { titulo: "Comunicação e prazos", texto: "A apreensão e o local são comunicados **imediatamente ao juiz e à família** (art. 107). Internação antes da sentença: prazo máximo de **45 dias** (art. 108).", exemplo: "Apreendeu → avisa **juiz** e **família** na hora." },
+      { titulo: "Garantias processuais", texto: "Devido processo legal: conhecer a acusação, igualdade processual, **defesa técnica por advogado**, assistência gratuita, ser ouvido pela autoridade, presença dos pais (arts. 110 e 111).", exemplo: "Adolescente sem advogado → violação de **garantia**." }
+    ],
+    nucleo: "Ato infracional",
+    ramos: ["Conceito", "Criança", "Direitos", "Prazos"],
+    roteiro: ["Identifique o dispositivo (arts. 103 a 111).", "Delimite: criança ou adolescente, flagrante ou ordem judicial.", "Confira prazos e comunicações obrigatórias."],
+    resposta: { curta: "Conduta descrita como crime ou contravenção penal.", explicacao: "Art. 103. Para **criança**, aplicam-se medidas de proteção; para **adolescente**, medidas socioeducativas." }
+  },
+
+  // ======================= MÓDULO 08 · ESTATUTO DA PESSOA IDOSA =======================
+  "M08-P01": {
+    subtitulo: "Lei 10.741/2003, arts. 8º a 19: vida, dignidade, alimentos e saúde",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Vida e envelhecimento", texto: "Envelhecer é **direito personalíssimo**, e sua proteção é direito social. O Estado garante vida e saúde por políticas que permitam envelhecer com dignidade (arts. 8º e 9º).", exemplo: "Envelhecer com dignidade → **direito**, e não favor." },
+      { titulo: "Liberdade, respeito e dignidade", texto: "Ir e vir, opinião, crença, participação familiar e comunitária; integridade física, psíquica e moral; **dever de todos** zelar pela dignidade (art. 10).", exemplo: "Tratamento humilhante a pessoa idosa → viola a **dignidade**." },
+      { titulo: "Alimentos", texto: "Prestados na forma da lei civil; a obrigação é **solidária**, e a pessoa idosa pode **escolher** entre os prestadores. Sem condições da família, o poder público provê (arts. 11 a 14).", exemplo: "Pode cobrar alimentos de **qualquer um** dos filhos." },
+      { titulo: "Saúde", texto: "Atenção integral pelo **SUS**. Nos planos de saúde, é vedada a cobrança de **valores diferenciados em razão da idade** (art. 15).", exemplo: "Reajuste do plano só por ter feito 60 anos → **vedado**." },
+      { titulo: "Proteção e notificações", texto: "Suspeita ou confirmação de violência contra pessoa idosa é de **notificação compulsória** pelos serviços de saúde, com comunicação à polícia, ao MP e aos Conselhos (art. 19).", exemplo: "Hospital atende idoso agredido → **notifica**." }
+    ],
+    nucleo: "Vida e saúde",
+    ramos: ["Envelhecer", "Dignidade", "Alimentos", "Saúde"],
+    roteiro: ["Identifique o dispositivo (arts. 8º a 19).", "Delimite o direito: vida, dignidade, alimentos ou saúde.", "Confira a regra especial (solidariedade, vedação, notificação)."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 8º** define o envelhecimento como **direito personalíssimo**, e sua proteção como direito social." }
+  },
+  "M08-P02": {
+    subtitulo: "Lei 10.741/2003, arts. 20 a 36: educação, trabalho, previdência e assistência",
+    icone: "pessoas",
+    cards: [
+      { titulo: "Educação e cultura", texto: "Direito a educação, cultura, esporte e lazer, com **desconto de pelo menos 50%** em eventos artísticos, culturais, esportivos e de lazer (art. 23).", exemplo: "Ingresso de cinema → **meia-entrada** para pessoa idosa." },
+      { titulo: "Participação", texto: "Currículos com conteúdos sobre o **envelhecimento**; incentivo a universidades abertas e à participação em atividades culturais e comunitárias (arts. 22 e 25).", exemplo: "Universidade aberta à terceira idade." },
+      { titulo: "Profissionalização e trabalho", texto: "Vedados discriminação e **limite máximo de idade** na admissão, salvo quando a natureza do cargo exigir. Em concurso, 1º desempate: **idade**, a favor do mais velho (art. 27).", exemplo: "Empate no concurso → vence o **mais velho**." },
+      { titulo: "Previdência social", texto: "Os benefícios devem preservar o **valor real**; o **1º de maio** é a data-base dos aposentados e pensionistas (arts. 29 e 32).", exemplo: "Reajuste de benefícios → data-base em **1º de maio**." },
+      { titulo: "Assistência social", texto: "**BPC**: um salário mínimo mensal à pessoa idosa a partir de **65 anos** que não tenha meios de prover sua subsistência, nos termos da LOAS (art. 34).", exemplo: "65 anos e sem renda → pode receber o **BPC**." }
+    ],
+    nucleo: "Direitos sociais",
+    ramos: ["Cultura", "Participação", "Trabalho", "Previdência"],
+    roteiro: ["Identifique o dispositivo (arts. 20 a 36).", "Delimite o direito social envolvido.", "Confira idade e percentual (50%, 65 anos)."],
+    resposta: { curta: "Sim.", explicacao: "Art. 27: vedados a discriminação e o **limite máximo de idade**, ressalvados os casos em que a **natureza do cargo** o exigir." }
+  },
+  "M08-P03": {
+    subtitulo: "Lei 10.741/2003, arts. 37 a 42: moradia e transporte",
+    icone: "carro",
+    cards: [
+      { titulo: "Moradia digna", texto: "Direito a **moradia digna**, com a família natural ou substituta, sozinha, se desejar, ou em instituição pública ou privada (art. 37).", exemplo: "Morar sozinho por escolha → direito respeitado." },
+      { titulo: "Programas habitacionais", texto: "Prioridade na aquisição de imóvel, com reserva de pelo menos **3% das unidades** residenciais para pessoas idosas (art. 38).", exemplo: "Conjunto de 1.000 casas → ao menos **30** para idosos." },
+      { titulo: "Transporte urbano", texto: "Gratuidade aos **maiores de 65 anos** no transporte coletivo urbano e semiurbano (exceto seletivos e especiais), com documento de identidade; **10% dos assentos** reservados (art. 39).", exemplo: "Ônibus municipal aos 66 anos → **gratuito**." },
+      { titulo: "Transporte interestadual", texto: "**2 vagas gratuitas** por veículo para idosos com renda de até **2 salários mínimos**; esgotadas, desconto mínimo de **50%** (art. 40).", exemplo: "3º idoso de baixa renda no ônibus → **50%** de desconto." },
+      { titulo: "Estacionamento e embarque", texto: "Reserva de **5% das vagas** nos estacionamentos públicos e privados; prioridade e segurança no embarque e desembarque (arts. 41 e 42).", exemplo: "Estacionamento com 100 vagas → **5** reservadas." }
+    ],
+    nucleo: "Moradia e transporte",
+    ramos: ["Moradia", "3% dos imóveis", "65 anos", "Interestadual"],
+    roteiro: ["Identifique o dispositivo (arts. 37 a 42).", "Delimite: moradia, transporte urbano ou interestadual.", "Confira idade e percentuais (65 anos, 10%, 3%, 5%, 2 vagas)."],
+    resposta: { curta: "A partir de 65 anos.", explicacao: "Art. 39: gratuidade nos transportes coletivos públicos **urbanos e semiurbanos**, exceto serviços seletivos e especiais." }
+  },
+  "M08-P04": {
+    subtitulo: "Lei 10.741/2003, arts. 43 a 68: medidas de proteção e rede de atendimento",
+    icone: "escudo",
+    cards: [
+      { titulo: "Hipóteses", texto: "Direitos ameaçados por ação ou omissão da **sociedade ou do Estado**; por falta, omissão ou abuso da **família**, curador ou entidade; ou pela **condição pessoal** do idoso (art. 43).", exemplo: "Idoso abandonado pela família → hipótese do art. 43." },
+      { titulo: "Medidas", texto: "O MP ou o juiz podem determinar encaminhamento à família, orientação e acompanhamento, tratamento de saúde, **abrigo em entidade** ou abrigo temporário (art. 45).", exemplo: "Risco em casa → **abrigo temporário**." },
+      { titulo: "Política de atendimento", texto: "Ações **articuladas** de União, Estados, DF e Municípios, incluindo serviços de prevenção e atendimento às vítimas de negligência, maus-tratos, exploração e abuso (arts. 46 e 47).", exemplo: "Centro-dia e disque-denúncia → **rede de atendimento**." },
+      { titulo: "Entidades e fiscalização", texto: "Entidades inscrevem seus programas no Conselho Municipal da Pessoa Idosa e na Vigilância Sanitária e são fiscalizadas pelos **Conselhos, MP e Vigilância Sanitária** (arts. 48 e 52).", exemplo: "Casa de repouso → fiscalizada pela **Vigilância Sanitária**." },
+      { titulo: "Infrações administrativas", texto: "Punidas com **multa**. Exemplo: o profissional ou estabelecimento de saúde que **deixa de comunicar** crime contra pessoa idosa (art. 57).", exemplo: "Hospital que omite agressão → **multa**." }
+    ],
+    nucleo: "Proteção",
+    ramos: ["Hipóteses", "Medidas", "Política", "Entidades"],
+    roteiro: ["Identifique o dispositivo (arts. 43 a 68).", "Delimite a hipótese de ameaça e a medida cabível.", "Confira quem aplica ou fiscaliza."],
+    resposta: { curta: "Sim.", explicacao: "O **art. 43, I**, prevê a ação ou omissão da sociedade ou do Estado como hipótese de medida de proteção." }
+  },
+  "M08-P05": {
+    subtitulo: "Lei 10.741/2003, arts. 95 a 108: os crimes contra a pessoa idosa",
+    icone: "balanca",
+    cards: [
+      { titulo: "Ação penal", texto: "Os crimes do Estatuto são de ação penal **pública incondicionada**, e não se aplicam a eles as imunidades patrimoniais dos arts. 181 e 182 do Código Penal (art. 95).", exemplo: "Filho que desvia a aposentadoria do pai idoso → **responde**." },
+      { titulo: "Discriminação e omissão", texto: "Discriminar, impedindo acesso a banco, transporte ou contrato (art. 96); **deixar de prestar assistência** a idoso em situação de iminente perigo (art. 97).", exemplo: "Recusar atendimento por causa da idade → **crime**." },
+      { titulo: "Abandono e perigo", texto: "**Abandonar** em hospital, casa de saúde ou entidade de longa permanência (art. 98); expor a perigo, submetendo a condições desumanas ou privando de alimentos (art. 99).", exemplo: "Deixar o idoso no hospital e sumir → **abandono**." },
+      { titulo: "Patrimônio e benefícios", texto: "**Apropriar-se ou desviar** bens, proventos ou pensão da pessoa idosa (art. 102); reter seu cartão bancário como garantia de dívida (art. 104).", exemplo: "Ficar com o cartão do idoso para garantir empréstimo → **crime**." },
+      { titulo: "Coação e procuração", texto: "Induzir idoso sem discernimento a outorgar **procuração** (art. 106); **coagir** a doar, contratar, testar ou outorgar procuração (art. 107).", exemplo: "Pressionar o avô a assinar procuração → **crime**." }
+    ],
+    nucleo: "Crimes",
+    ramos: ["Ação penal", "Discriminação", "Abandono", "Patrimônio"],
+    roteiro: ["Identifique o dispositivo (arts. 95 a 108).", "Delimite a conduta: discriminar, abandonar, desviar ou coagir.", "Confira a regra da ação penal e das imunidades."],
+    resposta: { curta: "Pública incondicionada.", explicacao: "Art. 95: o Ministério Público age **sem depender** de representação da vítima, e as imunidades patrimoniais do Código Penal não se aplicam." }
   }
 };
