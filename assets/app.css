@@ -87,6 +87,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .card + .card{margin-top:12px}
 .grid{display:grid;gap:12px}
+.grid>*{min-width:0}
 @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
 .stack{display:grid;gap:12px}
 .row{display:flex;align-items:center;gap:12px}

@@ -1,17 +1,16 @@
-// Elementos visuais da plataforma: selo, ilustração de Campinas, anel de progresso,
+// Elementos visuais da plataforma: logo, ilustração de Campinas, anel de progresso,
 // medidor (nota prevista), radar, mapa de calor, confete e imagem para compartilhar.
 import { esc } from "./ui.js";
 
-// ---------- selo (escudo da Revisa Guarda) ----------
-export function selo(tam = 48, { claro = false } = {}) {
-  const fundo = claro ? "#FFFFFF" : "#064B28", borda = "#95D34B", txt = claro ? "#064B28" : "#FFFFFF";
-  return `<svg class="selo" width="${tam}" height="${tam * 1.14}" viewBox="0 0 100 114" aria-hidden="true">
-    <path d="M50 3 L93 18 V52 C93 80 74 101 50 111 C26 101 7 80 7 52 V18 Z" fill="${fundo}" stroke="${borda}" stroke-width="5"/>
-    <path d="M50 14 L83 25.5 V52 C83 74 68.5 91 50 99 C31.5 91 17 74 17 52 V25.5 Z" fill="none" stroke="${borda}" stroke-width="1.6" opacity=".7"/>
-    <text x="50" y="66" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="38" fill="${txt}" letter-spacing="1">RG</text>
-    <path d="M50 22 l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="${borda}"/>
-    <path d="M30 80 q20 10 40 0" fill="none" stroke="${borda}" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`;
+// ---------- logo da Revisa Guarda ----------
+const SIMBOLO = "M40 17C95.8 42 192.4 69.2 212 133C230.5 69.6 329.8 40.4 384 17L384 204C324.3 240.2 268.6 283.2 212 324C159.8 283.6 102.6 249 40 227ZM84 80.5C126 98.8 169.1 117.4 205 146.5L212 237L219 146.5C254.4 117.2 296.7 97.7 339 80.5L339 173C293.4 199.3 252.8 234.2 212 267.5C173.1 237.1 129.3 214.6 84 195.5ZM84 254C89.9 267.4 99.1 279.3 109 290L212 359.5L315 289.5C325.7 279.4 332.9 265.8 340 253L340 322L212 409.5L84 322Z";
+// só o símbolo (livro + divisa)
+export function selo(tam = 48, { cor = "#B0EC2E" } = {}) {
+  return `<svg class="selo" xmlns="http://www.w3.org/2000/svg" width="${tam}" height="${(tam * 1.141).toFixed(1)}" viewBox="40 17 344 392.5" aria-hidden="true"><path fill="${cor}" d="${SIMBOLO}"/></svg>`;
+}
+// símbolo + nome, para fundos escuros. tam = tamanho da letra em px
+export function logo(tam = 20) {
+  return `<span class="logo-rg" style="font-size:${tam}px">${selo(tam * 1.42)}<span><b>Revisa Guarda</b><small>CAMPINAS</small></span></span>`;
 }
 
 // ---------- ilustração de Campinas (traço) ----------
@@ -160,6 +159,7 @@ const svgImg = svg => new Promise((ok, erro) => {
 // dados: { titulo, acertos, total, pct, medalha, blocos: [{ nome, pct, cor }], data }
 export async function imagemResultado(d) {
   await document.fonts?.ready;
+  try { await Promise.all([document.fonts.load('600 76px "Montserrat"', "Revisa Guarda"), document.fonts.load('700 37px "Montserrat"', "CAMPINAS")]); } catch {}
   const W = 1080, H = 1920, cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const x = cv.getContext("2d");
@@ -169,9 +169,10 @@ export async function imagemResultado(d) {
   const rg = x.createRadialGradient(W * .85, 260, 40, W * .85, 260, 620); rg.addColorStop(0, "rgba(149,211,75,.28)"); rg.addColorStop(1, "rgba(149,211,75,0)");
   x.fillStyle = rg; x.fillRect(0, 0, W, H);
   const fonte = (peso, tam, fam = "Barlow Condensed") => `${peso} ${tam}px "${fam}", sans-serif`;
-  try { x.drawImage(await svgImg(selo(150)), 100, 120, 150, 171); } catch {}
-  x.fillStyle = "#95D34B"; x.font = fonte(800, 54); x.fillText("REVISA GUARDA | CAMPINAS", 290, 200, W - 370);
-  x.fillStyle = "#cfe3d5"; x.font = fonte(600, 34, "Inter"); x.fillText("Guarda Municipal de Campinas · Prova 21/03/2027", 290, 255, W - 370);
+  try { x.drawImage(await svgImg(selo(130)), 130, 120, 130, 148); } catch {}
+  x.fillStyle = "#FFFFFF"; x.font = fonte(600, 84, "Montserrat"); x.fillText("Revisa Guarda", 292, 194, W - 420);
+  x.fillStyle = "#B0EC2E"; x.font = fonte(700, 41, "Montserrat"); x.fillText("CAMPINAS", 294, 248);
+  x.fillStyle = "#cfe3d5"; x.font = fonte(600, 34, "Inter"); x.fillText("Guarda Municipal de Campinas · Prova 21/03/2027", 130, 340, W - 260);
 
   x.textAlign = "center";
   x.fillStyle = "#cfe3d5"; x.font = fonte(800, 64); x.fillText("FIZ", W / 2, 520);

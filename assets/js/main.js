@@ -3,7 +3,7 @@ import { iniciar, entrar, usuario, aoMudar, aoAvisar } from "./store.js";
 import { esc, setRender, toast, ICON, filaDeHoje, pad, TOTAL_MAPAS } from "./ui.js";
 import { dados } from "./store.js";
 import { QUESTOES } from "../../data/questoes.js";
-import { selo, skylineEscuro } from "./visual.js";
+import { selo, logo, skylineEscuro } from "./visual.js";
 import { ativarDemo } from "./demo.js";
 import { inicio } from "./views/inicio.js";
 import { conteudo, moduloView, mapaView } from "./views/conteudo.js";
@@ -59,7 +59,7 @@ function login() {
   app.innerHTML = `
   <main class="login2">
     <section class="login-arte">
-      <div class="brand com-selo">${selo(34)} ${esc(CONFIG.marca)}</div>
+      <div class="brand">${logo(24)}</div>
       <h1>Sua aprovação na <span>Guarda Municipal de Campinas</span> começa aqui.</h1>
       <p>Mapas mentais, simulados no padrão Vunesp e revisão inteligente, tudo organizado pelo Edital nº 02/2026.</p>
       <div class="destaques">
@@ -75,7 +75,7 @@ function login() {
     </section>
     <section class="login-form">
       <div class="login-card">
-        ${selo(52)}
+        <span class="selo-caixa">${selo(34)}</span>
         <h2>Acesse sua plataforma</h2>
         <p class="muted">Digite o e-mail que você usou na compra.</p>
         <form novalidate>
@@ -107,13 +107,13 @@ function shell(ativo, conteudoHtml) {
   return `
   <div class="shell">
     <aside class="side">
-      <div class="brand com-selo">${selo(30)} Revisa Guarda</div>
+      <div class="brand">${logo(21)}</div>
       <nav>${links()}<a href="#/conta" class="${ativo === "conta" ? "on" : ""}">${ICON.conta}<span>Minha conta</span></a></nav>
       <div class="foot">Conectado como<b>${esc(email)}</b>${botaoTema()}</div>
     </aside>
     <div>
       <header class="top">
-        <div class="brand com-selo">${selo(26)} Revisa Guarda</div>
+        <div class="brand">${logo(19)}</div>
         <div class="who">${botaoTema().replace('<span class="tema-txt">', '<span class="tema-txt sr">')}<a class="avatar" href="#/conta" aria-label="Minha conta">${esc(email[0])}</a></div>
       </header>
       <main class="main" id="conteudo">${conteudoHtml}</main>
