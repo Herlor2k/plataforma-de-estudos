@@ -16,7 +16,10 @@ const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const COR = {
   verde: ["#178A47", "#E4F6EA", "#0E5C2F"], azul: ["#1E6FC0", "#E5EFFB", "#14497F"],
   laranja: ["#D56F0A", "#FDEFDF", "#8A4504"], roxo: ["#7A4CC2", "#F0E9FB", "#52308A"],
-  coral: ["#D2433F", "#FCE8E7", "#8F2724"], turquesa: ["#0E8C8C", "#E0F5F4", "#0A5F5F"]
+  coral: ["#D2433F", "#FCE8E7", "#8F2724"], turquesa: ["#0E8C8C", "#E0F5F4", "#0A5F5F"],
+  ambar: ["#9A6200", "#FBF0D9", "#5F3D00"], vinho: ["#93264F", "#F8E6EE", "#5E1733"],
+  indigo: ["#3949AB", "#E8EAF8", "#25307A"], oliva: ["#557A1A", "#EEF4DF", "#364F10"],
+  rosa: ["#B8306F", "#FBE6F1", "#781E48"]
 };
 const PALETA = {
   pt: ["verde", "turquesa", "azul", "laranja", "coral"],
@@ -24,6 +27,18 @@ const PALETA = {
   leg: ["laranja", "coral", "verde", "azul", "roxo"],
   esp: ["roxo", "azul", "turquesa", "coral", "laranja"]
 };
+// Conhecimentos Específicos: cada módulo tem sua cor (vizinhos sempre diferentes)
+const COR_MODULO = { 5: "turquesa", 6: "roxo", 7: "coral", 8: "ambar", 9: "vinho", 10: "indigo", 11: "oliva", 12: "rosa",
+  13: "azul", 14: "laranja", 15: "roxo", 16: "ambar", 17: "oliva", 18: "coral", 19: "indigo", 20: "vinho", 21: "turquesa" };
+const APOIO = ["azul", "turquesa", "coral", "laranja", "roxo", "verde", "ambar", "indigo"];
+function paleta(bloco, mod) {
+  if (bloco.id !== "esp") return PALETA[bloco.id];
+  const principal = COR_MODULO[mod] || "roxo";
+  const giro = APOIO.map((_, i) => APOIO[(i + mod) % APOIO.length]).filter(n => n !== principal);
+  return [principal, ...giro.slice(0, 4)];
+}
+// a cada mapa do módulo, a ordem das cores dos cartões gira uma posição
+const girar = (lista, k) => lista.map((_, i) => lista[(i + k) % lista.length]);
 const vars = nome => { const [c, cl, cd] = COR[nome]; return `--c:${c};--cl:${cl};--cd:${cd}`; };
 
 const ico = nome => ICONES_MAPAS[nome] || ICONES[nome] || ICONES.livro;
@@ -123,9 +138,10 @@ const FORMATOS = { radial, etapas, comparacao, calculo };
 export function folha2(mapa, modulo, c) {
   const v = config(mapa.id);
   const bloco = blocoDoModulo(mapa.mod);
-  const nomes = PALETA[bloco.id];
+  const nomes = paleta(bloco, mapa.mod);
   const [m, ml, md] = COR[nomes[0]];
-  const corpo = (FORMATOS[v.layout] || radial)(c, nomes, v);
+  const cores = girar(nomes, ((mapa.ordem || 1) - 1) % nomes.length);
+  const corpo = (FORMATOS[v.layout] || radial)(c, cores, v);
   return `
   <article class="folha folha2 f2-l-${v.layout}" data-folha style="--m:${m};--ml:${ml};--md:${md}">
     ${cabecalho(mapa, modulo, c, v, bloco)}
