@@ -3,7 +3,7 @@ import { BLOCOS } from "../../../data/estrutura.js";
 import { MODULOS } from "../../../data/modulos.js";
 import { esc, pad, pct, modulo, mapa, estudado, progressoModulo, vizinhos, toast, rerender, ICON, TOTAL_MAPAS } from "../ui.js";
 import { CONTEUDO } from "../../../data/mapas-conteudo.js";
-import { folha } from "../mapa-folha.js";
+import { folha2 as folha } from "../mapa-v2.js";
 
 // ---------- lista de módulos ----------
 export function conteudo() {

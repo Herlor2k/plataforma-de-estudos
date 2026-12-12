@@ -3,7 +3,7 @@ import { CONFIG } from "../../../config.js";
 import { MODULOS } from "../../../data/modulos.js";
 import { ATUALIZACOES, RAIO_X } from "../../../data/bonus.js";
 import { CONTEUDO } from "../../../data/mapas-conteudo.js";
-import { folha } from "../mapa-folha.js";
+import { folha2 as folha } from "../mapa-v2.js";
 import { esc, pad, pct, MAPAS, estudado, modulo, dataBR, rerender, toast, ICON } from "../ui.js";
 import { inicioDoDia } from "../srs.js";
 

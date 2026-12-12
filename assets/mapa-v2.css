@@ -1,0 +1,134 @@
+/* ============ Mapas mentais · versão 2 (protótipo) ============
+   Usa a base de assets/mapa.css (.folha, .f-card, .f-radial, impressão) e muda:
+   cor da matéria (--m), cabeçalho, destaque e o formato do miolo. */
+
+.folha2{--verde:var(--md);background:#fff;border-color:color-mix(in srgb,var(--m) 30%,#fff)}
+
+/* cabeçalho */
+.f2-head{display:grid;gap:12px}
+.f2-faixa{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin:calc(-1 * clamp(14px,3cqi,34px)) calc(-1 * clamp(14px,3cqi,34px)) 0;
+  padding:0 clamp(14px,3cqi,34px);background:var(--m);color:#fff;border-radius:15px 15px 0 0}
+.f2-materia{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(13px,1.7cqi,18px);padding:10px 0;align-self:center}
+.f2-aba{white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(16px,2.4cqi,26px);background:#fff;color:var(--md);padding:8px 16px 4px;border-radius:12px 12px 0 0;align-self:end;margin-top:8px;letter-spacing:.02em}
+.f2-topo{display:grid;gap:12px;padding-top:6px}
+.f2-tit{display:flex;gap:14px;align-items:flex-start}
+.f2-icone{flex:0 0 auto;width:clamp(54px,9cqi,92px);aspect-ratio:1;border-radius:22px;background:var(--ml);color:var(--m);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--m) 25%,transparent)}
+.f2-icone svg{width:58%;height:auto}
+.f2-titulo{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;color:var(--md);font-size:clamp(28px,4.8cqi,50px);line-height:.98}
+.f2-sub{margin-top:6px;color:#2b3d33}
+.f2-base{display:inline-block;margin-top:8px;font-size:.86em;font-weight:600;color:var(--md);background:var(--ml);border-radius:8px;padding:3px 10px}
+.f2-dest{background:var(--md);color:#fff;border-radius:18px;padding:14px 18px;display:grid;gap:4px;align-content:center;position:relative;overflow:hidden}
+.f2-dest::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--m) 55%,transparent)}
+.f2-dest span{font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,#fff 80%,var(--m));position:relative;z-index:1}
+.f2-dest b{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(26px,4.4cqi,46px);line-height:.95;position:relative;z-index:1}
+
+/* cartões numerados */
+.f2-n{flex:0 0 auto;width:1.45em;height:1.45em;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.9em}
+.f2-grid{display:grid;gap:12px;margin-top:16px}
+
+/* ---- formato 1: radial (conceitos) ---- */
+.f2-core{background:var(--ml);border-color:var(--m);box-shadow:0 0 0 6px #fff,0 0 0 8px color-mix(in srgb,var(--m) 45%,transparent)}
+.f2-core .f-core-ico,.f2-core b{color:var(--md)}
+
+/* ---- formato 2: etapas (procedimentos) ---- */
+.f2-fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;padding:12px;border-radius:16px;background:var(--ml)}
+.f2-passo{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--c);color:var(--cd);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:.95em}
+.f2-passo i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.85em}
+.f2-seta{width:1.3em;color:var(--md);display:grid}.f2-seta svg{width:100%}
+.f2-etapas{list-style:none;margin-top:14px;display:grid;gap:12px;position:relative}
+.f2-etapas::before{content:"";position:absolute;left:calc(1.15em - 2px);top:12px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(var(--m),color-mix(in srgb,var(--m) 25%,#fff))}
+.f2-etapa{display:grid;grid-template-columns:2.3em 1fr;gap:10px;align-items:start;position:relative}
+.f2-bola{width:2.3em;height:2.3em;border-radius:50%;background:var(--c);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.05em;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;margin-top:4px}
+.f2-etapa-card h4{background:var(--cl)}
+.f2-etapa-corpo{padding:10px 14px 14px;display:grid;gap:10px}
+.f2-etapa-corpo b{color:var(--cd)}
+.f2-caso{background:var(--cl);border-radius:12px;padding:8px 12px}
+.f2-caso span{display:block;font-size:.76em;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cd);margin-bottom:2px}
+
+/* ---- formato 3: comparação (crimes e institutos parecidos) ---- */
+.f2-vs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:16px;padding:14px;border-radius:16px;background:var(--ml)}
+.f2-vs span{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(20px,3.4cqi,34px);color:#fff;background:var(--c);border-radius:12px;padding:4px 14px;line-height:1.1}
+.f2-vs b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(22px,3.6cqi,36px);color:var(--md)}
+.f2-tab{width:100%;margin-top:14px;border-collapse:separate;border-spacing:0 8px}
+.f2-tab thead th{font-size:.78em;text-transform:uppercase;letter-spacing:.08em;color:var(--md);text-align:left;padding:0 12px}
+.f2-tab tbody th,.f2-tab td{background:#fff;border-top:2px solid var(--c);border-bottom:2px solid var(--c);padding:10px 12px;vertical-align:top;text-align:left}
+.f2-tab tbody th{border-left:2px solid var(--c);border-radius:14px 0 0 14px;background:var(--cl);width:22%}
+.f2-tab td:last-child{border-right:2px solid var(--c);border-radius:0 14px 14px 0}
+.f2-tab td b{color:var(--cd)}
+.f2-crime{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;color:var(--cd);font-size:1.25em;line-height:1}
+.f2-art{display:inline-block;white-space:nowrap;margin-top:6px;background:var(--c);color:#fff;font-weight:700;font-size:.78em;border-radius:6px;padding:2px 8px}
+.f2-tab-ex{width:30%;font-style:italic;color:#2b3d33}
+
+/* ---- formato 4: cálculo (Matemática) ---- */
+.f2-teclas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.f2-teclas span{font-weight:800;font-size:.95em;color:var(--cd);background:#fff;border:2px solid var(--c);border-radius:10px;padding:6px 14px;box-shadow:0 4px 0 var(--c)}
+.f2-conta{border-radius:12px;padding:12px 14px;font-size:1.12em;font-weight:600;font-variant-numeric:tabular-nums;color:#1d2a22;
+  background-color:#fbfdff;background-image:linear-gradient(color-mix(in srgb,var(--c) 14%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent) 1px,transparent 1px);
+  background-size:14px 14px;border:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.f2-conta b{color:var(--cd);background:linear-gradient(transparent 55%,color-mix(in srgb,var(--c) 30%,transparent) 55%);padding:0 2px}
+
+/* fim da página: roteiro, teste e resposta */
+.f2-fim{display:grid;gap:12px;margin-top:14px}
+.folha2 .f-teste{display:flex;flex-direction:column}
+.folha2 .f-q{padding-bottom:16px;margin:auto 0}
+.f2-pe{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--md)}
+.f2-pag{background:var(--m);color:#fff;border-radius:8px;padding:3px 10px}
+.f2-marca{display:inline-flex;align-items:center;gap:6px;font-size:.9em}
+
+/* ---------- tela larga e impressão ---------- */
+@container (min-width: 700px){
+  .f2-topo{grid-template-columns:1fr minmax(0,32%);align-items:stretch}
+  .f2-radial-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"r r c1" "r r c2" "c3 c4 c5"}
+  .f2-radial-grid .f2-radial{grid-area:r;align-self:center}
+  .f2-radial-grid .f2-c1{grid-area:c1}.f2-radial-grid .f2-c2{grid-area:c2}.f2-radial-grid .f2-c3{grid-area:c3}.f2-radial-grid .f2-c4{grid-area:c4}.f2-radial-grid .f2-c5{grid-area:c5}
+  .f2-etapa-corpo{grid-template-columns:1.55fr 1fr;align-items:start}
+  .f2-calc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .f2-calc-grid .f2-c1,.f2-calc-grid .f2-c2,.f2-calc-grid .f2-c3{grid-column:span 2}
+  .f2-calc-grid .f2-c4,.f2-calc-grid .f2-c5{grid-column:span 3}
+  .f2-fim{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* celular: tabela vira cartões */
+@container (max-width: 699px){
+  .f2-tab,.f2-tab tbody,.f2-tab tr,.f2-tab th,.f2-tab td{display:block;width:auto}
+  .f2-tab thead{display:none}
+  .f2-tab tr{border:2px solid var(--c);border-radius:14px;overflow:hidden;margin-bottom:10px;background:#fff}
+  .f2-tab tbody th,.f2-tab td{border:0;border-radius:0}
+  .f2-tab td:last-child{border:0;border-radius:0}
+  .f2-tab-ex{border-top:1px dashed var(--c)!important}
+}
+@media print{
+  .f2-faixa{border-radius:0}
+  .folha2{border:0}
+}
+
+/* rodapé: os cartões não usam as áreas nomeadas da versão 1 */
+.f2-fim>.f-card{grid-area:auto}
+
+/* impressão: mais compacto para caber numa folha A4 */
+@media print{
+  .folha2{font-size:8.9pt;line-height:1.36}
+  .folha2 .f-card h4{margin:6px 6px 0;padding:6px 10px}
+  .folha2 .f-body,.folha2 .f2-etapa-corpo{padding:7px 10px 9px;gap:6px}
+  .f2-grid,.f2-fim{gap:9px;margin-top:10px}
+  .f2-etapas{gap:7px;margin-top:9px}
+  .f2-fluxo,.f2-vs,.f2-teclas{margin-top:10px;padding:8px}
+  .f2-caso{padding:5px 9px}
+  .f2-head{gap:8px}
+  .f2-icone{width:60px;border-radius:16px}
+  .folha2 .f-big{font-size:19px!important}
+  .folha2 .f-rot ol{padding:8px 10px 10px;gap:6px}
+  .folha2 .f-q{padding:8px 12px 10px}
+  .folha2 .f-curta{margin:8px 10px 0;padding:6px 10px}
+  .folha2 .f-expl{padding:8px 10px 10px}
+  .f2-pe{margin-top:8px}
+  .f2-radial-grid .f2-radial{aspect-ratio:1/0.8}
+}
+
+/* celular: cartões do radial em sequência (sem as áreas da versão 1); nome do crime em largura total */
+@container (max-width: 699px){
+  .f2-radial-grid>*{grid-area:auto!important}
+  .f2-tab tbody th{width:auto!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .f2-art{margin-top:0}
+  .f2-materia{font-size:12px}
+}

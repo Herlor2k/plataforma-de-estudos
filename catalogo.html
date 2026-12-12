@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catálogo dos mapas mentais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/mapa.css">
+<link rel="stylesheet" href="assets/mapa-v2.css">
+<style>
+  body{background:#eef3f0;margin:0}
+  .pt-wrap{max-width:1000px;margin:0 auto;padding:24px 14px 60px;display:grid;gap:28px}
+  .pt-wrap h1{font-family:"Barlow Condensed",sans-serif;font-size:34px;text-transform:uppercase;color:#064B28}
+  .pt-wrap h2.pt{font-family:"Barlow Condensed",sans-serif;font-size:24px;text-transform:uppercase;color:#064B28;margin-bottom:-14px}
+  .pt-intro{color:#2b3d33;max-width:720px}
+  .pt-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .pt-mini a{display:block;height:215px;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(6,48,27,.12);text-decoration:none;position:relative}
+  .pt-mini .esc{width:820px;transform:scale(.19);transform-origin:0 0;pointer-events:none}
+</style>
+</head>
+<body>
+<main class="pt-wrap">
+  <div>
+    <h1>Catálogo dos mapas mentais</h1>
+    <p class="pt-intro">Os 97 mapas, na ordem do edital. Página interna de conferência: não aparece no menu da plataforma.</p>
+  </div>
+  <h2 class="pt">Visão geral</h2>
+  <div class="pt-mini" id="mini"></div>
+  <div id="mapas" style="display:grid;gap:28px"></div>
+</main>
+<script type="module">
+  import { MODULOS } from "./data/modulos.js";
+  import { CONTEUDO } from "./data/mapas-conteudo.js";
+  import { folha2 } from "./assets/js/mapa-v2.js";
+  const todos = MODULOS.flatMap(m => m.mapas.map(x => ({ x, m })));
+  const nomes = Object.fromEntries(todos.map(({ x }) => [x.id, `${x.id} · ${x.titulo}`]));
+  const html = todos.map(({ x, m }) => ({ id: x.id, h: folha2(x, m, CONTEUDO[x.id]) }));
+  document.getElementById("mini").innerHTML = html.map(({ id, h }) => `<a href="#${id}" aria-label="${nomes[id]}"><div class="esc">${h}</div></a>`).join("");
+  document.getElementById("mapas").innerHTML = html.map(({ id, h }) => `<section id="${id}"><h2 class="pt">${nomes[id]}</h2><div style="margin-top:22px">${h}</div></section>`).join("");
+</script>
+</body>
+</html>
